@@ -1,0 +1,38 @@
+@font-face{font-family:"Lienzoo Inter";font-style:normal;font-weight:400;font-display:swap;src:url("../lib/fonts/inter-400.woff2") format("woff2")}
+@font-face{font-family:"Lienzoo Inter";font-style:normal;font-weight:600;font-display:swap;src:url("../lib/fonts/marca/inter-600.woff2") format("woff2")}
+@font-face{font-family:"Lienzoo Inter";font-style:normal;font-weight:700;font-display:swap;src:url("../lib/fonts/inter-700.woff2") format("woff2")}
+@font-face{font-family:"Lienzoo Sans";font-style:normal;font-weight:400;font-display:swap;src:url("../lib/fonts/marca/source-sans-3-400.woff2") format("woff2")}
+@font-face{font-family:"Lienzoo Sans";font-style:normal;font-weight:600;font-display:swap;src:url("../lib/fonts/marca/source-sans-3-600.woff2") format("woff2")}
+@font-face{font-family:"Lienzoo Sans";font-style:normal;font-weight:700;font-display:swap;src:url("../lib/fonts/marca/source-sans-3-700.woff2") format("woff2")}
+
+:root{
+  --lz-paper:#FFFFFF; --lz-surface:#F6F7F6; --lz-ink:#191919; --lz-muted:#505650;
+  --lz-primary:#191919; --lz-hover:#373937; --lz-secondary:#353935;
+  --lz-accent:#A8EB58; --lz-accent-hover:#95D94B; --lz-on-accent:#191919;
+  --lz-success:#23633D; --lz-warning:#805000; --lz-error:#A23330;
+  --lz-border:#747974;
+  --lz-line:#DCDDDC;
+  --lz-menta:#EFF8EB; --lz-lavanda:#EFEDFA;
+  --lz-on-primary:#FFFFFF;
+  --lz-err-bg:#FBEDEC; --lz-warn-bg:#FBF3E3;
+  --lz-shadow:0 4px 16px #27241F12; --lz-shadow-pop:0 12px 32px -12px rgba(25,25,25,.25);
+  --lz-r-btn:24px; --lz-r-card:16px; --lz-r-field:8px; --lz-r-ctl:12px;
+  --lz-s1:4px; --lz-s2:8px; --lz-s3:12px; --lz-s4:16px; --lz-s5:24px; --lz-s6:32px; --lz-s7:48px; --lz-s8:64px;
+  --lz-head:"Lienzoo Inter",Arial,sans-serif;
+  --lz-body:"Lienzoo Sans",Arial,sans-serif;
+  --lz-focus:3px solid var(--lz-primary);
+  --lz-ease:140ms ease-out;
+  color-scheme:light;
+}
+html.noche{
+  --lz-paper:#141414; --lz-surface:#222322; --lz-ink:#F8F8F8; --lz-muted:#BEC4BE;
+  --lz-primary:#F8F8F8; --lz-hover:#DCE0DC; --lz-secondary:#DCE0DC;
+  --lz-success:#91D7AA; --lz-warning:#F2C16C; --lz-error:#FFA9A0;
+  --lz-border:#939A93; --lz-line:#3A3B3A;
+  --lz-menta:#203526; --lz-lavanda:#302C40;
+  --lz-on-primary:#141414;
+  --lz-err-bg:#3A2321; --lz-warn-bg:#352A14;
+  --lz-shadow:none; --lz-shadow-pop:0 12px 32px -12px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+

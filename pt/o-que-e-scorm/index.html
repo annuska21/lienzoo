@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O que é SCORM? Guia simples | Lienzoo</title>
+<link rel="canonical" href="https://lienzoo.app/pt/o-que-e-scorm/">
+<link rel="alternate" hreflang="es" href="https://lienzoo.app/que-es-scorm/">
+<link rel="alternate" hreflang="en" href="https://lienzoo.app/en/what-is-scorm/">
+<link rel="alternate" hreflang="fr" href="https://lienzoo.app/fr/qu-est-ce-que-scorm/">
+<link rel="alternate" hreflang="pt" href="https://lienzoo.app/pt/o-que-e-scorm/">
+<link rel="alternate" hreflang="x-default" href="https://lienzoo.app/en/what-is-scorm/">
+<meta name="description" content="O que é um pacote SCORM, o que ele informa ao seu LMS, SCORM 1.2 vs 2004 vs xAPI e como criar um grátis a partir de um PDF.">
+<meta property="og:title" content="O que é SCORM? Guia simples | Lienzoo">
+<meta property="og:site_name" content="Lienzoo">
+<meta property="og:description" content="O que é um pacote SCORM, o que ele informa ao seu LMS, SCORM 1.2 vs 2004 vs xAPI e como criar um grátis a partir de um PDF.">
+<meta property="og:url" content="https://lienzoo.app/pt/o-que-e-scorm/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://lienzoo.app/img/curso-por-diapositivas.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "pt-BR", "mainEntity": [{"@type": "Question", "name": "SCORM é um programa?", "acceptedAnswer": {"@type": "Answer", "text": "Não. É um conjunto de regras. O curso as segue para conversar com o LMS, assim como um plugue segue um padrão para encaixar em qualquer tomada."}}, {"@type": "Question", "name": "Dá para abrir um SCORM sem LMS?", "acceptedAnswer": {"@type": "Answer", "text": "Você pode vê-lo na pré-visualização da ferramenta em que foi feito, ou no SCORM Cloud, que tem uma conta de teste grátis. Mas o que ele informa só fica registrado dentro de um LMS."}}, {"@type": "Question", "name": "Dá para editar um SCORM que já existe?", "acceptedAnswer": {"@type": "Answer", "text": "Depende da ferramenta em que foi feito: normalmente você edita o projeto original e exporta de novo. Com o Lienzoo, você salva o projeto como arquivo .lienzoo e abre quando quiser alterar."}}, {"@type": "Question", "name": "Um curso SCORM pode ser acessível?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, se for feito para isso: texto alternativo nas imagens, legendas nos vídeos, bom contraste e uso completo pelo teclado. O Lienzoo foi pensado para o WCAG 2.2 AA e os cursos têm um modo acessível."}}]}</script>
+<link rel="stylesheet" href="/lib/fonts/fonts.css?v=1.2.0">
+<link rel="stylesheet" href="/css/marca-base.css?v=1.2.0">
+<link rel="stylesheet" href="/styles.css?v=1.2.0">
+<link rel="stylesheet" href="/css/noche.css?v=1.2.0">
+<link rel="stylesheet" href="/css/marca.css?v=1.2.0">
+<link rel="stylesheet" href="/css/web-v20-1.css?v=1.2.0">
+<script src="/js/aspecto.js?v=1.2.0"></script>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/icono-180.png">
+</head>
+<body class="sm-page">
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="/pt/"><svg class="lz-logo" viewBox="0 0 260 70" role="img" aria-label="Lienzoo"><use href="/img/lienzoo.svg#firma"/></svg></a>
+    <nav class="menu" aria-label="Principal"><a href="/pt/">Início</a><a href="/pt/funcionalidades/">Recursos</a><a href="/pt/ajuda/">Ajuda</a></nav>
+    <a class="pill pill-arr" href="/pt/#herramienta">Começar<span class="arr" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+  </div>
+</header>
+<div class="wrap smw">
+  <nav class="toc" aria-label="Nesta página"><a href="#pacote">O que é um pacote SCORM?</a><a href="#informa">O que o SCORM informa ao seu LMS</a><a href="#versoes">SCORM 1.2, SCORM 2004 ou xAPI</a><a href="#plataformas">Com quais LMS funciona?</a><a href="#criar">Como criar um pacote SCORM grátis</a><a href="#preguntas">Perguntas frequentes</a></nav>
+  <main id="main" class="smc">
+    <p class="eyebrow">O que é SCORM</p>
+    <h1>O que é SCORM e para que serve?</h1>
+    <p class="smlead">SCORM é o padrão que permite que um curso e uma plataforma de ensino (LMS) se entendam: o curso informa à plataforma quem o fez, até onde chegou, se concluiu e qual nota tirou. Se alguém já pediu “o curso em SCORM”, é disso que se trata: um pacote que qualquer LMS consegue abrir e acompanhar.</p>
+    <h2 id="pacote">O que é um pacote SCORM?</h2>
+    <p>Um pacote SCORM é um arquivo .zip com o curso dentro: as páginas, as imagens, os vídeos e um arquivo chamado imsmanifest.xml que diz ao LMS o que ele contém e por onde começa. Você envia o arquivo como está, sem descompactar, e o LMS faz o resto.</p>
+    <h2 id="informa">O que o SCORM informa ao seu LMS</h2>
+    <ul><li>Se o aluno iniciou, concluiu, foi aprovado ou reprovado no curso.</li><li>A nota, se o curso tiver uma avaliação.</li><li>O tempo de cada sessão.</li><li>Onde parou, para continuar dali.</li></ul>
+    <p>Por isso não basta subir um PDF no LMS: um PDF enviado como arquivo só registra que foi aberto. Um pacote SCORM informa progresso, conclusão e nota.</p>
+    <h2 id="versoes">SCORM 1.2, SCORM 2004 ou xAPI</h2>
+    <div class="tabla-scroll" role="region" aria-label="Comparação entre SCORM 1.2, SCORM 2004 e xAPI" tabindex="0"><table class="sm-tabla"><caption>Comparação entre SCORM 1.2, SCORM 2004 e xAPI</caption><thead><tr><th scope="col">Padrão</th><th scope="col">O que é</th><th scope="col">Quando usar</th></tr></thead><tbody><tr><th scope="row">SCORM 1.2</th><td>A versão de 2001. A mais simples, aceita por praticamente todos os LMS.</td><td>A escolha segura se você não sabe o que a sua plataforma aceita.</td></tr><tr><th scope="row">SCORM 2004</th><td>A versão seguinte. Acrescenta regras de sequência entre as partes do curso e separa “concluído” de “aprovado”.</td><td>Se o seu LMS exigir ou se você precisar dessa sequência.</td></tr><tr><th scope="row">xAPI e cmi5</th><td>Padrões mais novos que também registram atividades fora do LMS.</td><td>Se a sua organização já tem um LRS (o banco de dados que o xAPI usa).</td></tr></tbody></table></div>
+    <p>Para a maioria dos cursos, o SCORM 1.2 basta: conclusão, nota e tempo são o que quase todas as empresas e escolas olham.</p>
+    <h2 id="plataformas">Com quais LMS funciona?</h2>
+    <p>Com qualquer LMS compatível com SCORM 1.2: Moodle, Chamilo, Canvas, TalentLMS, Docebo, Cornerstone, SAP SuccessFactors, LearnUpon ou SCORM Cloud, entre outros. Teste com um usuário de teste antes de publicar para todos. Passo a passo em <a href="/pt/ajuda/enviar-para-o-lms/">Enviar um SCORM para o seu LMS</a>.</p>
+    <h2 id="criar">Como criar um pacote SCORM grátis</h2>
+    <p>Você não precisa programar nem pagar por uma ferramenta de autoria para criar um pacote SCORM. Com o Lienzoo você pode:</p>
+    <ul><li>Transformar um PDF ou um PowerPoint em um curso SCORM 1.2.</li><li>Acrescentar perguntas, uma avaliação final com nota mínima e vídeos com legendas.</li><li>Fazer tudo sem conta: o arquivo é processado no seu navegador e nunca é enviado a um servidor.</li></ul>
+    <p>O editor também está em português do Brasil: <a href="/pt/#herramienta">abrir o Lienzoo em português</a>.</p>
+    <p class="sm-cta"><a class="pill pill-arr" href="/pt/#herramienta">Criar meu SCORM grátis<span class="arr" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></p>
+    <h2 id="preguntas">Perguntas frequentes</h2>
+    <details><summary>SCORM é um programa?</summary><p>Não. É um conjunto de regras. O curso as segue para conversar com o LMS, assim como um plugue segue um padrão para encaixar em qualquer tomada.</p></details>
+    <details><summary>Dá para abrir um SCORM sem LMS?</summary><p>Você pode vê-lo na pré-visualização da ferramenta em que foi feito, ou no SCORM Cloud, que tem uma conta de teste grátis. Mas o que ele informa só fica registrado dentro de um LMS.</p></details>
+    <details><summary>Dá para editar um SCORM que já existe?</summary><p>Depende da ferramenta em que foi feito: normalmente você edita o projeto original e exporta de novo. Com o Lienzoo, você salva o projeto como arquivo .lienzoo e abre quando quiser alterar.</p></details>
+    <details><summary>Um curso SCORM pode ser acessível?</summary><p>Sim, se for feito para isso: texto alternativo nas imagens, legendas nos vídeos, bom contraste e uso completo pelo teclado. O Lienzoo foi pensado para o WCAG 2.2 AA e os cursos têm um modo acessível.</p></details>
+  </main>
+</div>
+<footer class="site-foot">
+  <div class="wrap foot">
+    <a class="logo" href="/pt/"><svg class="lz-logo" viewBox="0 0 260 70" role="img" aria-label="Lienzoo"><use href="/img/lienzoo.svg#firma"/></svg></a>
+    <nav aria-label="Aviso legal"><a href="/pt/aviso-legal/">Aviso legal</a><a href="/pt/privacidade/">Privacidade</a><a href="/pt/acessibilidade/">Declaração de acessibilidade</a><a href="/pt/cookies/">Cookies</a><a href="/pt/ajuda/">Ajuda</a></nav>
+  </div>
+  <div class="wrap"><p class="foot-aviso">Ferramenta de uso gratuito. O Lienzoo não garante a compatibilidade com todas as plataformas de ensino nem se responsabiliza pelo conteúdo que cada pessoa cria com ela.</p><p class="foot-aviso foot-idiomas"><a href="/que-es-scorm/" hreflang="es" lang="es">Español</a> · <a href="/en/what-is-scorm/" hreflang="en" lang="en">English</a> · <a href="/fr/qu-est-ce-que-scorm/" hreflang="fr" lang="fr">Français</a> · <a href="/pt/o-que-e-scorm/" hreflang="pt" lang="pt-BR" aria-current="page">Português</a></p><p class="foot-aviso foot-autora">O Lienzoo é um projeto independente · Feito por <a href="https://curiosea.org/">curiosea</a> · <a href="https://github.com/annuska21/lienzoo" rel="noopener">Código aberto</a></p><p class="foot-aviso foot-colabora">Quer colaborar? Escreva para <a href="mailto:hola@curiosea.org">hola@curiosea.org</a></p></div>
+</footer>
+<script src="/js/saber-mas.js?v=1.2.0"></script>
+</body>
+</html>

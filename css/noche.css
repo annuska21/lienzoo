@@ -1,0 +1,192 @@
+:where(html.noche) .skip{color:var(--lz-paper)}
+:where(html.noche) .tool{background-color:var(--lz-paper)}
+:where(html.noche) .btn-example{background-color:var(--lz-paper)}
+:where(html.noche) .mode{background-color:var(--lz-paper)}
+:where(html.noche) .msg.warn{color:var(--lz-muted)}
+:where(html.noche) .bar-track{background-color:var(--lz-surface)}
+:where(html.noche) #editor{background-color:var(--lz-surface)}
+:where(html.noche) .ed-title:focus{background-color:var(--lz-paper)}
+:where(html.noche) .tbtn:hover:not(:disabled){background-color:var(--lz-paper)}
+:where(html.noche) .menu-pop{background-color:var(--lz-paper)}
+:where(html.noche) .thumbs li.br-in{background-color:var(--lz-surface)}
+:where(html.noche) .thumbs li.br-in.b1{background-color:var(--lz-surface)}
+:where(html.noche) .thumbs li.br-in.b2{background-color:var(--lz-surface)}
+:where(html.noche) .thumbs li.br-in.b3{background-color:var(--lz-surface)}
+:where(html.noche) .br-n{background-color:var(--lz-paper)}
+:where(html.noche) .brok{color:var(--lz-muted)}
+:where(html.noche) span.brok:not([aria-hidden]){background-color:var(--lz-paper);border-color:var(--lz-line)}
+:where(html.noche) .bradd:hover{background-color:var(--lz-paper)}
+:where(html.noche) .dmb:hover:not(:disabled):not([aria-disabled=true]){background-color:var(--lz-paper)}
+:where(html.noche) .dmb.dmto{background-color:var(--lz-paper)}
+:where(html.noche) .dmb:disabled,:where(html.noche) .dmb[aria-disabled=true]{color:var(--lz-muted)}
+:where(html.noche) .dmb:focus-visible{background-color:var(--lz-paper)}
+:where(html.noche) .tmore{background-color:var(--lz-paper)}
+:where(html.noche) .mv-toast{color:var(--lz-paper)}
+:where(html.noche) .mvmenu [role=menuitem][disabled]{color:var(--lz-muted)}
+:where(html.noche) .dorow{background-color:var(--lz-paper)}
+:where(html.noche) .sec-n{background-color:var(--lz-paper)}
+:where(html.noche) .sec-input{background-color:var(--lz-paper)}
+:where(html.noche) .fqadd:hover{background-color:var(--lz-paper)}
+:where(html.noche) .fqtag.review{background-color:var(--lz-paper)}
+:where(html.noche) .ed-toolbar{background-color:var(--lz-surface)}
+:where(html.noche) .inline-edit{background-color:var(--lz-paper)}
+:where(html.noche) .field input[type=text],:where(html.noche) .field input[type=url],:where(html.noche) .field input[type=number],:where(html.noche) .field select,:where(html.noche) .field textarea{background-color:var(--lz-paper)}
+:where(html.noche) .field input[type=color]{background-color:var(--lz-paper)}
+:where(html.noche) .qcard{background-color:var(--lz-paper)}
+:where(html.noche) .qrow input[type=text]{background-color:var(--lz-paper)}
+:where(html.noche) .rgrid h3.ok{color:var(--lz-muted)}
+:where(html.noche) .issues{color:var(--lz-muted)}
+:where(html.noche) .ed-nav{color:var(--lz-paper)}
+:where(html.noche) .ed-view{background-color:var(--lz-surface)}
+:where(html.noche) .vcard{background-color:var(--lz-paper)}
+:where(html.noche) .expcard{background-color:var(--lz-paper)}
+:where(html.noche) .sgroup{background-color:var(--lz-paper)}
+:where(html.noche) .cell-add{color:var(--lz-muted)}
+:where(html.noche) .lpick{background-color:var(--lz-paper)}
+:where(html.noche) .cellrow{background-color:var(--lz-paper)}
+:where(html.noche) .segtabs{background-color:var(--lz-paper)}
+:where(html.noche) .segtabs [role=tab][aria-selected=true]{color:var(--lz-paper)}
+:where(html.noche) .layout-btn{background-color:var(--lz-paper)}
+:where(html.noche) .cat-btn{background-color:var(--lz-paper)}
+:where(html.noche) .cat-btn[aria-disabled=true]:hover{background-color:var(--lz-paper)}
+:where(html.noche) .msg.warn{color:var(--lz-muted)}
+:where(html.noche) .ordlist li{background-color:var(--lz-paper)}
+:where(html.noche) .ordsel .cnum{color:var(--lz-paper)}
+:where(html.noche) .type-btn{background-color:var(--lz-paper)}
+:where(html.noche) .icongrid{background-color:var(--lz-paper)}
+:where(html.noche) .iconpick input[type=search]{background-color:var(--lz-paper)}
+:where(html.noche) .ay-launch{color:var(--lz-paper)}
+:where(html.noche) .ay-head{color:var(--lz-paper)}
+:where(html.noche) .ay-chip{background-color:var(--lz-paper)}
+:where(html.noche) .ay-msg.asis{background-color:var(--lz-paper)}
+:where(html.noche) .ay-card:hover{background-color:var(--lz-paper)}
+:where(html.noche) .ay-form input{background-color:var(--lz-paper)}
+:where(html.noche) .ay-coment{background-color:var(--lz-paper)}
+:where(html.noche) .ay-q{background-color:var(--lz-paper)}
+:where(html.noche) .ay-tip{color:var(--lz-paper)}
+:where(html.noche) .ay-oferta{border-color:var(--lz-line)}
+:where(html.noche) kbd{background-color:var(--lz-paper)}
+:where(html.noche) .exp-title input{background-color:var(--lz-paper)}
+:where(html.noche) .imgpick{background-color:var(--lz-paper)}
+:where(html.noche) .ip-status.err{color:var(--lz-muted)}
+:where(html.noche) .ip-altwarn{color:var(--lz-muted)}
+:where(html.noche) .save-state{background-color:var(--lz-surface);color:var(--lz-muted)}
+:where(html.noche) .nps{background-color:var(--lz-paper)}
+:where(html.noche) .nps-n{background-color:var(--lz-paper)}
+:where(html.noche) .fqtag.pt{background-color:var(--lz-surface)}
+:where(html.noche) .pttable td.warn{color:var(--lz-muted);background-color:var(--lz-surface)}
+:where(html.noche) .tool{background-color:var(--lz-paper)}
+:where(html.noche) .drop{background-color:var(--lz-surface)}
+:where(html.noche) .drop:hover,:where(html.noche) .drop.over{background-color:var(--lz-surface)}
+:where(html.noche) .drop-icon{background-color:var(--lz-paper)}
+:where(html.noche) .drop small{color:var(--lz-muted)}
+:where(html.noche) .fake-btn .arr,:where(html.noche) .ex-btn .arr{border-color:var(--lz-paper)}
+:where(html.noche) .chips li{background-color:var(--lz-paper);border-color:var(--lz-line)}
+:where(html.noche) .private{border-top-color:var(--lz-line)}
+:where(html.noche) .ex{background-color:var(--lz-paper)}
+:where(html.noche) .ex-thumb{background-color:var(--lz-surface)}
+:where(html.noche) .ex-play{background-color:var(--lz-paper)}
+:where(html.noche) .ex-text>p:not(.eyebrow){color:var(--lz-muted)}
+:where(html.noche) .ex-btn{color:var(--lz-ink)}
+:where(html.noche) .ex-btn.ghost{border-color:var(--lz-line)}
+:where(html.noche) .ex-btn.ghost .arr{border-color:var(--lz-line);background-color:var(--lz-surface)}
+:where(html.noche) .exc{background-color:var(--lz-paper)}
+:where(html.noche) .exc-text>p:not(.eyebrow){color:var(--lz-muted)}
+:where(html.noche) .exc-tags li{background-color:var(--lz-surface)}
+:where(html.noche) .rtc-black{color:var(--lz-ink)}
+:where(html.noche) .rte.empty::before{color:var(--lz-muted)}
+:where(html.noche) .rtb-b:hover,:where(html.noche) .rtb-b[aria-expanded=true]{background-color:var(--lz-surface)}
+:where(html.noche) .rtb-sz-dd[aria-expanded=true]{background-color:var(--lz-surface)}
+:where(html.noche) .rtb-sz-b:hover{background-color:var(--lz-surface)}
+:where(html.noche) .rtb-sz-dd:hover{background-color:var(--lz-surface)}
+:where(html.noche) .rtb>[data-tip]:hover::after,:where(html.noche) .rtb>[data-tip]:focus-visible::after,:where(html.noche) .rtb-size [data-tip]:hover::after,:where(html.noche) .rtb-size [data-tip]:focus-visible::after,:where(html.noche) .rt-pop [data-tip]:hover::after{color:var(--lz-paper)}
+:where(html.noche) .rt-swc.lt .rt-ok{color:var(--lz-ink)}
+:where(html.noche) .rt-sz:hover{background-color:var(--lz-surface)}
+:where(html.noche) .rt-url{background-color:var(--lz-paper)}
+:where(html.noche) .rt-apply{color:var(--lz-paper)}
+:where(html.noche) .rt-tip{background-color:var(--lz-paper)}
+:where(html.noche) .rtfield .rtw{background-color:var(--lz-paper)}
+:where(html.noche) .rtfield .rtb{background-color:var(--lz-surface)}
+:where(html.noche) .msg.fitnote{background-color:var(--lz-surface);color:var(--lz-muted);border-color:var(--lz-line)}
+:where(html.noche) .rte ::selection{background-color:var(--lz-surface)}
+:where(html.noche) #editor{background-color:var(--lz-surface)}
+:where(html.noche) .ed-title{background-color:var(--lz-paper)}
+:where(html.noche) .ed-top .tbtn.icon:hover:not(:disabled){background-color:var(--lz-paper)}
+:where(html.noche) #btn-save{background-color:var(--lz-paper)}
+:where(html.noche) .splitbtn .tbtn{color:var(--lz-paper)}
+:where(html.noche) .splitbtn .tbtn:hover:not(:disabled){color:var(--lz-paper)}
+:where(html.noche) .navbtn:hover{background-color:var(--lz-surface)}
+:where(html.noche) .sec-tog:hover{background-color:var(--lz-surface)}
+:where(html.noche) .br-tog:hover{background-color:var(--lz-surface)}
+:where(html.noche) .br-n{background-color:var(--lz-paper)}
+:where(html.noche) .bradd:hover{background-color:var(--lz-paper)}
+:where(html.noche) .thaddsec{background-color:var(--lz-paper)}
+:where(html.noche) .ed-main{background-color:var(--lz-surface)}
+:where(html.noche) .ed-toolbar .tbtn:hover:not(:disabled){background-color:var(--lz-paper)}
+:where(html.noche) .sgroup .tbtn.icon:hover:not(:disabled){background-color:var(--lz-paper)}
+:where(html.noche) .chip span{background-color:var(--lz-paper)}
+:where(html.noche) .chip .chip-r:checked + span{color:var(--lz-paper)}
+:where(html.noche) .ed-view{background-color:var(--lz-surface)}
+:where(html.noche) .ed-props .ellist .linkbtn{background-color:var(--lz-paper)}
+:where(html.noche) .splitbtn .split-more[aria-expanded=true],:where(html.noche) .splitbtn .split-more:hover,:where(html.noche) .splitbtn .split-more:focus{color:var(--lz-paper)}
+:where(html.noche) .ed-props .rtfield .rte.empty::before{color:var(--lz-muted)}
+:where(html.noche) .ghost-link{background-color:var(--lz-paper)}
+:where(html.noche) .pf{background-color:var(--lz-paper)}
+:where(html.noche) .compare tr.grp th{background-color:var(--lz-surface)}
+:where(html.noche) .honest{background-color:var(--lz-paper)}
+:where(html.noche) .pstatus li{background-color:var(--lz-paper)}
+:where(html.noche) .sdl div{background-color:var(--lz-paper)}
+:where(html.noche) .tool{background-color:var(--lz-paper)}
+:where(html.noche) .drop{background-color:var(--lz-paper)}
+:where(html.noche) .drop:hover,:where(html.noche) .drop.over{background-color:var(--lz-paper)}
+:where(html.noche) .psec-bd.no{border-color:var(--lz-line)}
+:where(html.noche) .thumb .ta11y.no{border-color:var(--lz-line)}
+:where(html.noche) .save-chip.amber{border-color:var(--lz-line)}
+:where(html.noche) .save-chip.amber .sc-ic{color:var(--lz-muted)}
+:where(html.noche) .save-pop{background-color:var(--lz-paper)}
+:where(html.noche) .save-banner{border-bottom-color:var(--lz-line)}
+:where(html.noche) .save-first{color:var(--lz-paper)}
+:where(html.noche) .save-first .linkbtn{color:var(--lz-paper)}
+:where(html.noche) .save-first .sf-ok{border-color:var(--lz-paper);color:var(--lz-paper)}
+:where(html.noche) .save-first .sf-ok:focus-visible,:where(html.noche) .save-first .linkbtn:focus-visible{outline-color:var(--lz-paper)}
+:where(html.noche) body{background-color:var(--lz-paper)}
+:where(html.noche) .btn{color:var(--lz-paper)}
+:where(html.noche) .btn.ghost{background-color:var(--lz-paper)}
+:where(html.noche) .btn.ghost:hover:not(:disabled){background-color:var(--lz-surface)}
+:where(html.noche) .pill,:where(html.noche) .fake-btn,:where(html.noche) .ex-btn{color:var(--lz-paper)}
+:where(html.noche) #editor{background-color:var(--lz-paper)}
+:where(html.noche) .ed-top{background-color:var(--lz-paper)}
+:where(html.noche) .navbtn:hover{background-color:var(--lz-surface)}
+:where(html.noche) .navbtn[aria-current=page]{background-color:var(--lz-paper)}
+:where(html.noche) .ed-props{background-color:var(--lz-paper)}
+:where(html.noche) .sgroup{background-color:var(--lz-paper)}
+:where(html.noche) .ed-toolbar .tgroup{background-color:var(--lz-paper)}
+:where(html.noche) .ed-title:hover{background-color:var(--lz-surface)}
+:where(html.noche) .ed-title:focus{background-color:var(--lz-paper)}
+:where(html.noche) .ed-top .tbtn.icon:hover:not(:disabled){background-color:var(--lz-surface)}
+:where(html.noche) #btn-save{color:var(--lz-muted)}
+:where(html.noche) #btn-save:hover{border-color:var(--lz-line);background-color:var(--lz-paper)}
+:where(html.noche) .save-chip{background-color:var(--lz-paper)}
+:where(html.noche) .save-chip.ok{background-color:var(--lz-surface);border-color:var(--lz-line);color:var(--lz-muted)}
+:where(html.noche) .save-chip.ok .sc-ic{color:var(--lz-muted)}
+:where(html.noche) .ed-slides #slides-h{color:var(--lz-muted)}
+:where(html.noche) #btn-add{color:var(--lz-paper)}
+:where(html.noche) .ay-launch,:where(html.noche) body.editing .ay-launch{background-color:var(--lz-paper)}
+:where(html.noche) .ay-launch:hover{background-color:var(--lz-surface)}
+:where(html.noche) .menu-pop [role=menuitem]:hover,:where(html.noche) .menu-pop [role=menuitem]:focus{background-color:var(--lz-surface)}
+:where(html.noche) .dmbar{background-color:var(--lz-surface)}
+:where(html.noche) .dmb:disabled,:where(html.noche) .dmb[aria-disabled=true]{color:var(--lz-muted)}
+:where(html.noche) .dmframe,:where(html.noche) .thumbs li.br-in > .dmframe,:where(html.noche) .thumbs li.dm-top > .dmframe,:where(html.noche) .thumbs li.dm-end > .dmframe{background-color:var(--lz-surface)}
+:where(html.noche) .thumbs li.dm-top > .dmframe::before{border-top-color:var(--lz-line)}
+:where(html.noche) .mvmenu [role=menuitem]:hover,:where(html.noche) .mvmenu [role=menuitem]:focus,:where(html.noche) .mvmenu [role=menuitem][aria-expanded=true]{background-color:var(--lz-surface)}
+:where(html.noche) .qwhere .qw-sub[disabled] .qw-opt,:where(html.noche) .qwhere .qw-opt:has(input:disabled){color:var(--lz-muted)}
+:where(html.noche) .qwhere .qw-sub[disabled] .qw-sec label{color:var(--lz-muted)}
+:where(html.noche) .pblk{background-color:var(--lz-paper)}
+:where(html.noche) .pbh .tbtn.icon{background-color:var(--lz-paper)}
+:where(html.noche) .pbh .tbtn.icon:hover:not(:disabled){border-color:var(--lz-line);background-color:var(--lz-surface)}
+:where(html.noche) .pbchip{border-color:var(--lz-line);background-color:var(--lz-paper)}
+:where(html.noche) .pbchip:hover:not(:disabled){background-color:var(--lz-surface)}
+
+:where(html.noche) .xseg-opt span,:where(html.noche) .x-row input[type=text]{background-color:var(--lz-paper);color:var(--lz-ink,inherit)}
+:where(html.noche) .xseg-opt input:checked+span{background-color:var(--lz-lime,#c7d129);color:#141414}
+:where(html.noche) .x-gaps.warn .x-gapwarn{color:var(--lz-warn,#f0a37a)}

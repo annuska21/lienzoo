@@ -1,0 +1,85 @@
+#landing .lp-nav a{gap:7px}
+#landing .lp-nic{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#landing .lp-menu-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--lz-ink);border-radius:999px;background:var(--lz-paper);color:var(--lz-ink);font:700 .9375rem/1 var(--lz-body);cursor:pointer;flex:none}
+#landing .lp-menu-btn:hover{background:var(--lz-surface)}
+#landing .lp-menu-btn:focus-visible{outline:var(--lz-focus);outline-offset:2px}
+#landing .lp-mb-ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#landing .lp-menu-btn[aria-expanded="false"] .lp-mb-x,#landing .lp-menu-btn[aria-expanded="true"] .lp-mb-o{display:none}
+@media (max-width:959.98px){
+  #landing header.lp-js .lp-menu-btn{display:inline-flex}
+  #landing header.lp-js .lp-bar{gap:12px}
+  #landing header.lp-js .lp-menu-btn{margin-left:auto}
+  #landing header.lp-js .lp-bar .lp-btn-d{margin-left:0}
+  #landing header.lp-js .lp-nav{display:none}
+  #landing header.lp-js.lp-open .lp-nav{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;left:0;right:0;top:100%;margin:0;padding:6px var(--lp-pad) 14px;background:var(--lz-paper);border-bottom:1px solid var(--lz-line);box-shadow:0 14px 24px -18px rgba(25,25,25,.45);max-height:calc(100vh - 120px);overflow:auto}
+  #landing header.lp-js.lp-open .lp-nav .lp-sec{display:flex;gap:10px;min-height:48px;border-bottom:1px solid var(--lz-line);font-size:1rem}
+  #landing header.lp-js.lp-open .lp-nav .lp-sec:last-child{border-bottom:0}
+  #landing header.lp-js .lp-nav .lp-nic{width:18px;height:18px}
+
+  #landing header.lp-js .lp-nav .lang-sel.lp-lang-m{margin:0}
+  #landing header.lp-js .lp-nav .lp-lang-m .lang-btn{display:flex;width:100%;gap:10px;min-height:48px;padding:0;border:0;border-radius:0;background:transparent;color:var(--lz-ink);font:600 1rem/1.2 var(--lz-body);text-align:left}
+  #landing header.lp-js .lp-nav .lp-lang-m .lang-btn:hover{background:transparent;color:var(--lz-ink);text-decoration:underline}
+  #landing header.lp-js .lp-nav .lp-lang-m .lang-btn:focus-visible{outline:var(--lz-focus);outline-offset:-3px}
+  #landing header.lp-js .lp-nav .lp-lang-m .lang-btn .vh{position:static;width:auto;height:auto;margin:0 calc(.3em - 10px) 0 0;overflow:visible;clip:auto;white-space:nowrap}
+  #landing header.lp-js .lp-nav .lp-lang-m .lang-ic{width:18px;height:18px}
+  #landing header.lp-js .lp-nav .lp-lang-m .lang-chev{margin-left:auto}
+  #landing header.lp-js .lp-nav .lp-lang-m .lang-list{position:static;min-width:0;margin:0 0 6px;padding:0 0 0 28px;border:0;box-shadow:none;background:transparent}
+  #landing header.lp-js .lp-nav .lp-lang-m .lang-list a{min-height:44px;padding:0 8px}
+}
+@media (max-width:480px){
+  #landing header.lp-js .lp-bar{grid-template-areas:". menu" "logo btn"}
+  #landing header.lp-js .lp-menu-btn{grid-area:menu;justify-self:end;margin-left:0;min-height:44px}
+}
+
+@keyframes lzw-luz{0%{background-position:160% 0}22%,100%{background-position:-60% 0}}
+#landing :is(.lp-btn-p,.lp-bar .lp-btn-d),.sm-page .pill.pill-arr{position:relative;isolation:isolate;overflow:hidden;border-radius:999px;transition:background-color var(--lz-ease),box-shadow .2s ease-out}
+#landing .lp-btn-p{--lzw-glow:rgba(110,180,40,.5)}
+#landing .lp-bar .lp-btn-d,.sm-page .pill.pill-arr{--lzw-glow:rgba(25,25,25,.35)}
+html.noche #landing .lp-btn-p{--lzw-glow:rgba(168,235,88,.32)}
+html.noche #landing .lp-bar .lp-btn-d,html.noche .sm-page .pill.pill-arr{--lzw-glow:rgba(0,0,0,.7)}
+#landing .lp-btn-p:hover{background:var(--lz-accent-hover)}
+#landing .lp-bar .lp-btn-d:hover,.sm-page .pill.pill-arr:hover{background:var(--lz-hover)}
+#landing :is(.lp-btn-p,.lp-bar .lp-btn-d):hover,.sm-page .pill.pill-arr:hover{transform:none;box-shadow:0 6px 16px -10px var(--lzw-glow)}
+#landing :is(.lp-btn-p,.lp-bar .lp-btn-d):focus-visible,.sm-page .pill.pill-arr:focus-visible{outline:var(--lz-focus);outline-offset:3px}
+
+#landing :is(.lp-btn-p,.lp-bar .lp-btn-d)::after,.sm-page .pill.pill-arr::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.26) 50%,transparent 58%) no-repeat;background-size:220% 100%;background-position:160% 0;animation:lzw-luz 10s ease-in-out .8s infinite both}
+html.noche #landing .lp-bar .lp-btn-d::after,html.noche .sm-page .pill.pill-arr::after{background-image:linear-gradient(110deg,transparent 42%,rgba(110,180,40,.26) 50%,transparent 58%)}
+
+@keyframes lzw-luz-1{0%{background-position:160% 0}100%{background-position:-60% 0}}
+.sm-page .pill.pill-arr::after{animation:lzw-luz-1 2.2s ease-in-out .8s 1 both}
+
+#landing .lp-arr,.sm-page .pill-arr .arr{transition:transform .18s ease-out}
+#landing :is(a,button):is(:hover,:focus-visible) .lp-arr,.sm-page :is(a,button):is(:hover,:focus-visible) .arr{transform:translateX(4px)}
+
+#landing .lp-btn-s:has(.lp-pic){gap:10px;padding:6px 18px 6px 6px;border-radius:999px;background:var(--lz-paper);color:var(--lz-ink);box-shadow:0 1px 2px rgba(25,25,25,.06);border:1px solid #DCDDDC;transition:transform .16s ease-out,box-shadow .16s ease-out,border-color .16s}
+#landing .lp-btn-s:has(.lp-pic):hover{text-decoration:none;transform:translateY(-1px);border-color:#747974;box-shadow:0 8px 20px -10px rgba(25,25,25,.4)}
+#landing .lp-btn-s:has(.lp-pic):focus-visible{outline:var(--lz-focus);outline-offset:3px}
+#landing .lp-pic{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;background:#EFF8EB;color:#23633D;transition:background-color .16s,color .16s}
+#landing .lp-btn-s:hover .lp-pic{background:#DCEFD0;color:#1B4F30}
+#landing .lp-pic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#landing .lp-pic .lp-pic-f{fill:currentColor;stroke:none}
+#landing .lp-ext{width:14px;height:14px;flex:none;margin-left:-2px;fill:none;stroke:var(--lz-muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#landing .lp-repo[hidden]{display:none}
+html.noche #landing .lp-btn-s:has(.lp-pic){border-color:#4A4F4A}
+html.noche #landing .lp-btn-s:has(.lp-pic):hover{border-color:#BEC4BE;box-shadow:0 8px 20px -10px rgba(0,0,0,.7)}
+html.noche #landing .lp-pic{background:#2B3A22;color:#C9F09A}
+html.noche #landing .lp-btn-s:hover .lp-pic{background:#3A4E2C;color:#DDF7BD}
+
+#landing #crear .lp-icb{background:#A8EB58;color:#191919}
+
+@media (prefers-reduced-motion:reduce){
+  #landing .lp-btn,#landing .lp-btn::before,#landing .lp-btn::after,#landing .lp-arr,.sm-page .pill,.sm-page .pill::before,.sm-page .pill::after,.sm-page .arr{animation:none!important;transition:none!important}
+  #landing .lp-btn:is(:hover,:focus-visible),#landing :is(a,button):is(:hover,:focus-visible) .lp-arr,.sm-page .pill:is(:hover,:focus-visible),.sm-page :is(a,button):is(:hover,:focus-visible) .arr{transform:none!important}
+  #landing .lp-btn::after,.sm-page .pill::after{display:none}
+}
+html.anim-reduce #landing .lp-btn,html.anim-reduce #landing .lp-btn::before,html.anim-reduce #landing .lp-btn::after,html.anim-reduce #landing .lp-arr,html.anim-reduce .sm-page .pill,html.anim-reduce .sm-page .pill::before,html.anim-reduce .sm-page .pill::after,html.anim-reduce .sm-page .arr{animation:none!important;transition:none!important}
+html.anim-reduce #landing .lp-btn:is(:hover,:focus-visible),html.anim-reduce #landing :is(a,button):is(:hover,:focus-visible) .lp-arr,html.anim-reduce .sm-page .pill:is(:hover,:focus-visible),html.anim-reduce .sm-page :is(a,button):is(:hover,:focus-visible) .arr{transform:none!important}
+html.anim-reduce #landing .lp-btn::after,html.anim-reduce .sm-page .pill::after{display:none}
+@media (forced-colors:active){
+  #landing .lp-btn::before,#landing .lp-btn::after,.sm-page .pill::before,.sm-page .pill::after{display:none}
+  #landing .lp-btn-s:has(.lp-pic){border:1px solid ButtonText}
+  #landing .lp-pic,#landing .lp-btn-s:hover .lp-pic{forced-color-adjust:none;background:Canvas;color:ButtonText}
+  #landing .lp-ext{stroke:ButtonText}
+  #landing #crear .lp-icb{forced-color-adjust:none;background:Canvas;color:CanvasText;border:1px solid CanvasText}
+  #landing .lp-menu-btn{border-color:ButtonText}
+}

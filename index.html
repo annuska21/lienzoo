@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crear SCORM gratis desde PDF y PowerPoint · Lienzoo</title>
+<link rel="canonical" href="https://lienzoo.app/">
+<link rel="alternate" hreflang="es" href="https://lienzoo.app/">
+<link rel="alternate" hreflang="en" href="https://lienzoo.app/en/">
+<link rel="alternate" hreflang="fr" href="https://lienzoo.app/fr/">
+<link rel="alternate" hreflang="pt" href="https://lienzoo.app/pt/">
+<link rel="alternate" hreflang="x-default" href="https://lienzoo.app/en/">
+<meta name="description" content="Crea cursos SCORM profesionales gratis desde tu PDF o PowerPoint: preguntas con nota, juegos y vídeos, listos para Moodle o tu LMS. Sin licencias ni registro.">
+<meta property="og:title" content="Lienzoo · Crea cursos SCORM profesionales desde tu PDF o PowerPoint. Gratis, sin licencias">
+<meta property="og:site_name" content="Lienzoo">
+<meta property="og:description" content="Convierte tu PDF o PowerPoint en un curso interactivo y descarga tu SCORM. Sin saber diseñar, sin instalar nada y sin que tus archivos salgan de tu ordenador.">
+<meta property="og:url" content="https://lienzoo.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://lienzoo.app/img/og-lienzoo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lienzoo: PDF &amp; PowerPoint to SCORM.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lienzoo.app/img/og-lienzoo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://lienzoo.app/#app","name":"Lienzoo","url":"https://lienzoo.app/","description":"Crea cursos SCORM profesionales gratis desde tu PDF o PowerPoint: preguntas con nota, juegos y vídeos, listos para Moodle o tu LMS. Sin licencias ni registro.","applicationCategory":"EducationalApplication","operatingSystem":"Cualquiera (navegador web)","browserRequirements":"Requiere JavaScript y un navegador moderno","inLanguage":"es","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"featureList":["Exporta SCORM 1.2 con nota y aprobado/suspenso, y PDF","Importa PDF y PowerPoint (.pptx)","Procesamiento local: el archivo no se sube a ningún servidor","Galería de diapositivas ya diseñadas por tipo","Infografías, tarjetas que giran, zonas sensibles, pasos y decisiones con ramas","Vídeos de archivo con subtítulos o de YouTube y Vimeo","Audio o pódcast con transcripción y documentos para descargar (PDF y Office)","Fondos ilustrados y Banco de Lienzoo (fondos, personajes e iconos)","Preguntas de una respuesta, varias respuestas y verdadero/falso","Ejercicios de rellenar huecos, ordenar y relacionar","Juegos: rosco de palabras y concurso por niveles","Cuestionario final con nota mínima e intentos, y cuestionario inicial con itinerario","Navegación por diapositivas o en una página vertical","Botones del curso en español, inglés, portugués o francés","Guarda y abre proyectos"],"author":{"@id":"https://curiosea.org/#org"},"publisher":{"@id":"https://curiosea.org/#org"},"alternateName":"Lienzoo · PDF & PowerPoint to SCORM","image":"https://lienzoo.app/img/og-lienzoo.png","screenshot":"https://lienzoo.app/img/curso-por-diapositivas.jpg","softwareVersion":"1.2.0"},{"@type":"Organization","@id":"https://curiosea.org/#org","name":"curiosea","url":"https://curiosea.org/","email":"hola@curiosea.org"},{"@type":"FAQPage","@id":"https://lienzoo.app/#preguntas","inLanguage":"es","isPartOf":{"@id":"https://lienzoo.app/#app"},"mainEntity":[{"@type":"Question","name":"¿Es gratis de verdad?","acceptedAnswer":{"@type":"Answer","text":"Sí. No hace falta cuenta ni registro y no hay límite de cursos. Tampoco hay marcas de agua: el pie del curso lleva un pequeño «Creado con Lienzoo» que puedes quitar en «Curso» antes de descargarlo."}},{"@type":"Question","name":"¿Se sube mi archivo a algún servidor?","acceptedAnswer":{"@type":"Answer","text":"No. Lienzoo abre tu PDF o tu PowerPoint en tu navegador y monta el paquete SCORM en tu propio ordenador. Solo se conecta con otros servicios si aceptas las estadísticas, si insertas un vídeo de YouTube o Vimeo o si buscas imágenes gratis en Pixabay: entonces a Pixabay solo le llega, a través de lienzoo.app, la palabra que buscas. El curso exportado no se conecta con nadie."}},{"@type":"Question","name":"¿Qué archivos puedo usar?","acceptedAnswer":{"@type":"Answer","text":"PDF de hasta 50 MB y 150 páginas, y PowerPoint (.pptx) de hasta 500 MB. Del PowerPoint eliges si mantienes el diseño (cada diapositiva entra como imagen) o si editas los textos (el resultado es aproximado). Los PDF protegidos con contraseña no se abren. También puedes empezar un curso en blanco."}},{"@type":"Question","name":"¿Funciona con Moodle, Chamilo, Canvas o TalentLMS?","acceptedAnswer":{"@type":"Answer","text":"Sí, y con cualquier plataforma de formación compatible con SCORM 1.2. Sube el .zip tal cual, sin descomprimirlo. La plataforma recibe si el curso está completado y, si tiene cuestionario final, la nota y el aprobado o suspenso. Lienzoo exporta solo SCORM 1.2 (no SCORM 2004 ni xAPI)."}},{"@type":"Question","name":"¿Qué actividades puedo añadir?","acceptedAnswer":{"@type":"Answer","text":"Diapositivas ya diseñadas de una galería por tipos (portada, pasos y procesos, preguntas, decisiones…); preguntas de una respuesta, de varias o de verdadero/falso; ejercicios de rellenar huecos, ordenar y relacionar; cuestionario inicial y cuestionario final; juegos (rosco de palabras y concurso por niveles); tarjetas que giran; siete tipos de infografía; zonas sensibles con texto, imagen, vídeo y enlaces; pasos; decisiones con ramas; vídeos con subtítulos; audio o pódcast con transcripción; documentos para descargar (PDF y Office); fondos ilustrados e imágenes del Banco de Lienzoo."}},{"@type":"Question","name":"¿Puedo seguir otro día con mi curso?","acceptedAnswer":{"@type":"Answer","text":"Sí. «Guardar copia» guarda un archivo .lienzoo en tu ordenador, y lo vuelves a abrir arrastrándolo a la zona de arriba o eligiéndolo con «Elegir archivo». Mientras trabajas queda además una copia provisional en este navegador, por si lo cierras sin guardar copia. Los proyectos guardados con versiones anteriores también se abren."}},{"@type":"Question","name":"¿En qué se diferencia de Articulate Storyline o iSpring Suite?","acceptedAnswer":{"@type":"Answer","text":"Lienzoo es gratis, funciona en el navegador sin instalar nada y parte de tu PDF o tu PowerPoint. Esas herramientas de autor son de pago y hacen más cosas: animaciones con línea de tiempo, disparadores, narración, más tipos de pregunta y otros formatos como SCORM 2004 o xAPI. Lienzoo no hace nada de eso: es un editor sencillo, sin líneas de tiempo, con animaciones sencillas de entrada y de transición."}},{"@type":"Question","name":"¿En qué idiomas está?","acceptedAnswer":{"@type":"Answer","text":"El editor y su ayuda están en español, inglés, portugués de Brasil y francés. Los botones y mensajes del curso que ve el alumno pueden ir en esos cuatro idiomas, y el contenido lo escribes tú en el idioma que quieras. Un mismo curso puede estar en varios idiomas (lo traduces tú o con la IA que uses) y sale un SCORM por idioma."}},{"@type":"Question","name":"¿Es accesible el curso que creo?","acceptedAnswer":{"@type":"Answer","text":"Lienzoo está diseñada para WCAG 2.2 AA y la comprobamos con herramientas automáticas y solo con teclado. El curso tiene un modo accesible para el alumno. Falta la revisión con personas usuarias de lectores de pantalla y no tiene ninguna certificación. Los textos alternativos y los subtítulos de tu contenido los escribes tú."}},{"@type":"Question","name":"¿Puedo usarlo en el móvil?","acceptedAnswer":{"@type":"Answer","text":"En el móvil puedes revisar el curso, verlo en la vista previa y exportarlo. Para editar con comodidad, usa un ordenador o una tablet. El curso que descargas se ve bien en el móvil: allí se abre, si quieres, en una página que se desplaza."}},{"@type":"Question","name":"¿Necesito conexión a internet?","acceptedAnswer":{"@type":"Answer","text":"Sí, mientras la usas: el navegador descarga los componentes de la propia herramienta. Tu archivo no viaja."}}]}]}</script>
+<link rel="stylesheet" href="lib/fonts/fonts.css?v=1.2.0">
+<link rel="stylesheet" href="css/marca-base.css?v=1.2.0">
+<link rel="stylesheet" href="styles.css?v=1.2.0">
+<link rel="stylesheet" href="css/noche.css?v=1.2.0">
+<link rel="stylesheet" href="css/marca.css?v=1.2.0">
+<link rel="stylesheet" href="css/portada.css?v=1.2.0">
+<link rel="stylesheet" href="css/idioma.css?v=1.2.0">
+<link rel="stylesheet" href="css/galeria.css?v=1.2.0">
+<link rel="stylesheet" href="css/anadir.css?v=1.2.0">
+<link rel="stylesheet" href="css/banco.css?v=1.2.0">
+<link rel="stylesheet" href="css/medios.css?v=1.2.0">
+<link rel="stylesheet" href="css/editor-lienzo.css?v=1.2.0">
+<link rel="stylesheet" href="css/juegos.css?v=1.2.0">
+<link rel="stylesheet" href="css/traducir-ia.css?v=1.2.0">
+<link rel="stylesheet" href="css/editor-idiomas.css?v=1.2.0">
+<link rel="stylesheet" href="css/exportar-idiomas.css?v=1.2.0">
+<link rel="stylesheet" href="css/carpeta.css?v=1.2.0">
+<link rel="stylesheet" href="css/video-ix.css?v=1.2.0">
+<link rel="stylesheet" href="css/v20-1.css?v=1.2.0">
+<link rel="stylesheet" href="css/web-v20-1.css?v=1.2.0">
+<link rel="stylesheet" href="css/web-video.css?v=1.2.0">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<script src="js/i18n.js?v=1.2.0"></script>
+<script src="js/portada.js?v=1.2.0"></script>
+<script src="js/idioma.js?v=1.2.0" defer></script>
+</head>
+<body>
+<a class="skip" href="#herramienta">Ir a la herramienta</a>
+
+<div id="landing">
+<header class="site lp-top">
+  <div class="lp-wrap lp-bar">
+    <a class="logo" href="/"><svg class="lz-logo" viewBox="0 0 260 70" role="img" aria-label="Lienzoo"><use href="img/lienzoo.svg#firma"/></svg></a>
+    <button type="button" class="lp-menu-btn" id="lp-menu-btn" aria-expanded="false" aria-controls="lp-nav" hidden><svg class="lp-mb-ic lp-mb-o" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="lp-mb-ic lp-mb-x" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lp-mb-o">Menú</span><span class="lp-mb-x">Cerrar</span></button>
+    <nav class="menu lp-nav" id="lp-nav" aria-label="Principal">
+      <a class="lp-sec" href="funcionalidades/"><svg class="lp-nic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 4.6 4.7 1.4-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4zM18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Funcionalidades</a>
+      <a class="lp-sec" href="#como"><svg class="lp-nic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20h5v-5h5v-5h5V4M15 4h3v3"/></svg>Cómo funciona</a>
+      <a class="lp-sec" href="#crear"><svg class="lp-nic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></svg>Qué puedes crear</a>
+      <a class="lp-sec" href="#accesibilidad"><svg class="lp-nic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 7.6h.01M7.5 10.2l4.5 1 4.5-1M12 11.2v2.8l-2.2 3.6M12 14l2.2 3.6"/></svg>Accesibilidad</a>
+      <a class="lp-sec" href="#preguntas"><svg class="lp-nic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11h-9l-5 4v-4H4zM10 9.2a2 2 0 113 1.7c-.7.4-1 .8-1 1.4M12 13.8h.01"/></svg>Preguntas</a>
+    </nav>
+    <a class="lp-btn lp-btn-d" href="#herramienta">Abrir el editor<svg class="lp-ic lp-arr" aria-hidden="true"><use href="img/portada.svg#i-arrow"/></svg></a>
+    <div class="lang-sel">
+      <button type="button" class="lang-btn" aria-expanded="false" aria-controls="lang-list"><svg class="lang-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg><span class="vh">Idioma: </span><span class="lang-cur">Español</span><svg class="lang-chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4"/></svg></button>
+      <ul class="lang-list" id="lang-list" hidden>
+        <li><a href="/" hreflang="es" lang="es" aria-current="true">Español</a></li>
+        <li><a href="/en/" hreflang="en" lang="en" class="lang-link">English</a></li>
+        <li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/pt/" hreflang="pt" lang="pt-BR">Português</a></li>
+      </ul>
+      <noscript><a class="lang-nojs" href="/en/" hreflang="en" lang="en">English</a></noscript>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="lp-hero" aria-labelledby="h-hero">
+    <div class="lp-wrap lp-hero-grid">
+      <div class="lp-hero-text">
+        <p class="lp-chip rv">Gratis · Sin registro · Tu archivo se queda en tu equipo</p>
+        <h1 id="h-hero">Crea cursos SCORM profesionales. Gratis, sin licencias.</h1>
+        <p class="lead rv">Convierte tu PDF o PowerPoint en un curso interactivo y descarga tu SCORM. Sin saber diseñar, sin instalar nada y sin que tus archivos salgan de tu ordenador.</p>
+        <div class="lp-actions rv">
+          <a class="lp-btn lp-btn-s lp-repo" href="https://github.com/annuska21/lienzoo" id="hero-repo" rel="noopener"><span class="lp-pic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span>Código abierto<svg class="lp-ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="visually-hidden"> (GitHub)</span></a>
+        </div>
+      </div>
+    <div class="lp-hero-tool">
+    <div class="tool rv" id="herramienta" aria-labelledby="tooltitle">
+      <h2 class="visually-hidden" id="tooltitle">Empieza tu curso</h2>
+      <div id="pick">
+        <div class="drop" id="drop" role="button" tabindex="0" aria-describedby="droptip">
+          <span class="drop-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>
+          </span>
+          <strong>Arrastra aquí tu PDF, PowerPoint o proyecto</strong>
+          <small id="droptip">.pdf hasta 50 MB y 150 páginas · .pptx hasta 500 MB · proyecto .lienzoo</small>
+          <span class="fake-btn" aria-hidden="true">Elegir archivo<span class="arr"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        </div>
+        <input type="file" id="file" accept=".pdf,.pptx,.lienzoo,.curiosea,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation" hidden>
+        <div class="alt-start" role="group" aria-label="Otras formas de empezar">
+          <span aria-hidden="true">o</span>
+          <button type="button" class="linkbtn" id="blank-layout">empieza un curso en blanco</button>
+        </div>
+      </div>
+
+      <div id="pptxmode" hidden>
+        <p class="tool-kicker">PowerPoint detectado</p>
+        <p class="tool-title" id="pptxname"></p>
+        <fieldset class="modes">
+          <legend>¿Cómo quieres importarlo?</legend>
+          <label class="mode"><input type="radio" name="pmode" value="design" checked>
+            <span><b>Mantener el diseño</b><small>Cada diapositiva entra como una imagen. Se ve casi igual, pero los textos no se pueden editar (sí añadir encima).</small></span></label>
+          <label class="mode"><input type="radio" name="pmode" value="edit">
+            <span><b>Editar los textos</b><small>Textos, imágenes y formas quedan como elementos editables. El resultado es aproximado.</small></span></label>
+        </fieldset>
+        <details class="losses"><summary>Qué se pierde al importar un PowerPoint</summary><ul id="losslist"></ul>
+          <p>Si necesitas un resultado idéntico, guarda la presentación como PDF desde PowerPoint e impórtala aquí.</p></details>
+        <div class="row-actions">
+          <button class="btn" type="button" id="pptxgo">Importar</button>
+          <button class="btn ghost" type="button" id="pptxcancel">Elegir otro archivo</button>
+        </div>
+      </div>
+
+      <div class="progress" id="progress" hidden>
+        <div class="bar-track"><i id="barfill"></i></div>
+        <p id="progtext" aria-live="polite">Preparando…</p>
+      </div>
+      <div class="msg err" id="error" role="alert" hidden></div>
+    </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="lp-sec-block" id="como" aria-labelledby="h-como">
+    <div class="lp-wrap">
+      <div class="lp-head rv"><p class="eyebrow">Cómo funciona</p><h2 class="h2" id="h-como">Del documento al curso en tres pasos</h2></div>
+      <ol class="lp-grid lp-g3 lp-steps">
+        <li class="lp-card rv"><span class="lp-n" aria-hidden="true">1</span><h3>Elige tu archivo</h3><p>Un PDF o un PowerPoint. Cada página se convierte en una diapositiva del curso.</p></li>
+        <li class="lp-card rv"><span class="lp-n" aria-hidden="true">2</span><h3>Añade actividades</h3><p>Preguntas con nota, tarjetas que giran, zonas sensibles, vídeos y más.</p></li>
+        <li class="lp-card rv"><span class="lp-n" aria-hidden="true">3</span><h3>Descarga tu curso SCORM</h3><p>Un .zip SCORM 1.2 para Moodle, Chamilo, Canvas, TalentLMS u otra plataforma.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="lp-sec-block" id="para-quien" aria-labelledby="h-quien">
+    <div class="lp-wrap">
+      <div class="lp-head rv"><p class="eyebrow">Para quién es</p><h2 class="h2" id="h-quien">Para quien crea formación y no quiere pelearse con el software</h2></div>
+      <ul class="lp-grid lp-g4">
+        <li class="lp-card rv"><span class="lp-icb"><svg class="lp-ic" aria-hidden="true"><use href="img/portada.svg#i-user"/></svg></span><h3>Diseño instruccional</h3><p>Prototipos y cursos rápidos a partir del material que ya existe.</p></li>
+        <li class="lp-card rv"><span class="lp-icb"><svg class="lp-ic" aria-hidden="true"><use href="img/portada.svg#i-cap"/></svg></span><h3>Docentes y Moodle</h3><p>Tus presentaciones, convertidas en actividades con nota.</p></li>
+        <li class="lp-card rv"><span class="lp-icb"><svg class="lp-ic" aria-hidden="true"><use href="img/portada.svg#i-team"/></svg></span><h3>Equipos de formación</h3><p>Compliance y formación interna sin licencias ni instalaciones.</p></li>
+        <li class="lp-card rv"><span class="lp-icb"><svg class="lp-ic" aria-hidden="true"><use href="img/portada.svg#i-lock"/></svg></span><h3>Datos sensibles</h3><p>El documento se abre y se convierte en tu navegador: no hay servidor que lo reciba.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="lp-sec-block" id="crear" aria-labelledby="h-crear">
+    <div class="lp-wrap">
+      <div class="lp-head rv"><p class="eyebrow">Qué puedes crear</p><h2 class="h2" id="h-crear">Más que un PDF pasado a SCORM</h2><p class="lead">Parte de tu documento o de un curso en blanco y añade estos elementos.</p></div>
+      <ul class="lp-grid lp-g4">
+        <li class="lp-card rv"><span class="lp-icb"><svg class="lp-ic" aria-hidden="true"><use href="img/portada.svg#i-q"/></svg></span><h3>Preguntas con nota</h3><p>De repaso o de evaluación: una respuesta, varias o verdadero/falso, con retroalimentación.</p></li>
+        <li class="lp-card rv"><span class="lp-icb"><svg class="lp-ic" aria-hidden="true"><use href="img/portada.svg#i-flag"/></svg></span><h3>Cuestionario inicial</h3><p>Quien ya domina una sección puede saltársela.</p></li>
+        <li class="lp-card rv"><span class="lp-icb"><svg class="lp-ic" aria-hidden="true"><use href="img/portada.svg#i-trophy"/></svg></span><h3>Cuestionario final</h3><p>Nota mínima, intentos, respuestas barajadas y resultado por secciones.</p></li>
+        <li class="lp-card rv"><span class="lp-icb"><svg class="lp-ic" aria-hidden="true"><use href="img/portada.svg#i-flip"/></svg></span><h3>Tarjetas que giran</h3><p>Pregunta o concepto delante, respuesta detrás.</p></li>
+        <li class="lp-card rv"><span class="lp-icb"><svg class="lp-ic" aria-hidden="true"><use href="img/portada.svg#i-pin"/></svg></span><h3>Zonas sensibles</h3><p>Puntos sobre una imagen que abren texto, imagen, vídeo o enlaces.</p></li>
+        <li class="lp-card rv"><span class="lp-icb"><svg class="lp-ic" aria-hidden="true"><use href="img/portada.svg#i-info"/></svg></span><h3>Infografías</h3><p>Siete tipos: paneles horizontales, paneles verticales, pirámide, sectores, línea de tiempo, puzle y camino.</p></li>
+        <li class="lp-card rv"><span class="lp-icb"><svg class="lp-ic" aria-hidden="true"><use href="img/portada.svg#i-steps"/></svg></span><h3>Pasos</h3><p>Un proceso que se recorre paso a paso.</p></li>
+        <li class="lp-card rv"><span class="lp-icb"><svg class="lp-ic" aria-hidden="true"><use href="img/portada.svg#i-branch"/></svg></span><h3>Decisiones con ramas</h3><p>Cada opción lleva a su propia respuesta: escenarios y casos.</p></li>
+        <li class="lp-card rv"><span class="lp-icb"><svg class="lp-ic" aria-hidden="true"><use href="img/portada.svg#i-play"/></svg></span><h3>Vídeos</h3><p>Archivo MP4 o WebM con subtítulos, o enlace de YouTube o Vimeo.</p></li>
+        <li class="lp-card rv"><span class="lp-icb"><svg class="lp-ic" aria-hidden="true"><use href="img/portada.svg#i-grid"/></svg></span><h3>Índice visual</h3><p>Las secciones como tarjetas, cada una con su icono.</p></li>
+        <li class="lp-card rv"><span class="lp-icb"><svg class="lp-ic" aria-hidden="true"><use href="img/portada.svg#i-scroll"/></svg></span><h3>Por diapositivas o vertical</h3><p>Diapositiva a diapositiva o en una página que se desplaza.</p></li>
+        <li class="lp-card rv"><span class="lp-icb"><svg class="lp-ic" aria-hidden="true"><use href="img/portada.svg#i-palette"/></svg></span><h3>Diseño a tu gusto</h3><p>Colores, tipografías, márgenes y fondos, o una combinación lista.</p></li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section class="lp-sec-block" id="diferencia" aria-labelledby="h-compara">
+    <div class="lp-wrap">
+      <div class="lp-head rv"><p class="eyebrow">En qué se diferencia</p><h2 class="h2" id="h-compara">Empiezas con lo que ya tienes</h2><p class="lead">Muchas herramientas parten de una página en blanco. Lienzoo parte de tu PDF o tu PowerPoint y te deja convertirlo en actividades.</p></div>
+      <ul class="lp-grid lp-g4 lp-diff">
+        <li class="lp-card rv"><h3>Tu material, editable</h3><p>Subes tu PDF o tu PowerPoint y sale un curso que puedes ordenar, completar y convertir en actividades.</p></li>
+        <li class="lp-card rv"><h3>Actividades interactivas</h3><p>Preguntas de repaso y de evaluación, cuestionario inicial y final, tarjetas que giran, infografías, zonas sensibles y vídeo con subtítulos.</p></li>
+        <li class="lp-card rv"><h3>Accesibilidad trabajada</h3><p>Revisada en cada versión, con modo accesible para el alumno.</p></li>
+        <li class="lp-card rv"><h3>Gratis y en tu equipo</h3><p>Sin cuentas y sin marcas de agua. Tu curso no sale de tu equipo: no se sube a ningún servidor. En español, inglés, portugués y francés.</p></li>
+      </ul>
+    <div class="table-wrap rv" role="region" aria-label="Tabla comparativa (se desplaza en horizontal)" tabindex="0">
+      <table class="compare">
+        <thead><tr><th scope="col"><span class="visually-hidden">Característica</span></th><th scope="col" class="us">Lienzoo</th><th scope="col">Conversores en línea</th><th scope="col">Herramientas de autor de escritorio</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Parte de tu PDF o PowerPoint</th><td class="us" data-label="Lienzoo"><span>Sí, de los dos, y lo editas</span></td><td data-label="Conversores en línea"><span>Depende del servicio</span></td><td data-label="Herramientas de autor de escritorio"><span>PowerPoint, a veces</span></td></tr>
+          <tr><th scope="row">¿Tu archivo se sube a un servidor?</th><td class="us" data-label="Lienzoo"><span><b>No</b>, todo en tu navegador</span></td><td data-label="Conversores en línea"><span>Sí, normalmente</span></td><td data-label="Herramientas de autor de escritorio"><span>No</span></td></tr>
+          <tr><th scope="row">Precio y registro</th><td class="us" data-label="Lienzoo"><span>Gratis, sin registro</span></td><td data-label="Conversores en línea"><span>Depende del servicio</span></td><td data-label="Herramientas de autor de escritorio"><span>Gratis o de pago</span></td></tr>
+          <tr><th scope="row">Marcas de agua</th><td class="us" data-label="Lienzoo"><span>No</span></td><td data-label="Conversores en línea"><span>A veces, en la versión gratuita</span></td><td data-label="Herramientas de autor de escritorio"><span>No</span></td></tr>
+          <tr><th scope="row">Instalación</th><td class="us" data-label="Lienzoo"><span>Ninguna</span></td><td data-label="Conversores en línea"><span>Ninguna</span></td><td data-label="Herramientas de autor de escritorio"><span>Programa en el ordenador</span></td></tr>
+          <tr><th scope="row">Interacciones (tarjetas, zonas sensibles, infografías, pasos, decisiones)</th><td class="us" data-label="Lienzoo"><span>Sí</span></td><td data-label="Conversores en línea"><span>Depende del servicio</span></td><td data-label="Herramientas de autor de escritorio"><span>Sí</span></td></tr>
+          <tr><th scope="row">Formatos de exportación</th><td class="us" data-label="Lienzoo"><span>SCORM 1.2 y PDF</span></td><td data-label="Conversores en línea"><span>SCORM (versión según el servicio)</span></td><td data-label="Herramientas de autor de escritorio"><span>Varios (SCORM, xAPI…)</span></td></tr>
+          <tr><th scope="row">Animaciones con línea de tiempo, disparadores, narración</th><td class="us" data-label="Lienzoo"><span>No</span></td><td data-label="Conversores en línea"><span>Depende del servicio</span></td><td data-label="Herramientas de autor de escritorio"><span>Sí</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tnote rv">Lo de Lienzoo está comprobado en la herramienta. Las otras columnas describen lo habitual en cada tipo de herramienta y pueden variar.</p>
+    </div>
+  </section>
+
+  <section class="lp-sec-block" id="accesibilidad" aria-labelledby="h-a11y">
+    <div class="lp-wrap">
+      <div class="lp-a11y rv">
+        <div class="lp-a11y-text">
+          <p class="eyebrow">Accesibilidad</p>
+          <h2 class="h2" id="h-a11y">Cursos que todo el mundo puede hacer</h2>
+          <p>Diseñada para cumplir WCAG 2.2 AA. Lo comprobamos con herramientas automáticas (axe) y recorriendo los cursos solo con teclado. Todavía no la han revisado personas usuarias de lectores de pantalla: lo haremos y lo contaremos aquí. No tiene ninguna certificación.</p>
+          <ul>
+            <li>Se maneja entera con teclado, con foco visible.</li>
+            <li>Modo accesible en el curso: orden de lectura lineal y botón «Ver texto».</li>
+            <li>Textos alternativos en imágenes y subtítulos .vtt en los vídeos.</li>
+            <li>Colores con contraste AA en las combinaciones de Diseño.</li>
+            <li>Respeta «reducir movimiento» del sistema.</li>
+          </ul>
+        </div>
+        <ul class="pstatus lp-status">
+          <li><span class="d ok" aria-hidden="true"></span><span><b>Herramientas automáticas</b> Comprobado en cada versión.</span></li>
+          <li><span class="d ok" aria-hidden="true"></span><span><b>Solo con teclado</b> Comprobado en el editor y en el curso.</span></li>
+          <li><span class="d" aria-hidden="true"></span><span><b>Personas usuarias de lectores de pantalla</b> Pendiente.</span></li>
+          <li><span class="d" aria-hidden="true"></span><span><b>Lo que depende de ti</b> Escribir los textos alternativos y subtítulos de tu contenido.</span></li>
+        </ul>
+      </div>
+      <p class="lp-more rv"><a class="lp-btn lp-btn-s" href="saber-mas/"><span class="lp-pic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg></span>Saber más: funciones, privacidad, límites y preguntas</a></p>
+    </div>
+  </section>
+
+  <section class="lp-sec-block" id="preguntas" aria-labelledby="h-faq">
+    <div class="lp-wrap">
+      <div class="lp-head rv"><p class="eyebrow">Preguntas frecuentes</p><h2 class="h2" id="h-faq">Lo que suele preguntarse</h2></div>
+      <div class="lp-faq">
+        <details class="rv"><summary>¿Es gratis de verdad?</summary><div class="lp-faq-a"><p>Sí. No hace falta cuenta ni registro y no hay límite de cursos. Tampoco hay marcas de agua: el pie del curso lleva un pequeño «Creado con Lienzoo» que puedes quitar en «Curso» antes de descargarlo.</p></div></details>
+        <details class="rv"><summary>¿Se sube mi archivo a algún servidor?</summary><div class="lp-faq-a"><p>No. Lienzoo abre tu PDF o tu PowerPoint en tu navegador y monta el paquete SCORM en tu propio ordenador. Solo se conecta con otros servicios si aceptas las estadísticas, si insertas un vídeo de YouTube o Vimeo o si buscas imágenes gratis en Pixabay: entonces a Pixabay solo le llega, a través de lienzoo.app, la palabra que buscas. El curso exportado no se conecta con nadie.</p></div></details>
+        <details class="rv"><summary>¿Qué archivos puedo usar?</summary><div class="lp-faq-a"><p>PDF de hasta 50 MB y 150 páginas, y PowerPoint (.pptx) de hasta 500 MB. Del PowerPoint eliges si mantienes el diseño (cada diapositiva entra como imagen) o si editas los textos (el resultado es aproximado). Los PDF protegidos con contraseña no se abren. También puedes empezar un curso en blanco.</p></div></details>
+        <details class="rv"><summary>¿Funciona con Moodle, Chamilo, Canvas o TalentLMS?</summary><div class="lp-faq-a"><p>Sí, y con cualquier plataforma de formación compatible con SCORM 1.2. Sube el .zip tal cual, sin descomprimirlo. La plataforma recibe si el curso está completado y, si tiene cuestionario final, la nota y el aprobado o suspenso. Lienzoo exporta solo SCORM 1.2 (no SCORM 2004 ni xAPI).</p></div></details>
+        <details class="rv"><summary>¿Qué actividades puedo añadir?</summary><div class="lp-faq-a"><p>Diapositivas ya diseñadas de una galería por tipos (portada, pasos y procesos, preguntas, decisiones…); preguntas de una respuesta, de varias o de verdadero/falso; ejercicios de rellenar huecos, ordenar y relacionar; cuestionario inicial y cuestionario final; juegos (rosco de palabras y concurso por niveles); tarjetas que giran; siete tipos de infografía; zonas sensibles con texto, imagen, vídeo y enlaces; pasos; decisiones con ramas; vídeos con subtítulos; audio o pódcast con transcripción; documentos para descargar (PDF y Office); fondos ilustrados e imágenes del Banco de Lienzoo.</p></div></details>
+        <details class="rv"><summary>¿Puedo seguir otro día con mi curso?</summary><div class="lp-faq-a"><p>Sí. «Guardar copia» guarda un archivo .lienzoo en tu ordenador, y lo vuelves a abrir arrastrándolo a la zona de arriba o eligiéndolo con «Elegir archivo». Mientras trabajas queda además una copia provisional en este navegador, por si lo cierras sin guardar copia. Los proyectos guardados con versiones anteriores también se abren.</p></div></details>
+        <details class="rv"><summary>¿En qué se diferencia de Articulate Storyline o iSpring Suite?</summary><div class="lp-faq-a"><p>Lienzoo es gratis, funciona en el navegador sin instalar nada y parte de tu PDF o tu PowerPoint. Esas herramientas de autor son de pago y hacen más cosas: animaciones con línea de tiempo, disparadores, narración, más tipos de pregunta y otros formatos como SCORM 2004 o xAPI. Lienzoo no hace nada de eso: es un editor sencillo, sin líneas de tiempo, con animaciones sencillas de entrada y de transición.</p></div></details>
+        <details class="rv"><summary>¿En qué idiomas está?</summary><div class="lp-faq-a"><p>El editor y su ayuda están en español, inglés, portugués de Brasil y francés. Los botones y mensajes del curso que ve el alumno pueden ir en esos cuatro idiomas, y el contenido lo escribes tú en el idioma que quieras. Un mismo curso puede estar en varios idiomas (lo traduces tú o con la IA que uses) y sale un SCORM por idioma.</p></div></details>
+        <details class="rv"><summary>¿Es accesible el curso que creo?</summary><div class="lp-faq-a"><p>Lienzoo está diseñada para WCAG 2.2 AA y la comprobamos con herramientas automáticas y solo con teclado. El curso tiene un modo accesible para el alumno. Falta la revisión con personas usuarias de lectores de pantalla y no tiene ninguna certificación. Los textos alternativos y los subtítulos de tu contenido los escribes tú.</p></div></details>
+        <details class="rv"><summary>¿Puedo usarlo en el móvil?</summary><div class="lp-faq-a"><p>En el móvil puedes revisar el curso, verlo en la vista previa y exportarlo. Para editar con comodidad, usa un ordenador o una tablet. El curso que descargas se ve bien en el móvil: allí se abre, si quieres, en una página que se desplaza.</p></div></details>
+        <details class="rv"><summary>¿Necesito conexión a internet?</summary><div class="lp-faq-a"><p>Sí, mientras la usas: el navegador descarga los componentes de la propia herramienta. Tu archivo no viaja.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-sec-block" id="novedades" aria-labelledby="h-news">
+    <div class="lp-wrap lp-news-grid">
+      <div class="lp-head rv"><p class="eyebrow">Novedades</p><h2 class="h2" id="h-news">Qué hay de nuevo</h2></div>
+      <div class="rv">
+        <ul class="lp-news">
+          <li><b>Más fácil de usar.</b> Diseño y «Curso» van por pestañas, y Exportar reúne en una sola ventana todo lo que conviene revisar antes.</li>
+          <li><b>Preguntas más claras.</b> En el editor ves cuál es la respuesta correcta y escribes en la misma diapositiva qué se dice si acierta y si falla. En el repaso, el alumno puede intentarlo otra vez antes de ver la respuesta, y cada cuestionario decide si muestra la correcta.</li>
+          <li><b>Juegos más a mano.</b> El rosco y el concurso tienen su propio apartado al añadir una diapositiva, y el buscador entiende otras palabras para encontrarlos.</li>
+          <li><b>Botones nuevos en el curso.</b> Más visibles y con la flecha que se mueve; al llegar al final hay un botón «Terminar», y el rosco enseña sus instrucciones.</li>
+          <li><b>«Guardar copia».</b> Así se llama ahora el botón que guarda tu proyecto en el ordenador, y Lienzoo te avisa si tienes el curso abierto en otra pestaña.</li>
+          <li><b>Un curso, varios idiomas.</b> Añade idiomas en «Curso», traduce los textos tú o con la IA que uses y descarga un SCORM por idioma.</li>
+        </ul>
+        <p class="lp-beta">Lienzoo se mejora cada semana, así que algo puede fallar. Revisa tu curso en la vista previa y en tu plataforma antes de publicarlo. ¿Ves un fallo? <a href="https://curiosea.org/contacto/" target="_blank" rel="noopener">Cuéntanoslo<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot lp-foot">
+  <div class="lp-wrap lp-foot-grid">
+    <div>
+      <a class="logo" href="/"><svg class="lz-logo" viewBox="0 0 260 70" role="img" aria-label="Lienzoo"><use href="img/lienzoo.svg#firma"/></svg></a>
+      <p class="lp-foot-lema"><span lang="en">PDF &amp; PowerPoint to SCORM.</span> Gratis, sin registro y en tu navegador.</p>
+      <p class="foot-aviso foot-autora">Lienzoo es un proyecto independiente · Hecho por <a href="https://curiosea.org/">curiosea</a> · <a href="https://github.com/annuska21/lienzoo" rel="noopener">Código abierto</a></p>
+      <p class="foot-aviso foot-colabora">¿Quieres colaborar? Escríbenos a <a href="mailto:hola@curiosea.org">hola@curiosea.org</a></p>
+    </div>
+    <nav aria-labelledby="foot-prod">
+      <h2 class="lp-foot-h" id="foot-prod">Producto</h2>
+      <ul><li><a href="#herramienta">Abrir el editor</a></li><li><a href="funcionalidades/">Funcionalidades</a></li><li><a href="ayuda/">Ayuda</a></li><li><a href="saber-mas/">Saber más</a></li><li><a href="que-es-scorm/">Qué es SCORM</a></li><li><a href="herramienta-de-autor-scorm-gratis/">Herramienta de autor gratis</a></li><li><a href="#novedades">Novedades</a></li></ul>
+    </nav>
+    <nav aria-labelledby="foot-legal">
+      <h2 class="lp-foot-h" id="foot-legal">Legal</h2>
+      <ul><li><a href="aviso-legal/">Aviso legal</a></li><li><a href="privacidad/">Privacidad</a></li><li><a href="accesibilidad/">Declaración de accesibilidad</a></li><li><a href="cookies/">Cookies</a></li></ul>
+    </nav>
+  </div>
+  <div class="lp-wrap"><p class="foot-aviso" id="foot-aviso">Herramienta de uso gratuito. Lienzoo no garantiza su compatibilidad con todas las plataformas de formación ni se responsabiliza del contenido que cada persona crea con ella.</p></div>
+</footer>
+</div>
+
+<div id="editor" hidden>
+  <header class="ed-top">
+    <span class="ed-logo"><svg class="lz-logo" viewBox="0 0 260 70" role="img" aria-label="Lienzoo"><use href="img/lienzoo.svg#firma"/></svg></span>
+    <label class="visually-hidden" for="ed-title">Título del curso</label>
+    <input id="ed-title" class="ed-title" type="text" maxlength="200" autocomplete="off">
+    <button type="button" id="save-chip" class="save-chip off" data-s="Sin copia" aria-label="Sin copia (Sin copia automática). ¿Dónde está guardado tu curso?" aria-expanded="false" aria-controls="save-pop" hidden><span class="sc-ic" aria-hidden="true">○</span><span class="sc-t">Sin copia</span></button>
+    <div class="ed-hist" role="group" aria-label="Deshacer y rehacer">
+      <button type="button" class="tbtn icon" id="btn-undo" aria-label="Deshacer (Ctrl+Z)" title="Deshacer (Ctrl+Z)" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+      <button type="button" class="tbtn icon" id="btn-redo" aria-label="Rehacer (Ctrl+Y)" title="Rehacer (Ctrl+Y)" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+    </div>
+    <span class="ed-gap" aria-hidden="true"></span>
+    <div class="ed-top-actions">
+      <div class="splitbtn pv-icon menuwrap" id="pv-split" role="group" aria-label="Vista previa"><button type="button" class="tbtn icon split-main" id="btn-preview" aria-label="Vista previa" title="Vista previa: ver esta diapositiva como el alumno (Ctrl+Mayús+P)" aria-keyshortcuts="Control+Shift+P"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span class="tl visually-hidden"><span class="pv-mode" id="pv-mode-l">: esta diapositiva</span></span></button><button type="button" class="tbtn icon split-more" id="btn-preview-more" aria-label="Más opciones de vista previa" title="Más opciones de vista previa" aria-haspopup="true" aria-expanded="false" aria-controls="pvmenu"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="menu-pop" id="pvmenu" role="menu" aria-label="Vista previa" hidden><button type="button" role="menuitem" id="pv-one" data-pv="one" aria-keyshortcuts="Control+Shift+P"><b>Esta diapositiva</b><small>Ctrl + Mayús + P · solo la que estás editando</small></button><button type="button" role="menuitem" id="pv-all" data-pv="all" aria-keyshortcuts="Control+Alt+P"><b>Todo el curso desde el principio</b><small>Ctrl + Alt + P · como lo verá el alumno</small></button><button type="button" role="menuitem" id="pv-from" data-pv="from"><b>Todo el curso desde esta diapositiva</b><small>sigue hasta el final del curso</small></button></div></div>
+      <button type="button" class="tbtn" id="btn-save" aria-label="Guardar copia" title="Guarda una copia del proyecto (.lienzoo) en tu equipo para seguir otro día"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span class="tl">Guardar copia</span></button>
+ 
+      <button type="button" class="tbtn exp-btn" id="btn-export" aria-haspopup="dialog" aria-controls="dlg-export"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Exportar</button>
+      <button type="button" class="tbtn icon" id="btn-close" aria-label="Cerrar el editor" title="Cerrar el editor"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </header>
+  <div class="lzi-band" id="lzi-band" role="region" aria-label="Traducción" hidden>
+    <label for="lzi-ed" class="lzi-band-l">Editando en</label>
+    <select id="lzi-ed" class="lzi-sel"></select>
+    <button type="button" class="lzi-dl" id="lzi-dl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar textos</button>
+    <button type="button" class="lzi-paste" id="lzi-paste">Pegar o subir traducción</button>
+    <span class="lzi-next-w" id="lzi-next-w" hidden><span class="lzi-cnt" id="lzi-cnt"></span><button type="button" class="lzi-next" id="lzi-next" aria-describedby="lzi-cnt">Siguiente pendiente<span aria-hidden="true"> →</span></button></span>
+  </div>
+
+  <div class="ed-shell">
+    <nav class="ed-nav" aria-label="Secciones del editor">
+      <button type="button" class="navbtn" id="nav-edit" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Contenido</span></button>
+      <button type="button" class="navbtn" id="nav-design"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7h2A5.6 5.6 0 0 0 22 11 9.9 9.9 0 0 0 12 2Z"/></svg><span>Diseño</span></button>
+      <button type="button" class="navbtn" id="btn-settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></svg><span>Curso</span></button>
+      <button type="button" class="navbtn navpref" id="btn-prefs" aria-haspopup="dialog" aria-controls="dlg-prefs"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Preferencias</span></button>
+      <button type="button" class="navfold" id="btn-fold" aria-expanded="true" aria-controls="slides-col" aria-label="Plegar el panel de diapositivas" title="Plegar el panel de diapositivas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+    </nav>
+
+    <p class="mobile-note">En el móvil puedes revisar el curso, verlo en la vista previa y exportarlo. Para editar con comodidad, usa un ordenador o una tablet.</p>
+    <div class="ed-body" id="view-edit">
+      <aside class="ed-slides" id="slides-col" aria-labelledby="slides-h">
+        <div class="panel-head">
+          <h2 id="slides-h"><span class="ed-logo-m" aria-hidden="true"><svg class="lz-logo" viewBox="0 0 260 70" focusable="false"><use href="img/lienzoo.svg#firma"/></svg></span>Diapositivas</h2>
+        </div>
+ 
+        <div class="slpane" id="pane-list">
+          <p class="visually-hidden" id="reorder-hint">Arrastra para reordenar, o usa Alt + flechas. Clic derecho (o Mayús + F10): más opciones. En la diapositiva seleccionada, Tab lleva a «Subir · Bajar · Mover a…» (una decisión se mueve con sus respuestas).</p>
+          <div class="thscroll" id="thscroll">
+            <ol class="thumbs" id="thumbs" role="tree" aria-labelledby="slides-h" aria-describedby="reorder-hint"></ol>
+          </div>
+        </div>
+        <div class="sl-add">
+          <button type="button" class="btn sl-add-slide" id="btn-add" aria-haspopup="dialog" aria-controls="dlg-gal"><span aria-hidden="true">+</span> Añadir diapositiva</button>
+          <button type="button" class="btn ghost sl-add-sec" id="thumbs-add" title="Añade al final una sección con una diapositiva con maqueta"><span aria-hidden="true">+</span> Añadir sección</button>
+        </div>
+        <p class="ed-made">Lienzoo es un proyecto independiente · Hecho por <a href="https://curiosea.org/" target="_blank" rel="noopener">curiosea<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a> · <a href="https://github.com/annuska21/lienzoo" rel="noopener">Código abierto</a></p>
+        <div class="colresize" id="col-resize" role="separator" aria-orientation="vertical" aria-label="Ancho de la columna de diapositivas" aria-valuemin="160" aria-valuemax="560" aria-valuenow="212" tabindex="0" title="Arrastra para ensanchar la columna (doble clic: ancho normal)"></div>
+      </aside>
+
+      <main class="ed-main" id="ed-main" aria-label="Diapositiva">
+        <div class="ed-toolbar ctxbar" id="toolbar" role="toolbar" aria-labelledby="ctx-kind">
+          <span class="ctx-kind" id="ctx-kind">Diapositiva</span>
+          <div class="ctx-items" id="ctx-items"></div>
+          <div class="tgroup" id="insert-tools" role="group" aria-label="Añadir"><span class="ctx-sep" aria-hidden="true"></span><span class="ctx-gl" aria-hidden="true">Añadir</span>
+            <button type="button" class="tbtn" id="add-text" title="Añadir un texto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7V5h16v2"/><path d="M12 5v14"/><path d="M9 19h6"/></svg><span class="tl">Texto</span></button>
+            <button type="button" class="tbtn" id="add-image" title="Añadir una imagen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span class="tl">Imagen</span></button>
+            <div class="menuwrap">
+              <button type="button" class="tbtn" id="add-shape" title="Añadir una forma" aria-haspopup="true" aria-expanded="false" aria-controls="shapemenu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="10" width="11" height="11" rx="1"/><circle cx="16" cy="8" r="5"/></svg><span class="tl">Forma</span></button>
+              <div class="menu-pop" id="shapemenu" role="menu" hidden>
+                <button type="button" role="menuitem" data-shape="rect">Rectángulo</button>
+                <button type="button" role="menuitem" data-shape="round">Rectángulo redondeado</button>
+                <button type="button" role="menuitem" data-shape="ellipse">Elipse</button>
+              </div>
+            </div>
+            <button type="button" class="tbtn" id="add-video" title="Añadir un vídeo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3z"/></svg><span class="tl">Vídeo</span></button>
+            <input type="file" id="imgfile" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+            <input type="file" id="audiofile" accept=".mp3,.m4a,audio/mpeg,audio/mp4,audio/x-m4a" hidden>
+            <input type="file" id="docfile" accept=".pdf,.docx,.xlsx,.pptx,.odt,.ods,.odp" hidden>
+            <input type="file" id="trfile" accept=".txt,.vtt,text/plain,text/vtt" hidden>
+          </div>
+          <div class="ctx-items ctx-addel" id="ctx-add"><button type="button" class="ctx-btn ctx-add" id="add-el" data-k="add-el" aria-haspopup="dialog" aria-controls="dlg-el" data-tip="Texto, imagen, vídeo, pregunta, tarjetas…"><span aria-hidden="true">+</span> Añadir elemento</button></div>
+          <div class="ctx-items ctx-end" id="ctx-end"><button type="button" class="ctx-btn ctx-opts" id="btn-opts" aria-expanded="false" aria-controls="props" data-k="opts">Editar opciones</button></div>
+        </div>
+
+        <div class="sl-head" id="sl-head">
+          <p class="sl-name"><b id="sl-h-n">Diapositiva 1</b> <span id="sl-h-d"></span></p>
+                  </div>
+        <div class="stage-wrap" id="stage-wrap">
+          <div class="stage" id="stage">
+            <canvas id="slidecanvas" role="img"></canvas>
+            <div class="overlay" id="overlay"></div>
+            <div id="rt-layer"></div>
+          </div>
+          <div class="qeditor" id="qeditor" hidden></div>
+          <div class="slidebar" id="slidebar" role="toolbar" aria-label="Acciones de la diapositiva">
+            <button type="button" class="tbtn icon" id="s-hide" aria-pressed="false" aria-label="Ocultar la diapositiva" title="Ocultar la diapositiva: no sale en el curso"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 6.1A10 10 0 0 1 12 6c6 0 10 6 10 6a17 17 0 0 1-3.2 3.8"/><path d="M6.6 6.6A17 17 0 0 0 2 12s4 6 10 6a9.6 9.6 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button>
+            <button type="button" class="tbtn icon" id="s-dup" aria-label="Duplicar la diapositiva" title="Duplicar la diapositiva"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button>
+            <button type="button" class="tbtn icon" id="s-del" aria-label="Borrar la diapositiva" title="Borrar la diapositiva"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
+            <span class="sb-sep" aria-hidden="true"></span>
+            <button type="button" class="tbtn icon" id="s-prev" aria-label="Diapositiva anterior" title="Diapositiva anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+            <span id="s-pos" class="spos" aria-live="polite">1 / 1</span>
+            <button type="button" class="tbtn icon" id="s-next" aria-label="Diapositiva siguiente" title="Diapositiva siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            <span class="sb-move" hidden><button type="button" class="tbtn icon" id="s-up" aria-label="Mover la diapositiva antes" title="Mover la diapositiva antes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button><button type="button" class="tbtn icon" id="s-down" aria-label="Mover la diapositiva después" title="Mover la diapositiva después"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></span>
+          </div>
+        </div>
+        <p class="visually-hidden" id="live" role="status" aria-live="polite"></p>
+      </main>
+
+      <aside class="ed-props" id="props" aria-labelledby="props-h">
+        <div class="props-top"><h2 id="props-h">Opciones de la diapositiva</h2><button type="button" class="btn props-done" id="props-close">Listo</button></div>
+        <div id="props-body"></div>
+      </aside>
+    </div>
+
+    <section class="ed-view" id="view-design" aria-labelledby="design-h" hidden>
+      <div class="view-in dz dz-tabs">
+        <h2 id="design-h">Diseño del curso</h2>
+        <div class="dz-cols">
+          <div class="dz-card">
+            <div class="lz-tabs" role="tablist" aria-label="Partes del diseño">
+              <button type="button" class="lz-tab" role="tab" id="dz-t-colores" aria-controls="dz-p-colores" aria-selected="true" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="9" r="4"/><circle cx="16" cy="9" r="4"/><circle cx="12" cy="16" r="4"/></svg><span>Colores<span class="dz-flag" id="dz-fl-col" hidden aria-hidden="true">!</span></span><span class="visually-hidden" id="dz-fl-col-t"></span></button>
+              <button type="button" class="lz-tab" role="tab" id="dz-t-letras" aria-controls="dz-p-letras" aria-selected="false" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20 10 4l6 16M6.5 14h7"/><path d="M17 20v-6a2.5 2.5 0 0 1 5 0v6"/></svg><span>Letras</span></button>
+              <button type="button" class="lz-tab" role="tab" id="dz-t-fondo" aria-controls="dz-p-fondo" aria-selected="false" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg><span>Fondo<span class="dz-flag" id="dz-fl-fon" hidden aria-hidden="true">!</span></span><span class="visually-hidden" id="dz-fl-fon-t"></span></button>
+              <button type="button" class="lz-tab" role="tab" id="dz-t-formas" aria-controls="dz-p-formas" aria-selected="false" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="5"/><path d="M7 9h10M7 15h6"/></svg><span>Formas</span></button>
+            </div>
+            <section class="lz-tp" id="dz-p-colores" role="tabpanel" aria-labelledby="dz-t-colores" tabindex="0">
+              <h3 class="dz-h" id="th-presets-h">Combinaciones listas</h3>
+              <div class="dz-combos" id="th-presets" role="radiogroup" aria-labelledby="th-presets-h"></div>
+              <div class="dz-custom" id="th-custom" hidden><span><b>Personalizado</b> · partiste de <span id="th-custom-base"></span></span><button type="button" class="linkbtn" id="th-custom-undo">Volver a <span id="th-custom-base2"></span></button></div>
+              <h3 class="dz-h" id="th-mine-h">Tus colores</h3>
+              <div class="dz-crow"><input type="color" id="th-primary" aria-label="Color principal (selector)"><label for="th-primary-hex" title="Botones, enlaces y etiquetas">Principal</label><input type="text" class="hex" id="th-primary-hex" maxlength="12" spellcheck="false" autocomplete="off" title="# y 6 cifras o letras de la A a la F, como #1A73C9"></div>
+              <div class="dz-crow"><input type="color" id="th-secondary" aria-label="Color de acento (selector)"><label for="th-secondary-hex" title="Tarjetas y detalles">Acento</label><input type="text" class="hex" id="th-secondary-hex" maxlength="12" spellcheck="false" autocomplete="off" title="# y 6 cifras o letras de la A a la F, como #1A73C9"></div>
+              <div class="dz-crow"><input type="color" id="th-text" aria-label="Color del texto (selector)"><label for="th-text-hex" title="Títulos y párrafos">Texto</label><input type="text" class="hex" id="th-text-hex" maxlength="12" spellcheck="false" autocomplete="off" title="# y 6 cifras o letras de la A a la F, como #1A73C9"></div>
+              <p class="msg warn" id="th-hex-err" role="alert" hidden></p>
+              <p class="dz-ok" id="th-ok" role="status"><span aria-hidden="true">✓</span> Todo se lee bien.</p>
+              <div class="dz-contrast" id="th-contrast" role="status" hidden></div>
+              <div class="dz-prev" id="th-live" role="group" aria-labelledby="th-live-l">
+                <span class="dz-prev-l" id="th-live-l">Muestra</span>
+                <span class="dz-pv dz-pv-btn">Botón</span>
+                <span class="dz-pv dz-pv-out">Botón</span>
+                <span class="dz-pv dz-pv-tag">Etiqueta</span>
+                <span class="dz-pv dz-pv-card">Tarjeta</span>
+              </div>
+            </section>
+            <section class="lz-tp" id="dz-p-letras" role="tabpanel" aria-labelledby="dz-t-letras" tabindex="0" hidden>
+              <h3 class="dz-h" id="th-type-h">Estilo de letra</h3>
+              <div class="dz-types" id="th-types" role="radiogroup" aria-labelledby="th-type-h"></div>
+              <div class="dz-custom" id="th-lcustom" hidden><span><b>Personalizado</b> · tipografías elegidas a mano</span><button type="button" class="linkbtn" id="th-lcustom-undo">Volver a <span id="th-lcustom-base"></span></button></div>
+              <details class="dz-fine" id="th-adv">
+                <summary>Elegir cada tipografía · Tus tipografías (<span id="uf-count2">0</span>)</summary>
+                <div class="dz-fonts" role="group" aria-label="Tipografías">
+                  <div class="uf-pick-f"><label class="dz-sel"><span>Títulos</span> <select id="th-head"></select><span class="uf-tag" id="th-head-tag">Del tema</span></label>
+                    <button type="button" class="linkbtn uf-back" id="th-head-back" hidden></button></div>
+                  <div class="uf-pick-f"><label class="dz-sel"><span>Texto</span> <select id="th-body"></select><span class="uf-tag" id="th-body-tag">Del tema</span></label>
+                    <button type="button" class="linkbtn uf-back" id="th-body-back" hidden></button></div>
+                </div>
+                <div class="uf-mine"><div class="uf-mine-h"><h3 class="dz-l" id="uf-h">Tus tipografías <span class="uf-count" id="uf-count">(0)</span></h3></div>
+                  <ul class="uf-list" id="uf-list" aria-labelledby="uf-h"></ul>
+                  <p class="hint uf-empty" id="uf-empty">Ninguna todavía.</p>
+                  <button type="button" class="btn ghost sm uf-add" id="uf-add" title=".woff2, .woff, .ttf u .otf, hasta 2 MB"><span aria-hidden="true">+</span> Añadir tipografía</button>
+                </div>
+              </details>
+            </section>
+            <section class="lz-tp" id="dz-p-fondo" role="tabpanel" aria-labelledby="dz-t-fondo" tabindex="0" hidden>
+              <h3 class="dz-h" id="th-fondo-h">Tipo de fondo</h3>
+              <div class="dz-kinds" id="th-bgkind" role="radiogroup" aria-labelledby="th-fondo-h"></div>
+              <div class="dz-sub" id="th-bg-box" hidden>
+                <div class="dz-crow"><input type="color" id="th-bg" aria-label="Color de fondo (selector)"><label for="th-bg-hex">Código</label><input type="text" class="hex" id="th-bg-hex" maxlength="12" spellcheck="false" autocomplete="off" title="# y 6 cifras o letras de la A a la F, como #1A73C9"></div>
+                <div class="dz-contrast" id="th-contrast-f" role="status" hidden></div>
+              </div>
+              <div class="dz-sub dz-fondo" id="th-fondo-box" hidden>
+                <div id="th-fondo"></div>
+              </div>
+            </section>
+            <section class="lz-tp" id="dz-p-formas" role="tabpanel" aria-labelledby="dz-t-formas" tabindex="0" hidden>
+              <h3 class="dz-h" id="th-corner-h">Esquinas</h3>
+              <div class="dz-corners" id="th-corners" role="radiogroup" aria-labelledby="th-corner-h"></div>
+              <details class="dz-fine" id="th-radius-d"><summary>Redondeo exacto (px)</summary>
+                <div class="field dz-radius"><label for="th-radius" class="visually-hidden">Redondeo de los objetos</label>
+                  <div class="slider dz-slider"><input type="range" id="th-radius-r" min="0" max="24" step="1" aria-label="Redondeo de los objetos (deslizador)"><input type="number" class="num" id="th-radius" min="0" max="24" step="1"><span class="dz-u" aria-hidden="true">px</span></div>
+                </div>
+              </details>
+              <div class="dz-prev" id="th-live2" aria-hidden="true">
+                <span class="dz-prev-l">Muestra</span>
+                <span class="dz-pv dz-pv-btn">Botón</span>
+                <span class="dz-pv dz-pv-out">Botón</span>
+                <span class="dz-pv dz-pv-tag">Etiqueta</span>
+                <span class="dz-pv dz-pv-card">Tarjeta</span>
+              </div>
+              <div class="field dz-margin"><label for="th-margin" class="dz-h" title="Cada diapositiva puede tener los suyos (barra de arriba › «Márgenes»)">Márgenes de las diapositivas</label>
+                <div class="slider dz-slider"><input type="range" id="th-margin-r" min="0" max="60" step="1" aria-label="Márgenes de las diapositivas (deslizador)"><input type="number" class="num" id="th-margin" min="0" max="60" step="1"><span class="dz-u" aria-hidden="true">px</span></div>
+              </div>
+              <h3 class="dz-h" id="th-frame-l">Páginas importadas (PDF o PowerPoint)</h3>
+              <label class="check th-frame" title="Se ven sobre el fondo del curso, con margen, esquinas redondeadas y sombra. No cambia su contenido ni su texto alternativo."><input type="checkbox" id="th-frame"> Enmarcarlas</label>
+            </section>
+            <div class="dz-foot"><button type="button" class="btn ghost sm" id="th-reset">Restablecer el diseño por defecto</button><span class="dz-foot-n" id="th-reset-n">Conserva el dibujo o la imagen de fondo y tus tipografías.</span></div>
+          </div>
+          <section class="dz-asi" aria-labelledby="dz-asi-h">
+            <h3 class="dz-h" id="dz-asi-h">Así queda</h3>
+            <div class="dz-asi-box"><canvas id="dz-asi-cv" role="img" aria-label="Diapositiva de muestra con el diseño elegido"></canvas></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="ed-view" id="view-config" aria-labelledby="set-h" hidden>
+      <form class="view-in" id="settings-form" novalidate>
+        <h2 id="set-h">Configuración del curso</h2>
+        <div class="lz-tabs cfg-tabs" role="tablist" aria-label="Partes de la configuración">
+          <button type="button" class="lz-tab" role="tab" id="cfg-t-gen" aria-controls="cfg-p-gen" aria-selected="true" tabindex="0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>General</span></button>
+          <button type="button" class="lz-tab" role="tab" id="cfg-t-nav" aria-controls="cfg-p-nav" aria-selected="false" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Navegación</span></button>
+          <button type="button" class="lz-tab" role="tab" id="cfg-t-nota" aria-controls="cfg-p-nota" aria-selected="false" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Nota</span></button>
+          <button type="button" class="lz-tab" role="tab" id="cfg-t-a11y" aria-controls="cfg-p-a11y" aria-selected="false" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="1.6"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4l-3 6M12 14l3 6"/></svg><span>Accesibilidad</span></button>
+        </div>
+        <div class="lz-tp cfg-tp" id="cfg-p-gen" role="tabpanel" aria-labelledby="cfg-t-gen" tabindex="0">
+        <section class="vcard" aria-labelledby="cfg-gen-h">
+          <h3 id="cfg-gen-h">General</h3>
+          <div class="field"><label for="set-title">Título del curso</label><input type="text" id="set-title" maxlength="200" required></div>
+          <div class="field"><label for="set-dur">Duración del curso en minutos (opcional)</label><input type="text" id="set-dur" inputmode="numeric" maxlength="3" autocomplete="off" aria-describedby="set-dur-h set-dur-err">
+            <p class="hint" id="set-dur-h">Sale en la portada (por ejemplo, «15 min» o «1 h 30 min»). Si la dejas vacía, no se muestra.</p><p class="msg warn" id="set-dur-err" role="alert" hidden>Escribe solo cifras: un número de minutos del 1 al 600.</p></div>
+          <div class="lzi-langs" id="lzi-langs" role="group" aria-labelledby="lzi-langs-h" aria-describedby="lzi-langs-d">
+            <span class="lzi-langs-h" id="lzi-langs-h">Idiomas del curso</span>
+            <p class="hint lzi-langs-d" id="lzi-langs-d">El original es en el que escribes. Cada idioma lleva los botones del curso en ese idioma.</p>
+            <div class="lzi-box">
+            <div class="field lzi-orig-f"><label for="set-lang">Idioma original</label><select id="set-lang"><option value="es" lang="es">Español</option><option value="en" lang="en">English</option><option value="pt" lang="pt-BR">Português (Brasil)</option><option value="fr" lang="fr">Français</option></select></div>
+            <ul class="lzi-list" id="lzi-list" aria-labelledby="lzi-langs-h" hidden></ul>
+            <div class="lzi-add" id="lzi-add"><label for="lzi-new">Añadir idioma</label><select id="lzi-new"></select><button type="button" class="lzi-add-b" id="lzi-add-b">Añadir</button></div>
+            </div>
+          </div>
+        </section>
+        <section class="vcard" aria-labelledby="cfg-credit-h">
+          <h3 id="cfg-credit-h">Pie del curso</h3>
+          <label class="check"><input type="checkbox" id="set-credit"> Mostrar “Creado con Lienzoo” en el pie</label>
+          <p class="hint">Sin marcas de agua: puedes quitarlo cuando quieras.</p>
+        </section>
+        </div>
+        <div class="lz-tp cfg-tp" id="cfg-p-nav" role="tabpanel" aria-labelledby="cfg-t-nav" tabindex="0" hidden>
+        <section class="vcard" aria-labelledby="cfg-nav-h">
+          <h3 id="cfg-nav-h">Navegación</h3>
+          <fieldset class="modes">
+            <legend class="cfg-lg">Cómo avanza el alumno</legend>
+            <label class="mode"><input type="radio" name="set-nav" value="free" checked><span><b>Libre</b><small>El alumno avanza cuando quiere. Solo se detiene en las preguntas de diapositiva y en los vídeos marcados como obligatorios.</small></span></label>
+            <label class="mode"><input type="radio" name="set-nav" value="seq"><span><b>Secuencial</b><small>Para pasar de una diapositiva con maqueta hay que completar sus elementos obligatorios: girar las tarjetas, ver enteros los vídeos de archivo y responder las preguntas.</small></span></label>
+          </fieldset>
+          <div class="field"><label for="set-flow">Cómo se recorre el curso</label><select id="set-flow"><option value="slides">Por diapositivas</option><option value="vertical">En una página que se desplaza</option></select></div>
+          <div class="mobwrap" id="set-mobwrap"><label class="check"><input type="checkbox" id="set-mobvert" checked aria-describedby="set-mobvert-h"> <b>En móvil y tablet, abrir en página vertical</b></label>
+            <p class="hint" id="set-mobvert-h">Recomendado. En pantallas pequeñas las diapositivas se ven muy pequeñas; la página vertical se adapta a la pantalla y es más accesible. El contenido, las preguntas y el progreso son los mismos.</p></div>
+          <p class="hint" id="set-verthint" hidden>El curso se ve en una página que se desplaza en el ordenador, la tablet y el móvil.</p>
+          <div class="field"><label for="set-pb">Progreso en la barra superior</label><select id="set-pb" aria-describedby="set-pb-h"><option value="full">Línea a todo el ancho</option><option value="pct">Línea y porcentaje</option><option value="line">Solo línea</option><option value="ring">Anillo con el porcentaje</option><option value="none">No mostrar</option></select></div>
+          <p class="hint" id="set-pb-h">Cómo ve el alumno su avance en la barra de arriba. El lector de pantalla siempre lo anuncia («Progreso: 71 %»), también con «No mostrar».</p>
+
+          <div class="anim-cfg" id="set-anim">
+            <fieldset class="anim-set" aria-describedby="set-anim-in-h">
+              <legend class="flegend">Entrada de los elementos</legend>
+              <p class="hint" id="set-anim-in-h">Cómo aparecen el texto, las imágenes y los bloques al llegar a una diapositiva con maqueta. Cada elemento puede tener la suya (botón «Animación» de su barra).</p>
+              <div class="anim-opts"><label class="anim-opt"><input type="radio" name="set-anim-in" value="none" class="visually-hidden" checked><span class="anim-mini t-none" aria-hidden="true"><i></i><i></i><i></i></span><span class="anim-tx">Ninguna</span></label><label class="anim-opt"><input type="radio" name="set-anim-in" value="fade" class="visually-hidden"><span class="anim-mini t-fade" aria-hidden="true"><i></i><i></i><i></i></span><span class="anim-tx">Fundido</span></label><label class="anim-opt"><input type="radio" name="set-anim-in" value="up" class="visually-hidden"><span class="anim-mini t-up" aria-hidden="true"><i></i><i></i><i></i></span><span class="anim-tx">Deslizar hacia arriba</span></label><label class="anim-opt"><input type="radio" name="set-anim-in" value="zoom" class="visually-hidden"><span class="anim-mini t-zoom" aria-hidden="true"><i></i><i></i><i></i></span><span class="anim-tx">Zoom</span></label></div>
+              <div class="anim-prev" id="anim-prev" data-t="none">
+                <p class="anim-lbl">Vista previa · <span id="anim-prev-n">Ninguna</span></p>
+                <div class="anim-frames" aria-hidden="true"><span class="anim-fr f1"><i></i><i></i><i></i></span><svg class="anim-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span class="anim-fr f2"><i></i><i></i><i></i></span><svg class="anim-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span class="anim-fr f3"><i></i><i></i><i></i></span></div>
+                <div class="anim-foot"><p class="hint">Se mueve una vez al pulsar «Reproducir»; nunca en bucle.</p><button type="button" class="btn ghost sm anim-try" id="anim-prev-play"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Reproducir</button></div>
+                <p class="visually-hidden" id="anim-prev-st" role="status"></p>
+              </div>
+            </fieldset>
+            <fieldset class="anim-set" aria-describedby="set-anim-tr-h">
+              <legend class="flegend">Transición entre diapositivas</legend>
+              <p class="hint" id="set-anim-tr-h">Qué pasa al pulsar «Siguiente» o «Anterior».</p>
+              <div class="anim-pills"><label class="anim-pill"><input type="radio" name="set-anim-tr" value="none" class="visually-hidden" checked><span class="anim-tx">Ninguna</span></label><label class="anim-pill"><input type="radio" name="set-anim-tr" value="fade" class="visually-hidden"><span class="anim-tx">Fundido</span></label><label class="anim-pill"><input type="radio" name="set-anim-tr" value="slide" class="visually-hidden"><span class="anim-tx">Deslizamiento</span></label></div>
+              <p class="msg info anim-info">Por defecto, <b>Ninguna</b>: el curso se ve sin animaciones.</p>
+            </fieldset>
+            <p class="msg warn anim-a11y"><b>Quien tenga activado «reducir movimiento»</b> en su ordenador o móvil no verá ninguna animación: los elementos aparecen ya colocados. Tampoco en el «Modo accesible» del curso ni en la página que se desplaza.</p>
+          </div>
+        </section>
+        <section class="vcard" aria-labelledby="cfg-resume-h">
+          <h3 id="cfg-resume-h">Al volver a entrar en el curso</h3>
+          <fieldset class="modes">
+            <legend class="visually-hidden">Qué pasa cuando el alumno vuelve a entrar en el curso</legend>
+            <label class="mode"><input type="radio" name="set-resume" value="ask" checked><span><b>Preguntar al alumno</b><small>La segunda vez y siguientes, el alumno elige si empieza desde el principio o sigue donde lo dejó. Si empieza desde el principio, se borra su avance y vuelve a tener todos los intentos; la plataforma conserva su nota hasta que termine otra vez.</small></span></label>
+            <label class="mode"><input type="radio" name="set-resume" value="go"><span><b>No preguntar</b><small>El alumno sigue siempre donde lo dejó.</small></span></label>
+          </fieldset>
+        </section>
+        <section class="vcard" aria-labelledby="cfg-menu-h">
+          <h3 id="cfg-menu-h">Menú del curso</h3>
+          <label class="check"><input type="checkbox" id="set-menu" checked> Mostrar el menú ☰ con las secciones y las diapositivas</label>
+          <p class="hint">El alumno lo abre con el botón ☰ de la barra superior y salta a otra diapositiva. Con la navegación secuencial solo puede saltar a las ya vistas y a la siguiente. El nombre de cada diapositiva se cambia en su panel («Nombre en el menú»); por defecto es su título.</p>
+          <label class="check"><input type="checkbox" id="set-ixfix" aria-describedby="set-ixfix-h"> <b>Índice detrás de la portada</b></label>
+          <p class="hint" id="set-ixfix-h">Se actualiza solo al añadir, quitar o renombrar secciones. Al llegar a 3 secciones, el editor te pregunta.</p>
+        </section>
+        </div>
+        <div class="lz-tp cfg-tp" id="cfg-p-nota" role="tabpanel" aria-labelledby="cfg-t-nota" tabindex="0" hidden>
+        <section class="vcard" aria-labelledby="cfg-eval-h">
+          <h3 id="cfg-eval-h">Cómo se completa el curso</h3>
+          <fieldset class="modes" id="set-comp-modes">
+            <legend class="visually-hidden">Cómo se completa el curso</legend>
+            <label class="mode"><input type="radio" name="set-comp" value="view" checked><span><b>Al ver todas las diapositivas</b><small>El LMS recibe «completado». No hay nota: las preguntas del curso son de repaso. El curso termina siempre en «Has llegado al final».</small></span></label>
+            <label class="mode"><input type="radio" name="set-comp" value="quiz"><span><b>Al aprobar el cuestionario final</b><small>El LMS recibe «aprobado» o «suspendido» y la nota. Al final del curso se añade la sección «Cuestionario final».</small></span></label>
+          </fieldset>
+          <p class="msg info set-graded" id="set-graded" role="status" hidden></p>
+          <div id="set-quiz" class="set-quiz" role="group" aria-labelledby="set-quiz-h">
+            <h4 id="set-quiz-h">Cuestionario final</h4>
+            <p class="hint" id="set-pass-msg" role="status"></p>
+            <div class="grid-2">
+              <div class="field"><label for="set-pass">Nota mínima para aprobar (%)</label><input type="number" id="set-pass" min="0" max="100" step="1" aria-describedby="set-pass-msg"></div>
+              <div class="field"><label for="set-attempts">Intentos</label><select id="set-attempts"><option value="0">Sin límite</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
+            </div>
+            <div class="field"><label for="set-keep">Nota que se guarda</label><select id="set-keep"><option value="last">La última</option><option value="best">La mejor</option></select></div>
+            <p class="hint">Si el alumno vuelve a intentar el cuestionario: «La última» guarda siempre la nota del último intento, aunque sea más baja. «La mejor» solo guarda la nueva si supera a la que ya había (un «aprobado» no pasa a «suspendido»).</p>
+            <label class="check"><input type="checkbox" id="set-shuffle"> Barajar el orden de las preguntas</label>
+            <p class="hint">En cada intento, las preguntas del cuestionario y sus opciones salen en otro orden (las de verdadero o falso mantienen el suyo).</p>
+            <label class="check"><input type="checkbox" id="set-inter" aria-describedby="set-inter-h"> Enviar al LMS el detalle de cada respuesta</label>
+            <p class="hint" id="set-inter-h">Para los informes de tu plataforma: qué ha respondido el alumno en cada pregunta, si ha acertado y cuánto ha tardado (cmi.interactions de SCORM 1.2). Si tu LMS no lo admite, el curso funciona igual.</p>
+            <p class="msg info">Los reintentos dependen también del LMS: algunas plataformas abren un intento nuevo cada vez que el alumno entra, o no dejan repetir un curso ya aprobado. Revisa la configuración de la actividad en tu plataforma.</p>
+            <div id="set-resimg" class="set-resimg" role="group" aria-labelledby="set-resimg-h">
+              <h4 id="set-resimg-h">Imágenes de la pantalla de resultado</h4>
+              <p class="hint">Opcionales. Van encima del mensaje: una si aprueba y otra si no aprueba.</p>
+              <div class="rgrid" id="set-resimg-slots"></div>
+            </div>
+          </div>
+        </section>
+        <section class="vcard" aria-labelledby="cfg-pre-h">
+          <h3 id="cfg-pre-h">Cuestionario inicial para eximir</h3>
+          <label class="check"><input type="checkbox" id="set-pre" aria-describedby="set-pre-help"> Activar el cuestionario inicial</label>
+          <p class="hint" id="set-pre-help">Al empezar el curso, el alumno hace un cuestionario con preguntas de cada sección. Las secciones en las que llega al % que indiques quedan superadas: puede saltarlas o verlas si quiere, y sus preguntas no le saldrán en el cuestionario final. Las secciones marcadas «No se puede saltar», la introducción y el cierre se ven siempre.</p>
+          <div id="set-pre-box" class="set-quiz" role="group" aria-labelledby="set-pre-h4">
+            <h4 id="set-pre-h4" class="visually-hidden">Cuestionario inicial</h4>
+            <div class="field"><label for="set-pre-pct">Aciertos para dar una sección por superada (%)</label><input type="number" id="set-pre-pct" min="1" max="100" step="1" aria-describedby="set-pre-msg"></div>
+            <p class="hint" id="set-pre-msg" role="status"></p>
+            <p class="hint">Las preguntas del cuestionario van en la sección «Cuestionario inicial», al principio del curso; cada una dice qué sección evalúa. Para que una sección se vea siempre, márcala «No se puede saltar» (clic derecho en el nombre de la sección).</p>
+          </div>
+        </section>
+        </div>
+        <div class="lz-tp cfg-tp" id="cfg-p-a11y" role="tabpanel" aria-labelledby="cfg-t-a11y" tabindex="0" hidden>
+        <section class="vcard" aria-labelledby="cfg-a11y-h">
+          <h3 id="cfg-a11y-h">Accesibilidad</h3>
+          <label class="check lz-switch" title="Pide describir imágenes, vídeos y páginas y avisa al exportar"><input type="checkbox" role="switch" id="set-a11yreq" checked aria-describedby="set-a11yreq-h"> <span><b>Curso accesible</b></span></label>
+          <p class="hint" id="set-a11yreq-h">Pide describir las páginas, las imágenes y los vídeos, y avisa al exportar si falta algo. Si lo desmarcas, no sale ningún aviso y las páginas se describen solo con su número y su texto, como hasta ahora.</p>
+          <fieldset class="lz-opts" id="set-amode">
+            <legend class="flegend">Modo accesible</legend>
+            <label class="lz-opt"><input type="radio" name="set-amode" value="off" class="visually-hidden"><span>No ofrecer</span></label>
+            <label class="lz-opt"><input type="radio" name="set-amode" value="btn" class="visually-hidden"><span>Botón en el curso</span></label>
+            <label class="lz-opt"><input type="radio" name="set-amode" value="ask" class="visually-hidden" checked><span>Botón y preguntar al empezar</span></label>
+            <label class="lz-opt"><input type="radio" name="set-amode" value="always" class="visually-hidden"><span>Siempre accesible</span></label>
+          </fieldset>
+          <div class="lz-old" hidden>
+          <fieldset class="modes entrymodes" id="set-entry" aria-describedby="set-entry-h">
+            <legend class="flegend">Al empezar el curso</legend>
+            <label class="mode"><input type="radio" name="set-entry" value="ask" checked><span><b>Preguntar al alumno <span class="rec">(recomendado)</span></b><small>Elige entre «Ver el curso» y «Ver la versión accesible».</small></span></label>
+            <label class="mode"><input type="radio" name="set-entry" value="normal"><span><b>Abrir siempre el curso normal</b></span></label>
+            <label class="mode"><input type="radio" name="set-entry" value="a11y"><span><b>Abrir siempre la versión accesible</b><small>Para cursos dirigidos a personas que usan lector de pantalla.</small></span></label>
+          </fieldset>
+          <p class="hint" id="set-entry-h">En los tres casos, el alumno puede cambiar con el botón «Modo accesible» dentro del curso.</p>
+          <label class="check"><input type="checkbox" id="set-a11y" checked> Permitir que el alumno active el modo accesible</label>
+          <p class="hint">Añade al reproductor el botón «Modo accesible»: texto más grande, más contraste, sin animaciones y celdas en una sola columna.</p>
+
+        </div>
+        </section>
+        </div>
+        
+        <div class="row-actions"><button class="btn ghost" type="button" id="set-cancel">Descartar cambios</button><button class="btn" type="submit" id="set-ok">Guardar ajustes</button></div>
+      </form>
+    </section>
+
+  </div>
+</div>
+
+ 
+<dialog id="dlg-export" class="dlg-export" aria-labelledby="exp-h" data-paso="elegir">
+  <button type="button" class="exp-x" id="exp-x" aria-label="Cerrar" data-tip="Cerrar (Escape)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2 id="exp-h">Exportar el curso</h2>
+  <div class="exp-paso" id="exp-elegir">
+    <ul class="exp-pills" id="exp-pills"></ul>
+    <p class="hint exp-sumtxt" id="exp-summary" hidden></p>
+    <fieldset class="exp-opts">
+      <legend class="visually-hidden">Qué quieres exportar</legend>
+      <label class="exp-opt" for="exp-opt-scorm"><input type="radio" name="exp-kind" value="scorm" id="exp-opt-scorm" checked><span><b>Paquete SCORM 1.2</b><small>.zip para tu plataforma</small></span></label>
+      <label class="exp-opt" for="exp-opt-pdf"><input type="radio" name="exp-kind" value="pdf" id="exp-opt-pdf"><span><b>PDF</b><small>Para imprimir o compartir</small></span></label>
+    </fieldset>
+    <div id="exp-a11y"></div>
+    <div class="exp-row">
+      <div class="exp-btns"><button type="button" class="btn ghost" id="exp-cancel">Cancelar</button><button type="button" class="btn exp-go" id="exp-go">Exportar<span class="exp-flecha" aria-hidden="true"> →</span></button></div>
+    </div>
+  </div>
+  <div class="exp-paso" id="exp-prep" hidden>
+    <p class="exp-prep-t" id="exp-prep-t">Preparando el paquete…</p>
+    <div class="exp-bar" role="progressbar" id="exp-bar" aria-labelledby="exp-prep-t" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="exp-bar-i"></i></div>
+    <p class="exp-prep-n" id="exp-prep-n" aria-live="polite"></p>
+    <div class="exp-row"><div class="exp-btns"><button type="button" class="btn ghost" id="exp-stop">Cancelar</button></div></div>
+  </div>
+  <div class="exp-paso" id="exp-listo" hidden>
+    <div class="exp-ok-row"><span class="exp-ok-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span><b class="exp-ok-t" id="exp-ok-t" tabindex="-1">Paquete descargado</b><span class="exp-ok-f" id="exp-ok-f"></span></span></div>
+    <p class="exp-ok-extra" id="exp-ok-extra" hidden></p>
+    <div class="exp-row"><div class="exp-btns"><button type="button" class="btn ghost exp-copia" id="exp-copia"><span class="exp-copia-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span>Guardar copia</button><button type="button" class="btn exp-go" id="exp-close">Cerrar</button></div></div>
+  </div>
+  <div class="exp-afterbox"><p class="exp-done" id="exp-done" hidden></p><div id="exp-after"></div></div>
+</dialog>
+
+<dialog id="dlg-video" aria-labelledby="vid-h">
+  <form method="dialog" id="video-form" novalidate>
+    <h2 id="vid-h">Añadir un vídeo</h2>
+    <fieldset class="modes">
+      <legend>¿De dónde sale el vídeo?</legend>
+      <label class="mode"><input type="radio" name="vsrc" value="file" checked>
+        <span><b>Archivo de vídeo</b><small>MP4 o WebM de tu ordenador (el MP4 normal, H.264 y AAC, que sacan casi todos los móviles y editores), hasta 200 MB (500 MB en todo el curso). Va dentro del paquete SCORM y funciona sin internet.</small></span></label>
+      <label class="mode"><input type="radio" name="vsrc" value="embed">
+        <span><b>Vídeo de YouTube o Vimeo</b><small>Pega el enlace del vídeo (o su código &lt;iframe&gt;). Se inserta con el reproductor de menos rastreo de cada servicio.</small></span></label>
+    </fieldset>
+    <div class="field" id="vid-file-f"><label for="vid-file">Archivo (.mp4 o .webm)</label><input type="file" id="vid-file" accept="video/mp4,video/webm,.mp4,.m4v,.webm"></div>
+    <div class="field" id="vid-url-f" hidden><label for="vid-url">Enlace de YouTube o Vimeo</label><input type="text" id="vid-url" maxlength="3000" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off" aria-describedby="vid-url-hint">
+      <p class="hint" id="vid-url-hint">Solo YouTube y Vimeo. Hasta que añades el vídeo, la herramienta no se conecta con ninguno de los dos.</p></div>
+    <div class="field"><label for="vid-title">Texto alternativo (título del vídeo)</label><input type="text" id="vid-title" maxlength="200" placeholder="Por ejemplo: Cómo registrar una incidencia" aria-describedby="vid-title-hint">
+      <p class="hint" id="vid-title-hint">Es el nombre que leen los lectores de pantalla.</p></div>
+    <div class="field" id="vid-cap-f"><label for="vid-cap">Subtítulos (.vtt, opcional)</label><input type="file" id="vid-cap" accept=".vtt,text/vtt" aria-describedby="vid-cap-hint">
+      <p class="hint" id="vid-cap-hint">Para que sea accesible (norma WCAG AA), un vídeo con voz necesita subtítulos.</p></div>
+    <div class="msg err" id="vid-err" role="alert" hidden></div>
+    <div class="row-actions end"><button class="btn ghost" type="button" id="vid-cancel">Cancelar</button><button class="btn" type="submit" id="vid-ok">Añadir vídeo</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-gal" class="gal-dlg aw-dlg" aria-labelledby="gal-h" aria-describedby="gal-sub">
+  <div class="aw-top">
+    <h2 id="gal-h" class="aw-title">Añadir diapositiva</h2>
+    <p id="gal-sub" class="visually-hidden">Con los colores y la letra de tu curso (se cambian en Diseño). Se añade detrás de la diapositiva actual.</p>
+    <div class="aw-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="gal-q" class="aw-q" autocomplete="off" spellcheck="false" aria-label="Buscar diapositivas" aria-describedby="gal-hint" placeholder="Buscar diapositivas… (p. ej. «pasos», «portada»)"></div>
+    <button type="button" class="aw-x gal-x" id="gal-close" aria-label="Cerrar" data-tip="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="aw-body">
+    <nav class="aw-nav" id="gal-cats" aria-label="Categorías de diapositivas"></nav>
+    <section class="aw-panel" id="gal-panel" aria-labelledby="gal-h"></section>
+  </div>
+  <p class="visually-hidden" id="gal-status" role="status" aria-live="polite"></p>
+  <p class="visually-hidden" id="gal-hint">Escribe para buscar en español o en inglés. Flechas para moverte por las categorías y por las diapositivas; Intro para añadir la elegida detrás de la diapositiva actual.</p>
+</dialog>
+
+<dialog id="dlg-el" class="aw-dlg aw-el" aria-labelledby="ae-h" aria-describedby="ae-hint">
+  <div class="aw-top">
+    <h2 id="ae-h" class="visually-hidden">Añadir elemento</h2>
+    <div class="aw-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="ae-q" class="aw-q" autocomplete="off" spellcheck="false" aria-label="Buscar elementos" placeholder="Buscar elementos… (p. ej. «vídeo», «huecos», «pasos»)"></div>
+    <button type="button" class="aw-x" id="ae-close" aria-label="Cerrar" data-tip="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="aw-body">
+    <nav class="aw-nav" id="ae-cats" aria-label="Categorías"></nav>
+    <section class="aw-panel" id="ae-panel" aria-labelledby="ae-h"></section>
+  </div>
+  <p class="visually-hidden" id="ae-status" role="status" aria-live="polite"></p>
+  <p class="visually-hidden" id="ae-hint">Escribe para buscar en español o en inglés. Flechas para moverte por las categorías y por las tarjetas; Intro para añadir. En las tarjetas con modos, Tab lleva a los modos.</p>
+</dialog>
+
+<dialog id="dlg-preview" class="full" aria-labelledby="prev-h">
+  <div class="prev-head"><h2 id="prev-h">Vista previa del curso <small>(así lo verá el alumno; no se registra nada)</small></h2><div class="prev-acts"><button type="button" class="btn ghost sm" id="prev-all" hidden>Ver todo el curso</button><button type="button" class="btn ghost sm" id="prev-close" aria-label="Cerrar la vista previa">Cerrar</button></div></div>
+  <iframe id="prev-frame" title="Vista previa del curso"></iframe>
+</dialog>
+
+<dialog id="dlg-prefs" class="prefs-dlg" aria-labelledby="prefs-h">
+  <div class="prefs-head"><h2 id="prefs-h">Preferencias</h2><button type="button" class="btn ghost sm" id="prefs-close">Cerrar</button></div>
+  <div class="field"><label for="pref-lang">Idioma de esta herramienta</label><select id="pref-lang" aria-describedby="pref-lang-h"><option value="es" lang="es">Español</option><option value="en" lang="en">English</option><option value="pt" lang="pt-BR">Português (Brasil)</option><option value="fr" lang="fr">Français</option></select><p class="hint" id="pref-lang-h">No cambia el idioma de tu curso.</p></div>
+  <div class="field"><label for="pref-modo">Aspecto</label><select id="pref-modo" aria-describedby="pref-modo-h"><option value="claro">Claro</option><option value="noche">Noche</option></select><p class="hint" id="pref-modo-h">No cambia los colores de tu curso.</p></div>
+  <div class="field"><label for="pref-anim">Animaciones</label><select id="pref-anim"><option value="system">Como en tu sistema</option><option value="reduce">Reducidas</option></select></div>
+ 
+  <div class="field"><label class="check" for="pref-ctl"><input type="checkbox" id="pref-ctl" aria-describedby="pref-ctl-h"> <b>Modo accesible: controles siempre visibles</b></label><p class="hint" id="pref-ctl-h">En la lista de diapositivas se ve siempre la barra «Subir · Bajar · Mover a…» y el título del curso lleva borde. Sin él, las diapositivas se mueven arrastrándolas, con Alt + flechas o con «⋯ Más acciones».</p></div>
+  <p class="hint prefs-note">Se guarda solo en este navegador.</p>
+</dialog>
+
+<dialog id="dlg-uf" class="uf-dlg" aria-labelledby="uf-dh">
+  <form id="uf-form" method="dialog" novalidate>
+    <div class="uf-top"><h2 id="uf-dh">Añadir tipografía</h2><button type="button" class="aw-x uf-x" id="uf-x" aria-label="Cerrar" data-tip="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="uf-body">
+      <div class="uf-drop" id="uf-drop">
+        <span class="uf-ic" aria-hidden="true">A<i>a</i></span>
+        <p class="uf-drop-t"><span class="uf-drag">Arrastra aquí el archivo o </span><button type="button" class="linkbtn uf-pickbtn" id="uf-pick" aria-describedby="uf-drop-h">Elegir archivo</button></p>
+        <p class="uf-drop-h" id="uf-drop-h">.woff2, .woff, .ttf u .otf · hasta 2 MB</p>
+        <input type="file" id="uf-file" class="visually-hidden" accept=".woff2,.woff,.ttf,.otf" tabindex="-1" aria-hidden="true">
+      </div>
+      <div class="uf-busy" id="uf-busy" role="status" hidden><span class="uf-spin" aria-hidden="true"></span><span><b id="uf-busy-f"></b><br><span class="uf-sub">Comprobando el archivo en tu equipo… No se sube a ningún sitio.</span></span></div>
+      <ul class="uf-checks" id="uf-checks"><li>Es de verdad una tipografía</li><li>No pesa demasiado</li><li>No lleva nada raro dentro</li></ul>
+      <div class="msg ok uf-ok" id="uf-ok" role="status" hidden><span class="uf-okic" aria-hidden="true">✓</span><span id="uf-ok-t"></span></div>
+      <div class="uf-bad msg err" id="uf-bad" role="alert" hidden><span class="uf-badic" aria-hidden="true">!</span><span><b id="uf-bad-h"></b><br><span id="uf-bad-t"></span></span></div>
+      <div class="uf-other" id="uf-other" hidden><h3 class="uf-lbl">Otros motivos que verás</h3><ul><li>«Pesa 6 MB y el máximo es 2 MB. Prueba con una versión más ligera del archivo (por ejemplo, solo con los caracteres latinos).»</li><li>«Lleva partes que Lienzoo no admite por seguridad. Prueba con otra versión del archivo.»</li><li>«Esta tipografía no deja incluirla en otros documentos (lo dice su propio archivo).»</li></ul></div>
+      <div class="uf-prev" id="uf-prev" hidden><p class="uf-prev-t" id="uf-prev-t"></p><p class="uf-prev-s" id="uf-prev-s">ÁÉÍÓÚ Ññ ¿? ¡! 0123456789</p></div>
+      <p class="msg warn uf-thin" id="uf-thin" hidden>Es una letra fina: en textos pequeños se lee peor. Mejor úsala en los títulos.</p>
+      <div class="field uf-name-f" id="uf-name-f" hidden><label for="uf-name">Nombre en Lienzoo</label><input type="text" id="uf-name" maxlength="60" autocomplete="off" spellcheck="false" aria-describedby="uf-name-h"><p class="hint" id="uf-name-h" hidden>En los .woff2 el nombre sale del nombre del archivo: cámbialo si no es el que quieres ver en la lista.</p></div>
+      <div class="uf-lic-f" id="uf-lic-f" hidden><label class="check uf-lic"><input type="checkbox" id="uf-lic" aria-describedby="uf-lic-h"> <span><b>Confirmo que puedo usar esta tipografía</b> en cursos y repartirla dentro del paquete SCORM.</span></label>
+        <p class="hint" id="uf-lic-h">Muchas tipografías de pago no lo permiten. Si es de Google Fonts o tiene licencia SIL Open Font, puedes usarla.</p>
+        <p class="hint uf-w2" id="uf-w2" hidden>En los archivos .woff2 Lienzoo no puede leer si la tipografía deja incluirla en otros documentos: cuenta lo que confirmes en esta casilla.</p></div>
+    </div>
+    <div class="uf-foot"><button type="button" class="btn ghost" id="uf-cancel">Cancelar</button><button type="submit" class="btn" id="uf-go" disabled>Añadir tipografía</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-msg" aria-labelledby="msg-h">
+  <h2 id="msg-h"></h2>
+  <div id="msg-body"></div>
+  <div class="progress" id="msg-progress" hidden><div class="bar-track"><i id="msg-bar"></i></div></div>
+  <div class="row-actions end" id="msg-actions"></div>
+</dialog>
+
+<script src="js/medicion.js?v=1.2.0"></script>
+<script src="js/web-video.js?v=1.2.0"></script>
+<script src="lib/jszip.min.js?v=3.10.2"></script>
+<script type="module" src="js/pdf-loader.mjs?v=6.5.438"></script>
+<script src="scorm-engine.js?v=1.2.0"></script>
+<script src="js/curso-textos.js?v=1.2.0"></script>
+<script src="js/core.js?v=1.2.0"></script>
+<script src="js/images.js?v=1.2.0"></script>
+<script src="js/ejercicios.js?v=1.2.0"></script>
+<script src="js/juegos.js?v=1.2.0"></script>
+<script src="js/a11y.js?v=1.2.0"></script>
+<script src="js/render.js?v=1.2.0"></script>
+<script src="js/import-pdf.js?v=1.2.0"></script>
+<script src="js/import-pptx.js?v=1.2.0"></script>
+<script src="js/pdf-writer.js?v=1.2.0"></script>
+<script src="js/project-file.js?v=1.2.0"></script>
+<script src="js/idiomas-curso.js?v=1.2.0"></script>
+<script src="js/traducir-ia.js?v=1.2.0"></script>
+<script src="lib/iconos/iconos.js?v=lucide-1.66.0"></script>
+<script src="js/layout.js?v=1.2.0"></script>
+<script src="js/medios.js?v=1.2.0"></script>
+<script src="js/medios-seguridad.js?v=1.2.0"></script>
+<script src="js/interactive.js?v=1.2.0"></script>
+<script src="js/editor.js?v=1.2.0"></script>
+<script src="js/quiz.js?v=1.2.0"></script>
+<script src="js/pretest.js?v=1.2.0"></script>
+<script src="js/sections.js?v=1.2.0"></script>
+<script src="js/branches.js?v=1.2.0"></script>
+<script src="js/mover.js?v=1.2.0"></script>
+<script src="js/image-picker.js?v=1.2.0"></script>
+<script src="js/history.js?v=1.2.0"></script>
+<script src="js/carpeta.js?v=1.2.0"></script>
+<script src="js/autosave.js?v=1.2.0"></script>
+<script src="js/richtext.js?v=1.2.0"></script>
+<script src="js/layout-editor.js?v=1.2.0"></script>
+<script src="js/galeria.js?v=1.2.0"></script>
+<script src="js/anadir.js?v=1.2.0"></script>
+<script src="js/banco.js?v=1.2.0"></script>
+<script src="js/imagen-ajustes.js?v=1.2.0"></script>
+<script src="js/interactive-editor.js?v=1.2.0"></script>
+<script src="js/nps.js?v=1.2.0"></script>
+<script src="js/app.js?v=1.2.0"></script>
+<script src="js/tipografias.js?v=1.2.0"></script>
+<script src="js/piezas.js?v=1.2.0"></script>
+<script src="js/estructura.js?v=1.2.0"></script>
+<script src="js/animacion.js?v=1.2.0"></script>
+<script src="js/barra.js?v=1.2.0"></script>
+<script src="js/video-ix.js?v=1.2.0"></script>
+<script src="js/editor-idiomas.js?v=1.2.0"></script>
+<script src="js/exportar-idiomas.js?v=1.2.0"></script>
+<script src="js/help.js?v=1.2.0"></script>
+</body>
+</html>

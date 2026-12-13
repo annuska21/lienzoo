@@ -1,0 +1,25 @@
+.lang-sel{position:relative;flex:none}
+.lang-sel .lang-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 12px;border:1px solid var(--lz-border);border-radius:999px;background:var(--lz-paper);color:var(--lz-ink);font:600 .9375rem/1.2 var(--lz-body);cursor:pointer}
+.lang-sel .lang-btn:hover{background:var(--lz-accent);color:var(--lz-on-accent);border-color:var(--lz-on-accent)}
+.lang-sel .lang-btn:focus-visible{outline:var(--lz-focus);outline-offset:2px}
+.lang-sel .lang-btn[aria-expanded="true"]{border-color:var(--lz-ink)}
+.lang-sel .lang-ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lang-sel .lang-chev{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;transition:transform var(--lz-ease)}
+.lang-sel .lang-btn[aria-expanded="true"] .lang-chev{transform:rotate(180deg)}
+.lang-sel .lang-list{position:absolute;right:0;top:calc(100% + 6px);z-index:40;min-width:11rem;margin:0;padding:6px;list-style:none;background:var(--lz-paper);border:1px solid var(--lz-border);border-radius:12px;box-shadow:var(--lz-shadow-pop)}
+.lang-sel .lang-list[hidden]{display:none}
+.lang-sel .lang-list li{margin:0}
+.lang-sel .lang-list a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;color:var(--lz-ink);font:500 .9375rem/1.2 var(--lz-body);text-decoration:none}
+.lang-sel .lang-list a:hover{background:var(--lz-surface);text-decoration:underline}
+.lang-sel .lang-list a:focus-visible{outline:var(--lz-focus);outline-offset:-3px}
+.lang-sel .lang-list a[aria-current="true"]{font-weight:700}
+.lang-sel .lang-list a[aria-current="true"]::after{content:"✓" / "";font-weight:700}
+.lang-sel .lang-nojs{display:inline-flex;align-items:center;min-height:44px;margin-left:8px;color:var(--lz-ink);font:600 .9375rem/1.2 var(--lz-body)}
+.lang-sel .vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (max-width:480px){
+  .lang-sel .lang-btn{min-height:36px;padding:4px 10px;border-width:2px;border-color:var(--lz-ink)}
+}
+@media (forced-colors:active){
+  .lang-sel .lang-btn,.lang-sel .lang-list{border-color:ButtonText}
+  .lang-sel .lang-list a[aria-current="true"]::after{color:Highlight}
+}

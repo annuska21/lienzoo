@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Déclaration d’accessibilité | Lienzoo</title>
+<link rel="canonical" href="https://lienzoo.app/fr/accessibilite/">
+<link rel="alternate" hreflang="es" href="https://lienzoo.app/accesibilidad/">
+<link rel="alternate" hreflang="en" href="https://lienzoo.app/en/accessibility/">
+<link rel="alternate" hreflang="fr" href="https://lienzoo.app/fr/accessibilite/">
+<link rel="alternate" hreflang="pt" href="https://lienzoo.app/pt/acessibilidade/">
+<link rel="alternate" hreflang="x-default" href="https://lienzoo.app/en/accessibility/">
+<meta name="description" content="Le niveau d’accessibilité visé par Lienzoo (WCAG 2.2 AA), comment nous le vérifions, les limites connues et comment signaler un obstacle.">
+<meta property="og:title" content="Déclaration d’accessibilité | Lienzoo">
+<meta property="og:site_name" content="Lienzoo">
+<meta property="og:description" content="Le niveau d’accessibilité visé par Lienzoo (WCAG 2.2 AA), comment nous le vérifions, les limites connues et comment signaler un obstacle.">
+<meta property="og:url" content="https://lienzoo.app/fr/accessibilite/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://lienzoo.app/img/curso-por-diapositivas.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Déclaration d’accessibilité", "inLanguage": "fr", "url": "https://lienzoo.app/fr/accessibilite/", "publisher": {"@type": "Organization", "name": "curiosea", "url": "https://curiosea.org/", "email": "hola@curiosea.org"}}</script>
+<link rel="stylesheet" href="/lib/fonts/fonts.css?v=1.2.0">
+<link rel="stylesheet" href="/css/marca-base.css?v=1.2.0">
+<link rel="stylesheet" href="/styles.css?v=1.2.0">
+<link rel="stylesheet" href="/css/noche.css?v=1.2.0">
+<link rel="stylesheet" href="/css/marca.css?v=1.2.0">
+<link rel="stylesheet" href="/css/web-v20-1.css?v=1.2.0">
+<script src="/js/aspecto.js?v=1.2.0"></script>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/icono-180.png">
+</head>
+<body class="sm-page">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="/fr/"><svg class="lz-logo" viewBox="0 0 260 70" role="img" aria-label="Lienzoo"><use href="/img/lienzoo.svg#firma"/></svg></a>
+    <nav class="menu" aria-label="Principal"><a href="/fr/">Accueil</a><a href="/fr/fonctionnalites/">Fonctionnalités</a><a href="/fr/aide/">Aide</a></nav>
+    <a class="pill pill-arr" href="/fr/#herramienta">Commencer<span class="arr" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+  </div>
+</header>
+<div class="wrap smw">
+  <nav class="toc" aria-label="Sur cette page"><a href="#objectif">Notre objectif</a><a href="#verification">Comment nous le vérifions</a><a href="#limites">Limites connues</a><a href="#obstacle">Si vous rencontrez un obstacle</a></nav>
+  <main id="main" class="smc">
+    <p class="eyebrow">Accessibilité</p>
+    <h1>Déclaration d’accessibilité</h1>
+    <p class="smlead">Nous voulons que chacun puisse créer un cours avec Lienzoo et que chaque apprenant puisse le suivre. Voici ce que nous visons, comment nous le vérifions et ce qui manque encore.</p>
+    <h2 id="objectif">Notre objectif</h2>
+    <p>Lienzoo vise la conformité aux <strong>WCAG 2.2 niveau AA</strong> dans trois parties :</p>
+    <ul><li><strong>L’éditeur</strong>, où vous créez le cours.</li><li><strong>L’aide</strong> et ce site.</li><li><strong>Les cours SCORM</strong> que vous exportez, c’est-à-dire ce que voit l’apprenant.</li></ul>
+    <p>Lienzoo n’a aucune certification ni audit externe. D’après nos vérifications, il respecte ces critères, sauf les limites ci-dessous.</p>
+    <h2 id="verification">Comment nous le vérifions</h2>
+    <p>À chaque version, avant de la publier :</p>
+    <ul><li><strong>Outils automatiques</strong> (axe) sur l’éditeur, l’aide, le site et les cours exportés.</li><li><strong>Clavier uniquement</strong> : nous parcourons l’éditeur et les cours sans souris, avec le focus toujours visible.</li><li><strong>Lecteurs d’écran</strong> : nous vérifions les noms et les rôles qu’ils annoncent.</li><li><strong>320 px de large</strong> : le site, l’aide et les cours se lisent sans défilement horizontal.</li><li><strong>Thèmes</strong> : clair et sombre, couleurs forcées (contraste élevé) et « réduire les animations ». Les combinaisons de Design ont un contraste AA.</li></ul>
+    <h2 id="limites">Limites connues</h2>
+    <ul><li><strong>Pages importées d’un PDF ou d’un PowerPoint.</strong> Si vous conservez la mise en page, chaque page devient une image. Son texte alternatif est le texte que Lienzoo y trouve, sans titres, listes ni tableaux, et l’image perd en netteté quand on l’agrandit. Un PDF numérisé n’a pas de texte : vous devrez l’écrire vous-même.</li><li><strong>Le contenu que vous ajoutez.</strong> Les textes alternatifs, les sous-titres, les transcriptions, les couleurs choisies et les documents à télécharger dépendent de vous. À l’export, Lienzoo signale les images sans description et les vidéos sans transcription.</li><li><strong>Vidéos YouTube et Vimeo.</strong> Leur lecteur n’est pas celui de Lienzoo et son accessibilité dépend de ces services.</li><li><strong>Lecteurs d’écran.</strong> Lienzoo n’a pas encore été testé par des personnes utilisatrices de lecteurs d’écran.</li></ul>
+    <h2 id="obstacle">Si vous rencontrez un obstacle</h2>
+    <p>Si vous rencontrez un obstacle, écrivez-nous à <a href="mailto:hola@curiosea.org">hola@curiosea.org</a>. Indiquez la page ou le cours, ce que vous essayiez de faire, ainsi que le navigateur et la technologie d’assistance utilisés. Nous l’examinerons et vous répondrons.</p>
+    <p>Dernière révision de cette déclaration : décembre 2026.</p>
+  </main>
+</div>
+<footer class="site-foot">
+  <div class="wrap foot">
+    <a class="logo" href="/fr/"><svg class="lz-logo" viewBox="0 0 260 70" role="img" aria-label="Lienzoo"><use href="/img/lienzoo.svg#firma"/></svg></a>
+    <nav aria-label="Mentions légales"><a href="/fr/mentions-legales/">Mentions légales</a><a href="/fr/confidentialite/">Confidentialité</a><a href="/fr/accessibilite/">Déclaration d’accessibilité</a><a href="/fr/cookies/">Cookies</a><a href="/fr/aide/">Aide</a></nav>
+  </div>
+  <div class="wrap"><p class="foot-aviso">Outil gratuit. Lienzoo ne garantit pas sa compatibilité avec toutes les plateformes de formation et n’est pas responsable du contenu que chacun crée avec.</p><p class="foot-aviso foot-idiomas"><a href="/accesibilidad/" hreflang="es" lang="es">Español</a> · <a href="/en/accessibility/" hreflang="en" lang="en">English</a> · <a href="/fr/accessibilite/" hreflang="fr" lang="fr" aria-current="page">Français</a> · <a href="/pt/acessibilidade/" hreflang="pt" lang="pt-BR">Português</a></p><p class="foot-aviso foot-autora">Lienzoo est un projet indépendant · Réalisé par <a href="https://curiosea.org/">curiosea</a> · <a href="https://github.com/annuska21/lienzoo" rel="noopener">Open source</a></p><p class="foot-aviso foot-colabora">Vous souhaitez collaborer ? Écrivez-nous à <a href="mailto:hola@curiosea.org">hola@curiosea.org</a></p></div>
+</footer>
+<script src="/js/saber-mas.js?v=1.2.0"></script>
+</body>
+</html>

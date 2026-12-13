@@ -1,0 +1,46 @@
+dialog.tia-dlg{width:min(720px,calc(100vw - 24px));padding:0;border-radius:16px;overflow:hidden}
+dialog.tia-dlg[open]{display:flex;flex-direction:column;max-height:calc(100vh - 24px)}
+dialog.tig-dlg{width:min(560px,calc(100vw - 24px))}
+.tia-dlg .tia-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 12px 24px;border-bottom:1px solid var(--lz-line)}
+.tia-dlg .tia-top h2{margin:0;font-size:1.25rem;line-height:1.3}
+.tia-dlg .tia-body{padding:18px 24px;display:flex;flex-direction:column;gap:12px;overflow:auto;min-height:0;color:var(--lz-ink)}
+.tia-dlg .tia-src{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:.875rem}
+.tia-dlg .tia-src label{font-weight:600}
+.tia-dlg .tia-o{color:var(--lz-muted)}
+.tia-dlg .tia-up{min-height:44px;padding:8px 16px}
+.tia-dlg textarea{font:.8125rem/1.5 ui-monospace,Menlo,Consolas,monospace;border:1.5px solid var(--lz-border);border-radius:10px;padding:10px;resize:vertical;min-height:7.5em;background:var(--lz-paper);color:var(--lz-ink)}
+.tia-dlg .tia-st,.tia-dlg .tia-al{display:flex;flex-direction:column;gap:8px}
+.tia-dlg .tia-st:empty,.tia-dlg .tia-al:empty{display:none}
+.tia-dlg .tia-ok,.tia-dlg .tia-warn,.tia-dlg .tia-alert{border-radius:10px;padding:10px 14px;font-size:.875rem;line-height:1.5}
+.tia-dlg .tia-ok{background:var(--lz-menta);border:1px solid var(--lz-line)}
+.tia-dlg .tia-ok b{color:var(--lz-success)}
+.tia-dlg .tia-warn{background:var(--lz-warn-bg);border:1px solid var(--lz-line)}
+.tia-dlg .tia-warn b{color:var(--lz-warning)}
+.tia-dlg .tia-alert{border:2px solid var(--lz-error);background:var(--lz-err-bg);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tia-dlg .tia-al-t{flex:1 1 300px}
+.tia-dlg .tia-lk{font-weight:700;min-height:24px;color:var(--lz-ink)}
+.tia-dlg .tia-alert .tia-lk{min-height:44px}
+.tia-dlg .tia-other{min-height:44px}
+.tia-dlg .tia-busy{display:flex;align-items:center;gap:10px;font-size:.875rem;color:var(--lz-muted)}
+.tia-dlg .tia-spin{flex:none;width:16px;height:16px;border:3px solid var(--lz-line);border-top-color:var(--lz-ink);border-radius:50%;animation:tia-spin 1s linear infinite}
+@keyframes tia-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.tia-dlg .tia-spin{animation:none;border-top-color:var(--lz-muted)}}
+html.anim-reduce .tia-dlg .tia-spin{animation:none}
+.tia-dlg .tia-bad{font-size:.8125rem;color:var(--lz-muted)}
+.tia-dlg .tia-bad summary{cursor:pointer;min-height:24px;color:var(--lz-ink)}
+.tia-dlg .tia-bad ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px;color:var(--lz-ink);overflow-wrap:anywhere}
+.tia-dlg .tia-bad p{margin:6px 0 0}
+.tia-dlg .tia-hint{margin:0;font-size:.8125rem;color:var(--lz-muted)}
+.tia-dlg .tia-foot{display:flex;justify-content:flex-end;gap:10px;padding:14px 24px;border-top:1px solid var(--lz-line)}
+.tia-dlg .tia-foot .btn{min-height:44px}
+.tia-adv summary{cursor:pointer;min-height:24px;font-weight:600}
+.tia-adv .tia-hint{margin:6px 0;font-size:.8125rem;color:var(--lz-muted)}
+.tia-adv ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tia-adv-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.tia-adv-n{font-weight:600;min-width:10em}
+.tia-adv-b{display:flex;flex-wrap:wrap;gap:4px 14px}
+.tia-adv .linkbtn{min-height:24px;min-width:24px}
+@media (max-width:599.98px){
+  dialog.tia-dlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0;border:0}
+  .tia-dlg .tia-body{flex:1}
+}

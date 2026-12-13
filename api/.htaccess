@@ -1,0 +1,5 @@
+Options -Indexes -ExecCGI -Includes
+Require all denied
+<FilesMatch "^(preguntas|imagenes)\.php$">
+  Require all granted
+</FilesMatch>

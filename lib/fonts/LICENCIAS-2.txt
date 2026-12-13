@@ -1,0 +1,10 @@
+
+-----
+Tipografías añadidas en Lienzoo (subconjunto latino, pesos 400 y 700), de los paquetes @fontsource 5.3.x.
+También con licencia SIL Open Font License 1.1 (texto completo más arriba), comprobada en cada paquete.
+
+- fraunces: Copyright 2020 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
+- source-sans-3: Copyright 2010-2020 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. (paquete @fontsource/source-sans-3 5.3.1)
+- source-serif-4: Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. (paquete @fontsource/source-serif-4 5.3.1)
+- figtree: Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
+- lexend: Copyright 2019 The Lexend Project Authors (https://github.com/googlefonts/lexend)

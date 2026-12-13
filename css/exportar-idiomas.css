@@ -1,0 +1,37 @@
+dialog.xr-dlg{width:min(760px,calc(100vw - 24px));padding:26px 28px;border:0;border-radius:16px;box-sizing:border-box;color:var(--lz-ink)}
+dialog.xr-dlg[open]{display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 24px);overflow:auto}
+.xr-top{display:flex;align-items:center;gap:12px}
+.xr-top h2{margin:0;font-size:1.375rem}
+.xr-x{margin-left:auto;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:999px;background:none;color:var(--lz-ink);cursor:pointer}
+.xr-x:hover{background:var(--lz-surface)}
+.xr-lead{margin:0;font-size:.9375rem;line-height:1.5}
+.xr-list{list-style:none;margin:0;padding:0}
+.xr-row{display:grid;grid-template-columns:1fr 150px 44px 44px;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--lz-line)}
+.xr-n{font-weight:700;font-size:1rem}
+.xr-o{font-weight:400;color:var(--lz-muted)}
+.xr-f{font-size:.8125rem;color:var(--lz-muted);overflow-wrap:anywhere}
+.xr-s{display:inline-flex;align-items:center;gap:8px;font-size:.875rem}
+.xr-dl,.xr-rm{width:44px;height:44px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.xr-dl{background:var(--lz-ink);color:var(--lz-paper);border:0}
+.xr-dl:hover{opacity:.85}
+.xr-dl[aria-disabled="true"]{background:#E3E5E1;color:#6B706B;cursor:not-allowed}
+.xr-rm{border:1.5px solid var(--lz-border);background:var(--lz-paper);color:var(--lz-ink)}
+.xr-rm:hover{background:var(--lz-surface)}
+.xr-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid var(--lz-line);padding-top:14px}
+.xr-all{background:var(--lz-accent);color:var(--lz-on-accent);border:0;border-radius:999px;padding:0 22px;font-weight:700;min-height:44px}
+.xr-all:hover{background:var(--lz-accent-hover)}
+.xr-note{font-size:.84375rem;color:var(--lz-muted)}
+.xr-st{margin:0;font-size:.875rem}
+.xr-st:empty{display:none}
+.xr-st p{margin:0 0 6px}
+.xr-big{font-weight:700}
+.xr-help{margin:0;font-size:.875rem}
+.xr-help a{color:var(--lz-ink)}
+.xr-adv .tia-adv summary{min-height:44px;display:flex;align-items:center;color:var(--lz-muted);font-weight:400}
+.xr-dlg :focus-visible{outline:3px solid var(--lz-ink);outline-offset:2px}
+@media (forced-colors:active){.xr-dl,.xr-rm,.xr-all{border:1px solid ButtonText}.xr-dl[aria-disabled="true"]{color:GrayText;border-color:GrayText}}
+@media (max-width:600px){dialog.xr-dlg{padding:20px 16px}.xr-row{grid-template-columns:1fr 44px 44px}.xr-s{grid-column:1;grid-row:2}}
+
+.xr-pdf .xr-row{grid-template-columns:1fr 150px 44px}
+.xr-help[hidden]{display:none}
+@media (max-width:600px){.xr-pdf .xr-row{grid-template-columns:1fr 44px}}

@@ -1,0 +1,6 @@
+# Lienzoo · lienzoo.app
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://lienzoo.app/sitemap.xml

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Importer un SCORM dans Moodle avec achèvement | Lienzoo</title>
+<meta name="description" content="Importez votre SCORM dans Moodle pas à pas, avec l’achèvement d’activité, ou dans Canvas, TalentLMS, Chamilo et SCORM Cloud. Ce qu’enregistre le LMS.">
+<link rel="canonical" href="https://lienzoo.app/fr/aide/envoyer-au-lms/">
+<link rel="alternate" hreflang="fr" href="https://lienzoo.app/fr/aide/envoyer-au-lms/">
+<link rel="alternate" hreflang="es" href="https://lienzoo.app/ayuda/subir-a-lms/">
+<link rel="alternate" hreflang="en" href="https://lienzoo.app/en/help/upload-to-lms/">
+<link rel="alternate" hreflang="pt" href="https://lienzoo.app/pt/ajuda/enviar-para-o-lms/">
+<link rel="alternate" hreflang="x-default" href="https://lienzoo.app/en/help/upload-to-lms/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lienzoo">
+<meta property="og:title" content="Importer un SCORM dans Moodle avec achèvement | Lienzoo">
+<meta property="og:description" content="Importez votre SCORM dans Moodle pas à pas, avec l’achèvement d’activité, ou dans Canvas, TalentLMS, Chamilo et SCORM Cloud. Ce qu’enregistre le LMS.">
+<meta property="og:url" content="https://lienzoo.app/fr/aide/envoyer-au-lms/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://lienzoo.app/img/og-lienzoo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/lib/fonts/fonts.css?v=1.2.0">
+<link rel="stylesheet" href="/css/marca-base.css?v=1.2.0">
+<link rel="stylesheet" href="/ayuda/ayuda.css?v=1.2.0">
+<link rel="stylesheet" href="/css/idioma.css?v=1.2.0">
+<script src="/js/aspecto.js?v=1.2.0"></script>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://curiosea.org/#org","name":"curiosea","url":"https://curiosea.org/","email":"hola@curiosea.org"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lienzoo","item":"https://lienzoo.app/fr/"},{"@type":"ListItem","position":2,"name":"Aide","item":"https://lienzoo.app/fr/aide/"},{"@type":"ListItem","position":3,"name":"Importer le cours SCORM dans Moodle, Canvas, TalentLMS, Chamilo ou SCORM Cloud","item":"https://lienzoo.app/fr/aide/envoyer-au-lms/"}]},{"@type":"TechArticle","@id":"https://lienzoo.app/fr/aide/envoyer-au-lms/#articulo","headline":"Importer le cours SCORM dans Moodle, Canvas, TalentLMS, Chamilo ou SCORM Cloud","description":"Importez votre SCORM dans Moodle pas à pas, avec l’achèvement d’activité, ou dans Canvas, TalentLMS, Chamilo et SCORM Cloud. Ce qu’enregistre le LMS.","inLanguage":"fr","url":"https://lienzoo.app/fr/aide/envoyer-au-lms/","mainEntityOfPage":"https://lienzoo.app/fr/aide/envoyer-au-lms/","dateModified":"2026-12-07","author":{"@id":"https://curiosea.org/#org"},"publisher":{"@id":"https://curiosea.org/#org"},"about":{"@id":"https://lienzoo.app/fr/#app"},"isPartOf":{"@id":"https://lienzoo.app/fr/aide/#ayuda"},"image":"https://lienzoo.app/img/og-lienzoo.png"},{"@type":"HowTo","@id":"https://lienzoo.app/fr/aide/envoyer-au-lms/#howto","name":"Moodle étape par étape","description":"Importez votre SCORM dans Moodle pas à pas, avec l’achèvement d’activité, ou dans Canvas, TalentLMS, Chamilo et SCORM Cloud. Ce qu’enregistre le LMS.","step":[{"@type":"HowToStep","position":1,"name":"Entrez dans votre cours Moodle et activez le mode édition (en haut à droite)","text":"Entrez dans votre cours Moodle et activez le mode édition (en haut à droite)."},{"@type":"HowToStep","position":2,"name":"Dans la section voulue, cliquez sur « Ajouter une activité ou ressource » et choisissez « Paquetage SCORM »","text":"Dans la section voulue, cliquez sur « Ajouter une activité ou ressource » et choisissez « Paquetage SCORM »."},{"@type":"HowToStep","position":3,"name":"Saisissez le nom et, dans le fichier du paquet, glissez le .zip téléchargé (sans le décompresser)","text":"Saisissez le nom et, dans le fichier du paquet, glissez le .zip téléchargé (sans le décompresser)."},{"@type":"HowToStep","position":4,"name":"Dans la rubrique Note, laissez la note maximale à 100 et la méthode d’évaluation sur la note la plus haute","text":"Dans la rubrique Note, laissez la note maximale à 100 et la méthode d’évaluation sur la note la plus haute. Dans la gestion des tentatives, choisissez le nombre de tentatives (je l’explique dans « Note et tentatives dans Moodle »)."},{"@type":"HowToStep","position":5,"name":"Ouvrez l’achèvement d’activité, choisissez que l’activité soit achevée quand les conditions sont remplies et…","text":"Ouvrez l’achèvement d’activité, choisissez que l’activité soit achevée quand les conditions sont remplies et exigez un statut : « terminé » si le cours n’a pas de questions, « réussi » s’il en a."},{"@type":"HowToStep","position":6,"name":"Enregistrez et affichez, puis testez avec un compte apprenant (ou en prenant le rôle d’étudiant)","text":"Enregistrez et affichez, puis testez avec un compte apprenant (ou en prenant le rôle d’étudiant)."}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Aller au contenu</a>
+<header class="top">
+  <a class="logo" href="/fr/"><svg class="lz-logo" viewBox="0 0 260 70" role="img" aria-label="Lienzoo"><use href="/img/lienzoo.svg#firma"/></svg></a>
+  <nav class="crumbs" aria-label="Fil d’Ariane">
+    <ol><li><a href="/fr/">Lienzoo</a></li><li><a href="../">Aide</a></li><li aria-current="page">Importer le cours SCORM dans Moodle, Canvas, TalentLMS, Chamilo ou SCORM Cloud</li></ol>
+  </nav>
+  <form class="search" role="search" aria-label="Rechercher dans l’aide" action="../" method="get">
+    <label class="vh" for="q">Rechercher dans l’aide</label>
+    <input type="search" id="q" name="q" placeholder="Rechercher…" autocomplete="off">
+    <button type="submit" class="btn sm">Rechercher</button>
+  </form>
+  <div class="lang-sel">
+    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="lang-list"><svg class="lang-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg><span class="vh">Langue : </span><span class="lang-cur">Français</span><svg class="lang-chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4"/></svg></button>
+    <ul class="lang-list" id="lang-list" hidden>
+      <li><a href="https://lienzoo.app/ayuda/subir-a-lms/" hreflang="es" lang="es">Español</a></li>
+      <li><a href="https://lienzoo.app/en/help/upload-to-lms/" hreflang="en" lang="en">English</a></li>
+      <li><a href="https://lienzoo.app/pt/ajuda/enviar-para-o-lms/" hreflang="pt" lang="pt-BR">Português</a></li>
+      <li><a href="./" hreflang="fr" lang="fr" aria-current="true">Français</a></li>
+    </ul>
+  </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Articles d’aide">
+    <p class="cat">Démarrer</p><ul><li><a href="../premiers-pas/">Premiers pas : votre premier cours SCORM</a></li><li><a href="../importer-pdf/">Importer un PDF et le convertir en cours SCORM</a></li><li><a href="../importer-powerpoint/">Importer un PowerPoint et le convertir en SCORM</a></li></ul>
+    <p class="cat">Créer le cours</p><ul><li><a href="../mises-en-page/">Diapositives avec mise en page : créer un cours en cellules</a></li><li><a href="../elements/">Éléments : texte, image, vidéo, cartes, questions et infographies</a></li><li><a href="../design/">Design du cours : couleurs, polices et combinaisons prêtes à l’emploi</a></li><li><a href="../parametres/">Paramètres du cours : navigation, quiz final, quiz initial et tentatives</a></li><li><a href="../cours-en-plusieurs-langues/">Cours en plusieurs langues</a></li></ul>
+    <p class="cat">Exporter et publier</p><ul><li><a href="../exporter/">Exporter en SCORM et en PDF, enregistrer et ouvrir des projets</a></li><li><a href="../envoyer-au-lms/" aria-current="page">Importer le cours SCORM dans Moodle, Canvas, TalentLMS, Chamilo ou SCORM Cloud</a></li></ul>
+    <p class="cat">Problèmes et confidentialité</p><ul><li><a href="../problemes-frequents/">Problèmes fréquents pour convertir, exporter ou importer un SCORM</a></li><li><a href="../confidentialite/">Confidentialité : votre fichier ne quitte pas votre ordinateur</a></li><li><a href="../ce-que-fait-l-outil/">Ce que fait l’outil, en bref</a></li></ul>
+    <p class="side-cta"><a class="btn sm" href="/fr/">Ouvrir Lienzoo</a></p>
+  </nav>
+  <main id="contenido" class="content">
+    <article>
+      <p class="kicker">Exporter et publier</p>
+      <h1>Importer le cours SCORM dans Moodle, Canvas, TalentLMS, Chamilo ou SCORM Cloud</h1>
+      <p class="byline">Mis à jour le <time datetime="2026-12-07">7 décembre 2026</time></p>
+      <p class="lead">Importez le .zip tel quel, sans le décompresser, comme paquet SCORM. Dans Moodle : ajoutez une activité de type paquetage SCORM, déposez le fichier et, dans l’achèvement d’activité, exigez le statut « terminé » (sans questions) ou « réussi » (avec questions). Le LMS reçoit l’état, le score et l’endroit où l’apprenant s’est arrêté.</p>
+<h2 id="avant-d-envoyer">Avant l’import</h2>
+<ul><li><strong>Le fichier</strong> : le .zip téléchargé avec <a href="../exporter/#exporter-scorm">« Paquet SCORM 1.2 »</a>. Importez-le tel quel : ne le décompressez pas et ne le recompressez pas.</li><li><strong>Le test</strong> : regardez d’abord l’<a href="../exporter/#apercu">aperçu</a>.</li><li><strong>Le score minimum</strong> : notez celui défini dans <a href="../parametres/#score-tentatives">« Cours »</a>. Certains LMS vous le demanderont.</li><li><strong>La taille</strong> : si le paquet dépasse 100 Mo, vérifiez que votre LMS l’accepte. Dans Moodle, cela dépend de la configuration du site.</li><li><strong>Les droits</strong> : vous devez pouvoir créer des activités dans le cours (rôle enseignant ou gestionnaire). Sinon, demandez-les à l’administration de votre plateforme.</li></ul>
+<h2 id="moodle">Moodle étape par étape</h2>
+<p>Ces étapes valent pour Moodle 4. Dans les versions antérieures, dans une autre langue ou si votre établissement a personnalisé Moodle, certains libellés peuvent légèrement changer.</p>
+<ol><li>Entrez dans votre cours Moodle et activez le mode édition (en haut à droite).</li><li>Dans la section voulue, cliquez sur « Ajouter une activité ou ressource » et choisissez « Paquetage SCORM ».</li><li>Saisissez le nom et, dans le fichier du paquet, glissez le .zip téléchargé (sans le décompresser).</li><li>Dans la rubrique Note, laissez la note maximale à 100 et la méthode d’évaluation sur la note la plus haute. Dans la gestion des tentatives, choisissez le nombre de tentatives (je l’explique dans « Note et tentatives dans Moodle »).</li><li>Ouvrez l’achèvement d’activité, choisissez que l’activité soit achevée quand les conditions sont remplies et exigez un statut : « terminé » si le cours n’a pas de questions, « réussi » s’il en a.</li><li>Enregistrez et affichez, puis testez avec un compte apprenant (ou en prenant le rôle d’étudiant).</li></ol>
+<p>Si Moodle indique que le paquet n’est pas valide ou qu’il ne trouve pas le manifeste, c’est presque toujours parce qu’il a été importé décompressé ou recompressé. Voir <a href="../problemes-frequents/#moodle-paquet-non-valide">Moodle n’accepte pas le paquet</a>.</p>
+<h2 id="moodle-note">Note et tentatives dans Moodle</h2>
+<p>Avec des questions, le cours envoie à Moodle le score (de 0 à 100) et l’état « réussi » ou « échoué ». Avec une note maximale de 100 et la méthode d’évaluation sur la note la plus haute, le score arrive tel quel dans le carnet de notes.</p>
+<p>Trois choses à ne pas confondre :</p>
+<ul><li><strong>Le score en cas de nouvelle tentative</strong> : dans <a href="../parametres/#score-tentatives">« Cours »</a>, vous choisissez si le LMS conserve le score de « La dernière » tentative ou « La meilleure ». Avec « La meilleure », le cours lit le score déjà présent dans le LMS et ne le fait pas baisser ni ne change « réussi » en « échoué ».</li><li><strong>Les tentatives de l’outil</strong> (<a href="../parametres/#score-tentatives">« Cours » › Tentatives</a>) : le nombre total de tentatives aux questions dans le cours, la première comprise. Avec 1, impossible de recommencer ; avec 3, l’apprenant peut recommencer deux fois avec « Réessayer ».</li><li><strong>Les tentatives de Moodle</strong> (nombre de tentatives) : chaque nouvelle tentative Moodle recommence le cours à zéro, avec un compteur de tentatives remis à zéro.</li></ul>
+<p>Si vous voulez que l’outil gère les tentatives, laissez Moodle à une seule tentative. Si vous préférez que ce soit Moodle, choisissez « Sans limite » dans l’outil.</p>
+<p>Le paquet contient le score minimum (comme « score de maîtrise » SCORM). Si votre LMS envoie son propre score de maîtrise, le cours l’utilise à la place du vôtre. Dans Moodle, laissez les réglages de compatibilité tels quels : inutile d’y toucher pour que le score et l’état arrivent correctement.</p>
+<h2 id="moodle-achevement">Achèvement dans Moodle</h2>
+<p>C’est là que beaucoup de gens bloquent. Voici ce que le cours transmet à Moodle :</p>
+<div class="tabla"><table><thead><tr><th scope="col">Cours</th><th scope="col">Ce qu’il envoie</th><th scope="col">Statut à exiger</th></tr></thead><tbody><tr><th scope="row">Sans questions</th><td>« terminé » quand toutes les diapositives ont été vues (et les zones cliquables et infographies obligatoires ouvertes)</td><td>Terminé</td></tr><tr><th scope="row">Avec questions</th><td>« réussi » ou « échoué » en arrivant à l’écran de résultat</td><td>Réussi</td></tr></tbody></table></div>
+<p>L’écran de résultat est toujours à la fin du cours. Si l’apprenant répond à toutes les questions mais quitte avant d’y arriver, l’état reste « incomplet » et le score n’est pas envoyé ; à son retour, le cours le ramène où il était pour qu’il termine.</p>
+<p>Avec des questions, le cours n’envoie jamais « terminé » : si vous exigez seulement « terminé », Moodle ne considérera pas l’activité comme achevée. Si vous cochez les deux, dans les versions actuelles de Moodle, une seule suffit. Vérifiez toujours avec un compte apprenant.</p>
+<p>Autre possibilité, avec des questions : exiger que l’apprenant obtienne une note de réussite. Il faut alors définir la note pour passer dans Moodle (le même score minimum que dans l’outil).</p>
+<p>À noter : si l’apprenant échoue et épuise les tentatives de l’outil, l’état reste « échoué » et l’activité n’est pas achevée avec le statut « réussi » exigé. C’est le comportement attendu.</p>
+<p>Pour le détail de chaque option, la documentation officielle de Moodle explique les <a href="https://docs.moodle.org/en/SCORM_settings" rel="noopener">réglages de l’activité SCORM</a> et les <a href="https://docs.moodle.org/en/Activity_completion_settings" rel="noopener">réglages d’achèvement d’activité</a> (en anglais).</p>
+<h2 id="pdf-ou-scorm">Pourquoi ne pas déposer le PDF directement dans Moodle ?</h2>
+<p>Vous pouvez déposer le PDF dans Moodle comme ressource Fichier, mais le LMS saura seulement que quelqu’un l’a ouvert. Il ne sait pas s’il l’a lu en entier, terminé ni compris.</p>
+<p>Un paquet SCORM, lui, transmet au LMS :</p>
+<ul><li>la <strong>progression</strong> : les diapositives vues ;</li><li>l’<strong>achèvement</strong> ou, avec des questions, la <strong>réussite</strong> ;</li><li>le <strong>score</strong>, qui va dans le carnet de notes ;</li><li><strong>l’endroit où il s’est arrêté</strong>, pour reprendre de là à son retour.</li></ul>
+<p>Vous pouvez alors utiliser l’achèvement d’activité, conditionner l’accès à l’activité suivante et produire des rapports. Si vous voulez seulement qu’on le télécharge et qu’on le lise, le PDF suffit ; si vous devez savoir qui l’a fait, <a href="/fr/">convertissez votre PDF en SCORM</a> et importez-le comme paquet.</p>
+<h2 id="canvas">Canvas</h2>
+<p>Canvas gère les paquets SCORM avec son outil SCORM, qui doit être activé par l’administration de votre établissement. Si vous ne le voyez pas dans le menu du cours, demandez son activation.</p>
+<ol><li>Dans le cours, ouvrez l’outil SCORM.</li><li>Importez le .zip tel quel.</li><li>Si vous voulez que le score aille dans le carnet de notes, importez-le comme devoir noté sur 100 points.</li><li>Publiez le devoir et testez-le en vue étudiant.</li></ol>
+<p>Les libellés des boutons varient selon la version et la configuration de Canvas : prenez ceci comme une orientation.</p>
+<h2 id="talentlms">TalentLMS</h2>
+<p>Dans le cours, ajoutez un nouveau contenu et choisissez une unité de type SCORM (à côté de xAPI et cmi5). Importez le .zip et enregistrez. TalentLMS utilise l’état et le score envoyés par le paquet pour marquer l’unité comme terminée. Vérifiez dans les options de l’unité ce qui compte comme terminé, car cela peut varier selon la version.</p>
+<h2 id="chamilo">Chamilo</h2>
+<p>Dans le cours, ouvrez l’outil Parcours (ou parcours d’apprentissage, selon la version). Cliquez sur l’icône d’import AICC, SCORM et Chamilo, choisissez le .zip et importez-le. La leçon apparaît dans la liste ; la progression, l’état et le score se consultent dans le suivi ou les rapports du cours.</p>
+<h2 id="scorm-cloud">SCORM Cloud pour tester</h2>
+<p>Si vous n’avez pas de LMS sous la main, ou si vous voulez savoir si un problème vient du paquet ou de votre plateforme, testez dans SCORM Cloud, de Rustici Software. Il propose un compte gratuit avec des limites d’utilisation.</p>
+<ol><li>Créez un compte gratuit sur <a href="https://cloud.scorm.com/" rel="noopener">SCORM Cloud</a> et connectez-vous.</li><li>Allez dans la bibliothèque de contenus et importez un paquet SCORM : choisissez votre .zip.</li><li>Lancez le cours et parcourez-le comme un apprenant : répondez aux questions et allez jusqu’à la fin.</li><li>Revenez à la fiche du cours et consultez l’historique : état (terminé, réussi ou échoué), score et temps.</li></ol>
+<p>Si cela fonctionne dans SCORM Cloud mais pas dans votre LMS, le problème vient de la configuration de l’activité sur votre plateforme.</p>
+<h2 id="ce-qu-enregistre-le-lms">Ce qu’enregistre le LMS</h2>
+<p>En résumé : le LMS sait si l’apprenant a terminé, s’il a réussi, quel score il a obtenu, où il s’est arrêté et combien de temps il y a consacré. Pour le détail technique, voici les données SCORM 1.2 utilisées par le cours :</p>
+<div class="tabla"><table><thead><tr><th scope="col">Donnée SCORM 1.2</th><th scope="col">Ce qu’elle contient</th></tr></thead><tbody><tr><th scope="row">cmi.core.lesson_status</th><td>« incomplete » à l’entrée ; « completed » à la fin s’il n’y a pas de questions ; « passed » ou « failed » à l’écran de résultat s’il y en a</td></tr><tr><th scope="row">cmi.core.score.raw</th><td>Le score de 0 à 100 (minimum 0, maximum 100), seulement s’il y a des questions et à l’arrivée à l’écran de résultat</td></tr><tr><th scope="row">cmi.core.lesson_location</th><td>La dernière diapositive vue, pour y revenir</td></tr><tr><th scope="row">cmi.suspend_data</th><td>Diapositives vues, réponses, tentative, vidéos vues, cartes retournées et points ouverts</td></tr><tr><th scope="row">cmi.core.session_time</th><td>Le temps de chaque session</td></tr><tr><th scope="row">cmi.core.exit</th><td>« suspend » s’il quitte sans terminer, pour reprendre plus tard</td></tr></tbody></table></div>
+<p>Ainsi, si l’apprenant quitte en cours de route, le cours le ramène à son retour là où il était et se souvient de ce qu’il a fait. SCORM 1.2 limite suspend_data (l’espace où le cours garde ce que l’apprenant a déjà fait) à 4096 caractères : dans les cours très longs, si tout ne tient pas, l’essentiel est enregistré en priorité.</p>
+<p>Si vous cochez <a href="../parametres/#interactions">« Envoyer au LMS le détail de chaque réponse »</a> dans « Cours », le cours transmet aussi chaque réponse du quiz final (cmi.interactions : ce qu’il a répondu, s’il a juste et le temps passé) et les rapports de questions du LMS l’affichent. Sans cette case, vous verrez l’état, le score et le temps.</p>
+<h2 id="autres-lms">Autres LMS</h2>
+<p>Le paquet suit le standard SCORM 1.2 : il fonctionne donc dans tout LMS qui le prend en charge : Docebo, Cornerstone, SAP SuccessFactors, LearnUpon, les plateformes basées sur Moodle de nombreux établissements… Cherchez l’option d’ajout d’un paquet SCORM ou d’un cours SCORM, importez le .zip et réglez l’achèvement par statut ou par note comme dans Moodle. Si quelque chose ne va pas, testez d’abord dans <a href="#scorm-cloud">SCORM Cloud</a> et consultez les <a href="../problemes-frequents/#progression-non-enregistree">problèmes fréquents</a>.</p>
+    </article>
+    <aside class="related" aria-labelledby="rel-h"><h2 id="rel-h">Cela peut aussi vous servir</h2><ul><li><a href="../exporter/">Exporter en SCORM et en PDF, enregistrer et ouvrir des projets</a></li><li><a href="../parametres/">Paramètres du cours : navigation, quiz final, quiz initial et tentatives</a></li><li><a href="../problemes-frequents/">Problèmes fréquents pour convertir, exporter ou importer un SCORM</a></li><li><a href="../premiers-pas/">Premiers pas : votre premier cours SCORM</a></li></ul></aside>
+    <nav class="prevnext" aria-label="Article précédent et suivant"><a rel="prev" href="../exporter/">← Exporter en SCORM et en PDF, enregistrer et ouvrir des projets</a><a rel="next" href="../problemes-frequents/">Problèmes fréquents pour convertir, exporter ou importer un SCORM →</a></nav>
+    <section class="contact" aria-labelledby="contacto-h">
+      <h2 id="contacto-h">Vous ne trouvez pas ce que vous cherchez ?</h2>
+      <p>Écrivez-nous depuis la <a href="https://curiosea.org/contacto/" hreflang="es">page de contact</a> et nous vous répondrons. Dites-nous ce que vous essayiez de faire et à quelle étape vous êtes bloqué.</p>
+    </section>
+  </main>
+</div>
+<footer class="foot">
+  <p><a href="/fr/">Lienzoo · PDF et PowerPoint vers SCORM</a> · <a href="../">Centre d’aide</a></p>
+  <p>Gratuit, sans inscription et sans filigrane. Tout se passe dans votre navigateur.</p>
+  <p class="foot-aviso">Outil gratuit. Lienzoo ne garantit pas sa compatibilité avec toutes les plateformes de formation et n’est pas responsable du contenu que chacun crée avec.</p>
+  <p class="foot-a11y"><a href="/fr/accessibilite/">Déclaration d’accessibilité</a></p>
+  <p><a href="https://lienzoo.app/ayuda/subir-a-lms/" hreflang="es" lang="es">Leer la ayuda en español</a></p>
+  <p class="foot-autora">Lienzoo est un projet indépendant · Réalisé par <a href="https://curiosea.org/">curiosea</a> · <a href="https://github.com/annuska21/lienzoo" rel="noopener">Open source</a></p>
+  <p class="foot-colabora">Vous souhaitez collaborer ? Écrivez-nous à <a href="mailto:hola@curiosea.org">hola@curiosea.org</a></p>
+</footer>
+<script src="/ayuda/buscar.js?v=1.2.0" defer></script>
+<script src="/js/idioma.js?v=1.2.0" defer></script>
+<script src="/js/medicion.js?v=1.2.0"></script>
+</body>
+</html>
