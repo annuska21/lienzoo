@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   var CS = window.CS, App = CS.App, E = CS.Editor;
-  var VER = "1.2.0";
+  var VER = "1.3.0";
   var $ = function (id) { return document.getElementById(id); };
   function limpiaTexto(t) {
     return String(t == null ? "" : t).replace(/[\u0000-\u001f\u007f]+/g, " ")
@@ -87,7 +87,7 @@
   }
 
   var lado = store("lienzoo-ayuda-lado") === "izq" ? "izq" : "der";
-  var launcher = h("button", { type: "button", class: "ay-launch", id: "ay-launch", "aria-expanded": "false", "aria-controls": "ay-panel" }, [svg("chat"), h("span", { text: "¿Te ayudo?" })]);
+  var launcher = h("button", { type: "button", class: "ay-launch", id: "ay-launch", "aria-expanded": "false", "aria-controls": "ay-panel" }, [h("span", { class: "ay-ico ez ez-cabeza ez-ay", "aria-hidden": "true" }), h("span", { text: "¿Te ayudo?" })]);
   launcher.setAttribute("data-tip", "¿Te ayudo?"); launcher.setAttribute("data-tip-estrecho", "1");
   var ultimoPuntero = 0, punteroAbajo = false;
   ["pointerdown", "mousedown", "touchstart"].forEach(function (t) { document.addEventListener(t, function () { ultimoPuntero = Date.now(); punteroAbajo = true; }, true); });
@@ -126,9 +126,9 @@
     h("a", { class: "ay-chip", href: "ayuda/", target: "_blank", rel: "noopener", text: "Centro de ayuda" }, [h("span", { class: "visually-hidden", text: " (se abre en otra pestaña)" })])
   ]);
   var panel = h("section", { class: "ay-panel", id: "ay-panel", role: "dialog", "aria-modal": "false", "aria-labelledby": "ay-h", hidden: true }, [
-    h("header", { class: "ay-head" }, [h("h2", { id: "ay-h", text: "¿Te ayudo?" }), h("div", { class: "ay-hacts" }, [bSide, bMin, bClose])]),
+    h("header", { class: "ay-head" }, [h("div", { class: "ay-h-ez" }, [h("span", { class: "ez ez-cabeza ez-ay-h", "aria-hidden": "true" }), h("h2", { id: "ay-h", text: "Pregunta a Enzoo" })]), h("div", { class: "ay-hacts" }, [bSide, bMin, bClose])]),
     log,
-    h("div", { class: "ay-foot" }, [form, h("p", { class: "ay-priv", id: "ay-priv" }, ["Respondo con la ayuda de la herramienta, sin IA. Guardamos tus preguntas, sin identificarte, para mejorar la ayuda. No escribas datos personales. ", h("a", { href: "ayuda/privacidad/#asistente", target: "_blank", rel: "noopener", text: "Más información" }), h("span", { class: "visually-hidden", text: " (se abre en otra pestaña)" })])])
+    h("div", { class: "ay-foot" }, [form, h("div", { class: "ay-avs" }, [h("span", { class: "ez ez-leyendo ez-ay-l", "aria-hidden": "true" }), h("p", { class: "ay-priv", id: "ay-priv" }, ["Respondo con la ayuda de la herramienta, sin IA. Guardamos tus preguntas, sin identificarte, para mejorar la ayuda. No escribas datos personales. ", h("a", { href: "ayuda/privacidad/#asistente", target: "_blank", rel: "noopener", text: "Más información" }), h("span", { class: "visually-hidden", text: " (se abre en otra pestaña)" })])])])
   ]);
   var antes = null, iniciado = false, gid = 0;
   function aplicarLado() { panel.classList.toggle("izq", lado === "izq"); launcher.classList.toggle("izq", lado === "izq"); document.body.classList.toggle("ay-izq", lado === "izq"); acoplar(true); }
@@ -219,7 +219,7 @@
   function saludo() {
     var ctx = contexto(), sug = datos.asistente.sugerencias || {};
     var ids = sug[ctx] || sug[ctx.replace(/^(celda|elemento)-/, "")] || sug[/^celda-/.test(ctx) ? "maqueta" : editorAbierto() ? "diapositiva" : "landing"] || sug.landing || [];
-    burbuja("asis", [h("p", { text: datos.asistente.saludo })].concat(tarjetas(ids.slice(0, 4), "Sugerencias para ti"), [h("p", { class: "ay-sub", text: "También puedes" }), menu]));
+    burbuja("asis", [].concat(tarjetas(ids.slice(0, 4), "Sugerencias para ti"), [h("p", { class: "ay-sub", text: "También puedes" }), menu]));
     log.scrollTop = 0;
   }
   function responder(q) {
@@ -408,15 +408,16 @@
 
   function decorar(box) {
     if (!box || box.hidden || box.querySelector(".ay-fix")) { return; }
-    var txt = (box.textContent || "").trim();
+    var src = box.querySelector(".ez-err-m") || box;
+    var txt = (src.textContent || "").trim();
     if (!txt) { return; }
     cargar().then(function () {
-      if (box.querySelector(".ay-fix") || (box.textContent || "").trim() !== txt) { return; }
+      if (box.querySelector(".ay-fix") || (src.textContent || "").trim() !== txt || !box.contains(src)) { return; }
       var hit = (datos.asistente.errores || []).filter(function (x) { return new RegExp(x.re, "i").test(txt); })[0];
       var e = hit && motor.entrada(hit.id);
       if (!e) { return; }
-      box.appendChild(document.createTextNode(" "));
-      box.appendChild(h("a", { class: "ay-fix", href: urlDe(e), target: "_blank", rel: "noopener", text: "Cómo solucionarlo" }, [h("span", { class: "visually-hidden", text: " (se abre en otra pestaña)" })]));
+      src.appendChild(document.createTextNode(" "));
+      src.appendChild(h("a", { class: "ay-fix", href: urlDe(e), target: "_blank", rel: "noopener", text: "Cómo solucionarlo" }, [h("span", { class: "visually-hidden", text: " (se abre en otra pestaña)" })]));
     }).catch(function () {  });
   }
   function vigilar(id) {

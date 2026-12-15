@@ -11,7 +11,7 @@ Lienzoo is distributed under the GNU AGPL-3.0 (see `LICENSE`). It includes the f
 | pako (dentro de JSZip / bundled in JSZip) | 1.0.x | MIT | `lib/jszip.min.js` | <https://github.com/nodeca/pako> |
 | MiniSearch | 7.2.0 | MIT | `lib/minisearch/minisearch.js` (`lib/minisearch/LICENSE.txt`) | <https://github.com/lucaong/minisearch> |
 | Lucide (subconjunto de iconos, como datos de trazado / icon subset, as path data) | subconjunto / subset | ISC (y MIT para los iconos derivados de Feather / and MIT for icons derived from Feather) | `lib/iconos/iconos.js` (`lib/iconos/LICENCIA-lucide.txt`) | <https://lucide.dev> |
-| Tipografías / Fonts: Atkinson Hyperlegible, DM Serif Display, Figtree, Fraunces, Inter, Lexend, Lora, Manrope, Merriweather, Montserrat, Nunito, Source Sans 3, Source Serif 4 | paquetes / packages `@fontsource` 5.3.x (subconjunto latino / latin subset) | SIL Open Font License 1.1 | `lib/fonts/*.woff2`, `lib/fonts/marca/*.woff2` (`lib/fonts/LICENCIAS.txt`, `lib/fonts/LICENCIAS-2.txt`, `lib/fonts/marca/LICENCIAS.txt`) | <https://fontsource.org> |
+| Tipografías / Fonts: Atkinson Hyperlegible, DM Serif Display, Figtree, Fraunces, Inter, Lexend, Lora, Manrope, Merriweather, Montserrat, Nunito, Quicksand, Source Sans 3, Source Serif 4 | paquetes / packages `@fontsource` 5.3.x (subconjunto latino / latin subset) | SIL Open Font License 1.1 | `lib/fonts/*.woff2`, `lib/fonts/marca/*.woff2` (`lib/fonts/LICENCIAS.txt`, `lib/fonts/LICENCIAS-2.txt`, `lib/fonts/marca/LICENCIAS.txt`) | <https://fontsource.org> |
 
 Los esquemas XSD de SCORM 1.2 / IMS que `scorm-engine.js` añade a cada paquete conservan su aviso de copyright original dentro de cada archivo.
 The SCORM 1.2 / IMS XSD schemas that `scorm-engine.js` adds to every package keep their original copyright notice inside each file.
@@ -1055,7 +1055,7 @@ También con licencia SIL Open Font License 1.1 (texto completo más arriba), co
 
 ```text
 Tipografías de la marca Lienzoo (interfaz de la herramienta: portada, editor y ventanas). NO van en los cursos SCORM.
-Subconjunto latino, obtenidas de los paquetes @fontsource (Inter 5.x y Source Sans 3 5.x).
+Subconjunto latino, obtenidas de los paquetes @fontsource (Inter 5.x, Source Sans 3 5.x y Quicksand 5.x).
 Todas con licencia SIL Open Font License 1.1 (texto completo al final).
 
 - inter (pesos 400 y 700 en ../inter-400.woff2 y ../inter-700.woff2; peso 600 en inter-600.woff2):
@@ -1064,6 +1064,9 @@ Todas con licencia SIL Open Font License 1.1 (texto completo al final).
   Copyright 2010-2020 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved.
   Source is a trademark of Adobe in the United States and/or other countries.
   (https://github.com/adobe-fonts/source-sans)
+
+- quicksand (peso 700, quicksand-700.woff2; solo títulos h1–h3 de la web y la ayuda, desde 20 px; @fontsource/quicksand 5.3.1):
+  Copyright 2019 The Quicksand Project Authors (https://github.com/andrew-paglinawan/QuicksandFamily.git), with Reserved Font Name "Quicksand"
 
 -----
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007

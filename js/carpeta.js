@@ -367,6 +367,7 @@
     var r;
     try { r = await readFolder(hd); }
     catch (e) {
+      if (e && e.vacia && CS.App.showEmpty) { CS.App.showEmpty("En la carpeta «" + CS.au(hd.name) + "» no hay ningún curso de Lienzoo."); return false; }
       CS.App.showError(e && e.vacia ? "En la carpeta «" + CS.au(hd.name) + "» no hay ningún curso de Lienzoo." : e && e.name === "NotFoundError" ? "No encontramos la carpeta «" + CS.au(hd.name) + "»." : (e && e.friendly) || "No se ha podido abrir la carpeta.");
       return false;
     }

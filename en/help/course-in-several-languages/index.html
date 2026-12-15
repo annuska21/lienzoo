@@ -19,18 +19,19 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://lienzoo.app/img/og-lienzoo.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/lib/fonts/fonts.css?v=1.2.0">
-<link rel="stylesheet" href="/css/marca-base.css?v=1.2.0">
-<link rel="stylesheet" href="/ayuda/ayuda.css?v=1.2.0">
-<link rel="stylesheet" href="/css/idioma.css?v=1.2.0">
-<script src="/js/aspecto.js?v=1.2.0"></script>
+<link rel="stylesheet" href="/lib/fonts/fonts.css?v=1.3.0">
+<link rel="stylesheet" href="/css/marca-base.css?v=1.3.0">
+<link rel="stylesheet" href="/ayuda/ayuda.css?v=1.3.0">
+<link rel="stylesheet" href="/css/idioma.css?v=1.3.0">
+<link rel="stylesheet" href="/css/enzoo.css?v=1.3.0">
+<script src="/js/aspecto.js?v=1.3.0"></script>
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://curiosea.org/#org","name":"curiosea","url":"https://curiosea.org/","email":"hola@curiosea.org"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lienzoo","item":"https://lienzoo.app/en/"},{"@type":"ListItem","position":2,"name":"Help","item":"https://lienzoo.app/en/help/"},{"@type":"ListItem","position":3,"name":"Course in several languages","item":"https://lienzoo.app/en/help/course-in-several-languages/"}]},{"@type":"TechArticle","@id":"https://lienzoo.app/en/help/course-in-several-languages/#articulo","headline":"Course in several languages","description":"One project in Spanish, English, Portuguese and French: add languages, translate with your AI (ChatGPT, Claude or Gemini) or by hand, one SCORM each.","inLanguage":"en","url":"https://lienzoo.app/en/help/course-in-several-languages/","mainEntityOfPage":"https://lienzoo.app/en/help/course-in-several-languages/","dateModified":"2026-12-09","author":{"@id":"https://curiosea.org/#org"},"publisher":{"@id":"https://curiosea.org/#org"},"about":{"@id":"https://lienzoo.app/en/#app"},"isPartOf":{"@id":"https://lienzoo.app/en/help/#ayuda"},"image":"https://lienzoo.app/img/og-lienzoo.png"},{"@type":"HowTo","@id":"https://lienzoo.app/en/help/course-in-several-languages/#howto","name":"Add a language","description":"One project in Spanish, English, Portuguese and French: add languages, translate with your AI (ChatGPT, Claude or Gemini) or by hand, one SCORM each.","step":[{"@type":"HowToStep","position":1,"name":"Open Course and find “Course languages”, in the General section","text":"Open Course and find “Course languages”, in the General section."},{"@type":"HowToStep","position":2,"name":"In “Add language”, choose the language and press “Add”","text":"In “Add language”, choose the language and press “Add”. The editor switches to that language."},{"@type":"HowToStep","position":3,"name":"A green bar appears above the editor","text":"A green bar appears above the editor. With “Editing in” you can switch languages at any time; the original is marked “(original)”."}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#contenido">Skip to content</a>
 <header class="top">
-  <a class="logo" href="../../"><svg class="lz-logo" viewBox="0 0 260 70" role="img" aria-label="Lienzoo"><use href="/img/lienzoo.svg#firma"/></svg></a>
+  <a class="logo" href="../../"><span class="lz-marca" role="img" aria-label="Lienzoo"></span></a>
   <nav class="crumbs" aria-label="Breadcrumb">
     <ol><li><a href="../../">Lienzoo</a></li><li><a href="../">Help</a></li><li aria-current="page">Course in several languages</li></ol>
   </nav>
@@ -52,7 +53,7 @@
 <div class="layout">
   <nav class="side" aria-label="Help articles">
     <p class="cat">Getting started</p><ul><li><a href="../getting-started/">Getting started: your first SCORM course</a></li><li><a href="../import-pdf/">Import a PDF and turn it into a SCORM course</a></li><li><a href="../import-powerpoint/">Import a PowerPoint and convert it to SCORM</a></li></ul>
-    <p class="cat">Build the course</p><ul><li><a href="../layouts/">Slides with layouts: build a course with cells</a></li><li><a href="../elements/">Elements: text, image, video, cards, questions and infographics</a></li><li><a href="../design/">Course design: colours, fonts and ready-made combinations</a></li><li><a href="../settings/">Course settings: navigation, final quiz, initial quiz and attempts</a></li><li><a href="../course-in-several-languages/" aria-current="page">Course in several languages</a></li></ul>
+    <p class="cat">Build the course</p><ul><li><a href="../layouts/">Slides with layouts: build a course with cells</a></li><li><a href="../elements/">Elements: text, image, video, cards, questions and infographics</a></li><li><a href="../design/">Course design: colours, fonts and ready-made combinations</a></li><li><a href="../settings/">Course settings: navigation, final quiz, initial quiz and attempts</a></li><li><a href="../course-in-several-languages/" aria-current="page">Course in several languages</a></li><li><a href="../create-with-your-ai/">Create with your AI</a></li></ul>
     <p class="cat">Export and publish</p><ul><li><a href="../export/">Export to SCORM and PDF, save and open projects</a></li><li><a href="../upload-to-lms/">Upload the SCORM course to Moodle, Canvas, TalentLMS, Chamilo or SCORM Cloud</a></li></ul>
     <p class="cat">Troubleshooting and privacy</p><ul><li><a href="../troubleshooting/">Common problems when converting, exporting or uploading a SCORM</a></li><li><a href="../privacy/">Privacy: your file does not leave your computer</a></li><li><a href="../what-the-tool-does/">What the tool does, in short</a></li></ul>
     <p class="side-cta"><a class="btn sm" href="../../">Open Lienzoo</a></p>
@@ -111,7 +112,7 @@
 <ul><li><strong>Pages imported from a PDF or a PowerPoint</strong>: they are images with the text inside and are not translated. Import the translated document again as another course or rebuild those pages with text.</li><li><strong>Word wheel</strong>: the letters are the same in every language, and in English, Portuguese and French there is no Ñ. The translation of each answer has to start with the same letter (or contain it); if a pasted answer doesn’t, it stays in “Check”.</li><li><strong>Slides PDF</strong>: there is one per language, in the “Download PDF” window (only the ready languages), or all of them in a .zip.</li></ul>
     </article>
     <aside class="related" aria-labelledby="rel-h"><h2 id="rel-h">You may also find this useful</h2><ul><li><a href="../settings/">Course settings: navigation, final quiz, initial quiz and attempts</a></li><li><a href="../export/">Export to SCORM and PDF, save and open projects</a></li><li><a href="../upload-to-lms/">Upload the SCORM course to Moodle, Canvas, TalentLMS, Chamilo or SCORM Cloud</a></li><li><a href="../elements/">Elements: text, image, video, cards, questions and infographics</a></li></ul></aside>
-    <nav class="prevnext" aria-label="Previous and next article"><a rel="prev" href="../settings/">← Course settings: navigation, final quiz, initial quiz and attempts</a><a rel="next" href="../export/">Export to SCORM and PDF, save and open projects →</a></nav>
+    <nav class="prevnext" aria-label="Previous and next article"><a rel="prev" href="../settings/">← Course settings: navigation, final quiz, initial quiz and attempts</a><a rel="next" href="../create-with-your-ai/">Create with your AI →</a></nav>
     <section class="contact" aria-labelledby="contacto-h">
       <h2 id="contacto-h">Can't find what you are looking for?</h2>
       <p>Write to us from the <a href="https://curiosea.org/contacto/" hreflang="es">contact page</a> and we will answer you. Tell us what you were trying to do and which step you got stuck on.</p>
@@ -127,8 +128,8 @@
   <p class="foot-autora">Lienzoo is an independent project · Made by <a href="https://curiosea.org/">curiosea</a> · <a href="https://github.com/annuska21/lienzoo" rel="noopener">Open source</a></p>
   <p class="foot-colabora">Want to collaborate? Write to us at <a href="mailto:hola@curiosea.org">hola@curiosea.org</a></p>
 </footer>
-<script src="/ayuda/buscar.js?v=1.2.0" defer></script>
-<script src="/js/idioma.js?v=1.2.0" defer></script>
-<script src="/js/medicion.js?v=1.2.0"></script>
+<script src="/ayuda/buscar.js?v=1.3.0" defer></script>
+<script src="/js/idioma.js?v=1.3.0" defer></script>
+<script src="/js/medicion.js?v=1.3.0"></script>
 </body>
 </html>

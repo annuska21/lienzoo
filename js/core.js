@@ -559,7 +559,7 @@
     return {
       format: "curiosea-editor", version: 1,
       title: CS.dflt("course", CS.uiLang()), lang: CS.uiLang(), accent: th ? th.primary : "#1a73c9",
-      passScore: 80, attempts: 0, credit: true,
+      passScore: 80, attempts: 0, credit: false,
       theme: th, nav: "free", a11y: true, a11yReq: true, menu: true, keep: "last", customColors: [],
       completion: "view", shuffle: false, showCorrect: true,
       resume: "ask", progressBar: "pct",

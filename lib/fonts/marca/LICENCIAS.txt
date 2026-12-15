@@ -1,5 +1,5 @@
 Tipografías de la marca Lienzoo (interfaz de la herramienta: portada, editor y ventanas). NO van en los cursos SCORM.
-Subconjunto latino, obtenidas de los paquetes @fontsource (Inter 5.x y Source Sans 3 5.x).
+Subconjunto latino, obtenidas de los paquetes @fontsource (Inter 5.x, Source Sans 3 5.x y Quicksand 5.x).
 Todas con licencia SIL Open Font License 1.1 (texto completo al final).
 
 - inter (pesos 400 y 700 en ../inter-400.woff2 y ../inter-700.woff2; peso 600 en inter-600.woff2):
@@ -8,6 +8,9 @@ Todas con licencia SIL Open Font License 1.1 (texto completo al final).
   Copyright 2010-2020 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved.
   Source is a trademark of Adobe in the United States and/or other countries.
   (https://github.com/adobe-fonts/source-sans)
+
+- quicksand (peso 700, quicksand-700.woff2; solo títulos h1–h3 de la web y la ayuda, desde 20 px; @fontsource/quicksand 5.3.1):
+  Copyright 2019 The Quicksand Project Authors (https://github.com/andrew-paglinawan/QuicksandFamily.git), with Reserved Font Name "Quicksand"
 
 -----
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007

@@ -235,6 +235,7 @@
     O = o || {};
     O.opener = O.opener || document.activeElement;
     st = { tab: O.tab || (lastTab === "banco" || lastTab === "pixabay" ? lastTab : "subir"), bank: O.bank === false ? "fondos" : lastBank || (CAT.fotos.length ? "fotos" : "fondos"), q: "", chip: "", person: null, sel: null, pix: st && st.pix ? st.pix : null };
+    var bq = String(O.buscar || "").trim().slice(0, 100); if (bq) { st.tab = "pixabay"; var px = pixState(); if (px.q !== bq) { st.pix = { q: bq, cat: "", foto: px.foto, ilus: px.ilus, horiz: px.horiz, res: null, page: 1, err: "", busy: false }; seq++; } }
     if (O.bank === false && st.bank !== "fondos") { st.bank = "fondos"; }
     if (st.bank === "fotos" && !CAT.fotos.length) { st.bank = "fondos"; }
     dlg.innerHTML = "";
@@ -248,7 +249,7 @@
     dlg.appendChild(h("div", { class: "bco-foot", id: "bco-foot" }));
     paintBody(); paintFoot();
     dlg.showModal();
-    var t = $("bco-tabs-" + st.tab); if (t) { t.focus(); }
+    var t = (bq && $("bco-pq")) || $("bco-tabs-" + st.tab); if (t) { t.focus(); }
   };
 
   function tablist(id, label, tabs, cur, on, panel) {

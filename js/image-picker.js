@@ -60,7 +60,7 @@
       if (old) { r.fit = old.fit; }
       r.alt = slot.id && /^opt/.test(slot.id) ? "" : knownAlt(id);
       if (slot.noDec) { r.decorative = false; }
-      slot.owner[slot.key] = r;
+      slot.owner[slot.key] = r; if (slot.key === "img") { delete slot.owner.busca; }
       changed("image");
       render("alt");
       var w = Img.sizeWarning(r, slot);
@@ -92,7 +92,7 @@
     }
     function openBank(btn) {
       if (!CS.Banco) { return; }
-      CS.Banco.open({ opener: btn, tab: "banco", bank: true, needAlt: true, pickFile: chooseFile, onFile: addFile,
+      CS.Banco.open({ opener: btn, tab: "banco", buscar: slot.key === "img" && !ref() ? slot.owner.busca : null, bank: true, needAlt: true, pickFile: chooseFile, onFile: addFile,
         onPick: async function (res) {
           say("Preparando la imagen…");
           try { var id = res.assetId || await Img.addUserImage(res.blob); if (!alive()) { return; }

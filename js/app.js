@@ -10,8 +10,37 @@
   });
   var busy = false, pendingPptx = null;
 
-  function showError(msg) { errorBox.textContent = msg; errorBox.hidden = false; }
-  function clearError() { errorBox.hidden = true; errorBox.textContent = ""; }
+  function showError(msg) { hideEmpty(); errorBox.classList.remove("ez-err"); errorBox.textContent = msg; errorBox.hidden = false; }
+  function showFileError(msg) {
+    hideEmpty(); errorBox.textContent = ""; errorBox.classList.add("ez-err");
+    errorBox.appendChild(h("p", { class: "ez-err-t", text: "Ups, no he podido abrir el archivo" }));
+    errorBox.appendChild(h("p", { class: "ez-err-m", text: msg }));
+    var b = h("button", { type: "button", class: "btn ez-err-b", text: "Probar con otro" });
+    b.addEventListener("click", function () { if (!busy) { fileInput.click(); } });
+    b.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); if (!busy) { fileInput.click(); } } });
+    errorBox.appendChild(b);
+    errorBox.hidden = false;
+    var rr = errorBox.getBoundingClientRect();
+    if (rr.bottom > window.innerHeight || rr.top < 0) {
+      var quieto = window.CuriI18n && window.CuriI18n.reducedMotion ? window.CuriI18n.reducedMotion() : false;
+      try { errorBox.scrollIntoView({ block: "nearest", behavior: quieto ? "auto" : "smooth" }); } catch (e) { errorBox.scrollIntoView(false); }
+    }
+  }
+  function clearError() {
+    var f = errorBox.contains(document.activeElement);
+    errorBox.hidden = true; errorBox.textContent = ""; errorBox.classList.remove("ez-err"); hideEmpty();
+    if (f && drop) { drop.focus(); }
+  }
+  var vacio = $("vacio"), vacioP = $("vacio-p");
+  function hideEmpty() { if (vacio) { vacio.hidden = true; vacioP.textContent = ""; } }
+  function showEmpty(msg) {
+    if (!vacio) { showError(msg); return; }
+    errorBox.hidden = true; errorBox.textContent = "";
+    vacio.hidden = false; vacioP.textContent = "";
+    setTimeout(function () { vacioP.textContent = msg; }, 60);
+  }
+  if (vacio) { $("vacio-subir").addEventListener("click", function () { if (!busy) { fileInput.click(); } });
+    $("vacio-subir").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); if (!busy) { fileInput.click(); } } }); }
   function setProgress(frac, text) {
     progress.hidden = false;
     barfill.style.width = Math.round(frac * 100) + "%";
@@ -85,6 +114,7 @@
     return E.project || null;
   };
   App.showError = function (t) { showError(t); };
+  App.showEmpty = function (t) { showEmpty(t); };
   App.isBusy = function () { return !!busy; };
   App.HOME_TITLE = document.title;
   async function handleFile(file) {
@@ -93,22 +123,22 @@
     var isPdfName = /\.pdf$/i.test(file.name);
     var maxMb = isPdfName ? CS.LIMITS.MB : CS.LIMITS.MB_VIDEO;
     if (file.size > maxMb * 1048576) {
-      showError("El archivo pesa " + CS.mb(file.size) + ". El máximo es " + maxMb + " MB" + (isPdfName ? "." : " (" + CS.LIMITS.MB + " MB si es un PDF)."));
+      showFileError("El archivo pesa " + CS.mb(file.size) + ". El máximo es " + maxMb + " MB" + (isPdfName ? "." : " (" + CS.LIMITS.MB + " MB si es un PDF)."));
       return;
     }
     var buf;
-    try { buf = await file.arrayBuffer(); } catch (e) { showError("No se ha podido leer el archivo."); return; }
+    try { buf = await file.arrayBuffer(); } catch (e) { showFileError("No se ha podido leer el archivo."); return; }
     var kind = CS.sniff(buf);
     var ext = (file.name.split(".").pop() || "").toLowerCase();
-    if (kind === "pdf" && file.size > CS.LIMITS.MB * 1048576) { showError("El PDF pesa " + CS.mb(file.size) + ". El máximo es " + CS.LIMITS.MB + " MB."); return; }
+    if (kind === "pdf" && file.size > CS.LIMITS.MB * 1048576) { showFileError("El PDF pesa " + CS.mb(file.size) + ". El máximo es " + CS.LIMITS.MB + " MB."); return; }
     if (kind === "pdf") { return runImport(file.name, function (p) { return CS.importPdf(buf, p); }, "pdf"); }
     if (kind === "ole") {
-      showError(ext === "ppt" ? "Es un PowerPoint antiguo (.ppt). Ábrelo en PowerPoint y guárdalo como .pptx (o como PDF) para importarlo." : "Ese formato no es compatible. Elige un PDF o un archivo .pptx para continuar.");
+      showFileError(ext === "ppt" ? "Es un PowerPoint antiguo (.ppt). Ábrelo en PowerPoint y guárdalo como .pptx (o como PDF) para importarlo." : "Ese formato no es compatible. Elige un PDF o un archivo .pptx para continuar.");
       CS.track("pdf_error", { tipo: "ppt_antiguo" }); return;
     }
     if (kind === "zip") {
       var zip;
-      try { zip = await window.JSZip.loadAsync(buf); } catch (e) { showError("El archivo está dañado o no es válido."); return; }
+      try { zip = await window.JSZip.loadAsync(buf); } catch (e) { showFileError("El archivo está dañado o no es válido."); return; }
       if (zip.file("project.json")) { return runImport(file.name, function (p) { return CS.openProject(buf, p); }, "proyecto"); }
       if (zip.file("ppt/presentation.xml")) {
         pendingPptx = { buf: buf, name: file.name };
@@ -118,11 +148,11 @@
         $("pptxmode").querySelector("input:checked").focus();
         return;
       }
-      if (zip.file("imsmanifest.xml")) { showError("Es un paquete SCORM ya exportado (.zip). La herramienta no puede abrirlo para editarlo: abre el proyecto (.lienzoo) que guardaste o vuelve a importar el PDF o el PowerPoint original."); return; }
-      showError(zip.file("word/document.xml") ? "Es un documento de Word. Guárdalo como PDF desde Word y arrastra el PDF." : "Ese archivo no es un PDF ni un PowerPoint (.pptx). Elige un PDF o un archivo .pptx para continuar.");
+      if (zip.file("imsmanifest.xml")) { showFileError("Es un paquete SCORM ya exportado (.zip). La herramienta no puede abrirlo para editarlo: abre el proyecto (.lienzoo) que guardaste o vuelve a importar el PDF o el PowerPoint original."); return; }
+      showFileError(zip.file("word/document.xml") ? "Es un documento de Word. Guárdalo como PDF desde Word y arrastra el PDF." : "Ese archivo no es un PDF ni un PowerPoint (.pptx). Elige un PDF o un archivo .pptx para continuar.");
       return;
     }
-    showError(ext === "pdf" ? "El archivo tiene extensión .pdf pero no es un PDF válido." : ext === "pptx" ? "El archivo tiene extensión .pptx pero no es un PowerPoint válido." : "Ese archivo no es un PDF ni un PowerPoint (.pptx). Elige un PDF o un archivo .pptx para continuar.");
+    showFileError(ext === "pdf" ? "El archivo tiene extensión .pdf pero no es un PDF válido." : ext === "pptx" ? "El archivo tiene extensión .pptx pero no es un PowerPoint válido." : "Ese archivo no es un PDF ni un PowerPoint (.pptx). Elige un PDF o un archivo .pptx para continuar.");
     CS.track("pdf_error", { tipo: "formato" });
   }
 
@@ -148,7 +178,7 @@
         App.message("Importación terminada con avisos", [h("ul", null, res.warnings.map(function (w) { return h("li", { text: w }); }))], [{ label: "Entendido" }]);
       }
     } catch (e) {
-      showError((e && e.friendly) || "No se ha podido abrir el archivo. Prueba con otro.");
+      if (e && e.vacio) { showEmpty(e.friendly); } else { showFileError((e && e.friendly) || "No se ha podido abrir el archivo. Prueba con otro."); }
       pick.hidden = false;
       CS.track("pdf_error", { tipo: (e && e.friendly) ? "validacion" : "desconocido" });
     } finally {
@@ -301,7 +331,7 @@
     imgTarget = el; imgRole = role || null; imgAfter = after || null;
     if (!CS.Banco) { $("imgfile").click(); return; }
     var tgt = el, rl = imgRole, af = imgAfter;
-    CS.Banco.open({ opener: document.activeElement, bank: rl !== "bg", needAlt: rl !== "bg" && rl !== "poster",
+    CS.Banco.open({ opener: document.activeElement, buscar: tgt && !rl && !tgt.asset ? tgt.busca : null, bank: rl !== "bg", needAlt: rl !== "bg" && rl !== "poster",
       cell: tgt && tgt.kind && E.project ? { slide: E.project.slides[E.cur], el: tgt } : null,
       pickFile: function () { imgTarget = tgt; imgRole = rl; imgAfter = af; $("imgfile").click(); },
       onFile: function (f) { imgTarget = tgt; imgRole = rl; imgAfter = af; placeFile(f); },
@@ -323,7 +353,7 @@
     if (!id) { App.message("No es una imagen válida", "Elige una imagen PNG, JPEG, GIF o WebP.", [{ label: "Entendido" }]); return; }
     if (imgTarget && imgRole === "bg") { imgTarget.asset = id; delete imgTarget.preset; if (!imgTarget.veil) { imgTarget.veil = { dark: false, a: 0.7 }; } E.touch(); E.showImages(); if (imgAfter) { imgAfter(); } }
     else if (imgTarget && imgRole === "poster") { imgTarget.poster = id; E.touch(); E.showImages(); E.renderProps(); if (imgAfter) { imgAfter(); } }
-    else if (imgTarget) { imgTarget.asset = id; if (imgTarget.ej && imgTarget.dec) { delete imgTarget.dec; }
+    else if (imgTarget) { imgTarget.asset = id; delete imgTarget.busca; if (imgTarget.ej && imgTarget.dec) { delete imgTarget.dec; }
       CS.Banco && CS.Banco.clearMeta(imgTarget);
       E.touch(); E.showImages(); E.renderProps(); if (imgAfter) { imgAfter(); } }
     else { E.addElement(CS.newImage(E.project, id)); }
@@ -339,7 +369,7 @@
       if (res.credit) { CS.Banco.setCredit(E.project, id, res.credit); }
       if (tgt && rl === "bg") { tgt.asset = id; delete tgt.preset; if (!tgt.veil) { tgt.veil = { dark: false, a: res.bank ? 0 : 0.7 }; } }
       else if (tgt && rl === "poster") { tgt.poster = id; }
-      else if (tgt) { tgt.asset = id; CS.Banco.applyMeta(tgt, res); }
+      else if (tgt) { tgt.asset = id; delete tgt.busca; CS.Banco.applyMeta(tgt, res); }
       else { var ne = CS.newImage(E.project, id); if (res.alt) { ne.alt = res.alt; } if (res.dec && res.bank && res.bank.t === "b") { ne.dec = true; } if (res.bank && res.bank.t === "i") { ne.bank = JSON.parse(JSON.stringify(res.bank)); } E.addElement(ne); }
     });
     E.touch(); E.showImages();
@@ -1113,7 +1143,7 @@
   function expEnd(ok, kind, name, size, extra) {
     expInline = false;
     if (!ok) { expPaso("elegir"); var g = $("exp-go"); if (g) { g.focus(); } return; }
-    $("exp-ok-t").textContent = kind === "PDF" ? "PDF descargado" : "Paquete descargado";
+    $("exp-ok-t").textContent = kind === "PDF" ? "¡Tu PDF está listo!" : "¡Tu SCORM está listo!";
     $("exp-ok-f").textContent = name + " · " + CS.mb(size);
     var ex = $("exp-ok-extra"), lines = (extra || []).filter(Boolean);
     ex.textContent = lines.join(" "); ex.hidden = !lines.length;
@@ -1408,7 +1438,7 @@
     rects.forEach(function (r, i) {
       var e = s.cells[i], c = { x: r.x / p.size.w, y: r.y / p.size.h, w: r.w / p.size.w, h: r.h / p.size.h };
       if (e) {
-        var el = JSON.parse(JSON.stringify(e)), col = CS.cellColors(e, th, bg);
+        var el = JSON.parse(JSON.stringify(e)), col = CS.cellColors(e, th, bg); delete el.busca; if (el.front) { delete el.front.busca; }
         if (!(CS.A11y && CS.A11y.on(p)) && !e.bank) { delete el.dec; }
         if (e.kind === "card") {
           col.bg = e.bg || CS.cardFrontDefault(th); col.text = e.color || CS.onColor(col.bg);

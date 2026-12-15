@@ -699,6 +699,7 @@
         var fimg = fa.img && fa.img.asset && fa.mode !== "image" && el.imgPos !== "bg", fpt = fa.size === "xl" ? [120, 24] : fa.size === "l" ? [46, 22] : fimg ? [22, 17] : [26, 18];
         fk.push(tifield("Título " + name, ids[0], fa, "title", 300, "", fpt[0], 2));
         fk.push(rfield("Texto " + name, ids[1], fa, "body", 2000, 3, "", { link: false, pt: fpt[1] }));
+        if (!legacy && fa.mode == null && fa.busca && !fa.img) { fk.push(CS.ImagePicker.field(slot, { onChange: onImg(f) })); }
         if (legacy) {
           fk.push(CS.ImagePicker.field(slot, { onChange: onImg(f) }));
           fk.push(sel("Posición de la imagen (en las dos caras)", "p-imgpos", [["top", "Arriba"], ["left", "A la izquierda"], ["right", "A la derecha"], ["bg", "De fondo, con el texto encima"]], el.imgPos || "top", function (v) {

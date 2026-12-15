@@ -249,7 +249,7 @@
         if (CS.BOX_STYLES.indexOf(e.box) >= 0) { o.box = e.box; if (CS.BOX_TONES.indexOf(e.boxc) >= 0) { o.boxc = e.boxc; } if (e.bandc === "p") { o.bandc = "p"; } }
         return o;
       case "image":
-        o.asset = pick(assetMap, e.asset); o.alt = txt(e.alt, 500); o.fit = e.fit === "contain" ? "contain" : "cover"; if (e.dec === true) { o.dec = true; }
+        o.asset = pick(assetMap, e.asset); o.alt = txt(e.alt, 500); o.fit = e.fit === "contain" ? "contain" : "cover"; if (e.dec === true) { o.dec = true; } buscaIn(o, e, o.asset);
         if (e.focus && typeof e.focus === "object" && isFinite(e.focus.x) && isFinite(e.focus.y)) { o.focus = { x: Math.round(CS.num(e.focus.x, 0, 1, 0.5) * 100) / 100, y: Math.round(CS.num(e.focus.y, 0, 1, 0.5) * 100) / 100 }; }
         if (isFinite(e.zoom) && +e.zoom > 1) { o.zoom = Math.round(CS.num(e.zoom, 1, 3, 1) * 100) / 100; }
         var bk = e.bank && typeof e.bank === "object" ? e.bank : null;
@@ -272,7 +272,7 @@
         o.front = rtTi(rtIn({ title: txt(f.title, 300), body: txt(f.body, 2000) }, f, "body", 2000), f, "title", 300); o.back = rtTi(rtIn({ title: txt(b.title, 300), body: txt(b.body, 2000) }, b, "body", 2000), b, "title", 300);
         o.backBg = CS.color(e.backBg, null); o.backColor = CS.color(e.backColor, null);
         var fi = CS.Img.clean(f.img, pk), bi = CS.Img.clean(b.img, pk);
-        if (fi) { o.front.img = fi; }
+        if (fi) { o.front.img = fi; } buscaIn(o.front, f, fi);
         if (bi) { o.back.img = bi; }
         [[f, o.front], [b, o.back]].forEach(function (pr) {
           var src = pr[0], dst = pr[1];
@@ -388,6 +388,7 @@
     if (typeof s.ej === "string" && /^b[a-z0-9]{1,15}$/.test(s.ej)) { lo.ej = s.ej; }
     return lo;
   }
+  function buscaIn(o, src, lleno) { if (!lleno && src && typeof src.busca === "string" && src.busca.trim()) { o.busca = txt(src.busca, 100).replace(/\s+/g, " ").trim(); } return o; }
   var cleanLang = "es";
   function cleanSlide(s, W, H, assetMap, mediaMap, animOk, ver) {
     if (!s || typeof s !== "object") { return null; }
@@ -406,7 +407,7 @@
       });
       var q = { id: CS.uid("s"), type: "question", qtype: qtype, prompt: CS.str(s.prompt, 1000), options: opts, fbOk: CS.str(s.fbOk, 1000), fbKo: CS.str(s.fbKo, 1000) };
       rtIn(q, s, "prompt", 1000); rtIn(q, s, "fbOk", 1000); rtIn(q, s, "fbKo", 1000);
-      ["img", "fbOkImg", "fbKoImg"].forEach(function (k) { var r = CS.Img.clean(s[k], pq); if (r) { q[k] = r; } });
+      ["img", "fbOkImg", "fbKoImg"].forEach(function (k) { var r = CS.Img.clean(s[k], pq); if (r) { q[k] = r; } }); buscaIn(q, s, q.img);
       if (s.graded === false) { q.graded = false; }
       if (s.noShuf === true) { q.noShuf = true; }
       if (["right", "left", "top", "card"].indexOf(s.qd) >= 0) { q.qd = s.qd; }
@@ -432,7 +433,7 @@
     if (s.type === "itin") { return { id: CS.uid("s"), type: "itin" }; }
     if (s.type === "cover") {
       var cvo = { id: CS.uid("s"), type: "cover", d: ["full", "side", "theme", "center", "band", "card"].indexOf(s.d) >= 0 ? s.d : "full", kick: CS.str(s.kick, 80), sub: CS.str(s.sub, 300) };
-      var cvr = CS.Img.clean(s.img, function (x) { return pick(assetMap, x); }); if (cvr) { cvo.img = cvr; }
+      var cvr = CS.Img.clean(s.img, function (x) { return pick(assetMap, x); }); if (cvr) { cvo.img = cvr; } buscaIn(cvo, s, cvr);
       return cvo;
     }
     if (s.type === "index") { var ixo = { id: CS.uid("s"), type: "index" }; if (s.fixed === true) { ixo.fixed = true; } return ixo; }
@@ -455,6 +456,7 @@
     (Array.isArray(s.elements) ? s.elements : []).slice(0, 400).forEach(function (e) { var c = cleanEl(e, W, H, assetMap, mediaMap, ver); if (c) { slide.elements.push(c); } });
     return slide;
   }
+  CS.cleanSlide = function (s, W, H, assetMap, lang) { cleanLang = CS.cl(lang); return cleanSlide(s, W, H, assetMap, Object.create(null), true, CS.PROJECT_VERSION); };
 
   CS.openProject = async function (buf, onProgress) {
     var zip;

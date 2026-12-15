@@ -2,7 +2,7 @@
 
 > Lienzoo (lienzoo.app) is a free web tool that turns a PDF or a PowerPoint (.pptx) into an interactive SCORM 1.2 course. The course is built in the browser: no sign-up, no installation, and the file is not uploaded to any server. Interface and full help centre in Spanish, English, Brazilian Portuguese and French. One project can hold the course in several of those languages (same structure, texts per language, one SCORM per language), translated by hand or with the user's own AI (ChatGPT, Claude, Gemini) through a downloadable file; Lienzoo has no AI inside. Lienzoo is an independent, open-source project made by curiosea (https://curiosea.org/, hola@curiosea.org). Source code (AGPL): https://github.com/annuska21/lienzoo
 
-Current version: 1.2.0.
+Current version: 1.3.0.
 
 ## What it does
 
@@ -21,6 +21,7 @@ Current version: 1.2.0.
 - [Sample course, slide by slide](https://lienzoo.app/?ejemplo=1) · [in English](https://lienzoo.app/en/?ejemplo=1)
 - [Help centre (in Spanish)](https://lienzoo.app/ayuda/) · [Help centre (English)](https://lienzoo.app/en/help/) · [Brazilian Portuguese](https://lienzoo.app/pt/ajuda/) · [French](https://lienzoo.app/fr/aide/)
 - [Course in several languages: translate with AI, one SCORM per language](https://lienzoo.app/en/help/course-in-several-languages/) · [Spanish version](https://lienzoo.app/ayuda/curso-en-varios-idiomas/)
+- [Create with your AI: take your course to ChatGPT, Claude or Gemini and bring back questions, games and design](https://lienzoo.app/en/help/create-with-your-ai/) · [Spanish version](https://lienzoo.app/ayuda/crea-con-tu-ia/)
 - [Features](https://lienzoo.app/en/features/) · [Spanish version](https://lienzoo.app/funcionalidades/) · [Brazilian Portuguese](https://lienzoo.app/pt/funcionalidades/) · [French](https://lienzoo.app/fr/fonctionnalites/)
 - [About Lienzoo: features, privacy, limits](https://lienzoo.app/en/about/) · [Spanish version](https://lienzoo.app/saber-mas/)
 - [What is SCORM (plain-English guide)](https://lienzoo.app/en/what-is-scorm/) · [Spanish version](https://lienzoo.app/que-es-scorm/)

@@ -1086,7 +1086,7 @@
     "Más en la ayuda": "Mais na ajuda",
     "Más información": "Mais informações",
     "Más opciones de vista previa": "Mais opções de pré-visualização",
-    "Más que un PDF pasado a SCORM": "Mais que um PDF convertido em SCORM",
+    "Más que un PDF pasado a SCORM": "Mais do que um PDF convertido em SCORM",
     "Más tarde": "Mais tarde",
     "Máxima legibilidad": "Máxima legibilidade",
     "Máximo": "Máximo",
@@ -4816,6 +4816,31 @@
       "«Gratis. Accesible. Código abierto.» «Crea tu primer curso hoy.» Botón: lienzoo.app": "«Grátis. Acessível. Código aberto.» «Crie seu primeiro curso hoje.» Botão: lienzoo.app"
   });
   D.frags.push(["). Para seguir otro día, arrástralo a la zona de la portada o elígelo con «Elegir archivo».", "). Para continuar outro dia, arraste-o para a área da página inicial ou escolha-o com «Escolher arquivo»."]);
+  Object.assign(D.exact, {
+    "Pregunta a Enzoo": "Pergunte ao Enzoo",
+    "¡Tu SCORM está listo!": "Seu SCORM está pronto!",
+    "¡Tu PDF está listo!": "Seu PDF está pronto!",
+    "Preparando tu curso": "Preparando seu curso",
+    "Aún no hay nada aquí": "Ainda não há nada aqui",
+    "Sube tu PDF o PowerPoint": "Envie seu PDF ou PowerPoint",
+    "Tu navegador no puede abrir Lienzoo": "Seu navegador não consegue abrir o\u00a0Lienzoo",
+    "Lienzoo necesita JavaScript y un navegador actualizado.": "O Lienzoo precisa de JavaScript e de um navegador atualizado.",
+    "Prueba con Chrome, Edge, Firefox o Safari.": "Experimente o Chrome, o Edge, o Firefox ou o Safari.",
+    "Cómo activar JavaScript": "Como ativar o JavaScript",
+    "Conoce a Enzoo.": "Conheça o Enzoo.",
+    "La mascota de Lienzoo te acompaña al terminar de exportar, en la ayuda («Pregunta a Enzoo»), en los avisos y mientras se prepara tu curso. Además, logo nuevo y títulos con una letra más redondeada.": "O mascote do Lienzoo acompanha você ao terminar a exportação, na ajuda («Pergunte ao Enzoo»), nos avisos e enquanto seu curso é preparado. Além disso, logo novo e títulos com uma letra mais arredondada.",
+    "Ups, no he podido abrir el archivo": "Ops, não consegui abrir o arquivo",
+    "Probar con otro": "Tentar outro arquivo",
+    "Sí. No hace falta cuenta ni registro y no hay límite de cursos. Tampoco hay marcas de agua, y el pie del curso no lleva «Creado con Lienzoo» salvo que lo actives en «Curso».": "Sim. Não precisa de conta nem cadastro e não há limite de cursos. Também não há marca d’água, e o rodapé do curso não traz «Criado com o Lienzoo», a não ser que você o ative em «Curso».",
+    "Sin «Creado con Lienzoo» por defecto.": "Sem «Criado com o Lienzoo» por padrão.",
+    "En los cursos nuevos, el pie del curso ya no lleva la mención; si la quieres, márcala en «Curso». Tus proyectos guardados no cambian.": "Nos cursos novos, o rodapé do curso não traz mais a menção; se quiser, marque em «Curso». Seus projetos salvos não mudam.",
+    "Ver tutoriales paso a paso": "Ver tutoriais passo a passo"
+  });
+  Object.assign(D.exact, {
+    "Crea con tu IA": "Crie com a sua IA",
+    "Crea con tu IA.": "Crie com a sua IA.",
+    "Lleva tu curso a ChatGPT, Claude o Gemini y trae preguntas, juegos y diseño, sin clave de API. Lienzoo revisa la respuesta, tus textos no cambian sin que lo veas y todo se puede deshacer.": "Leve seu curso ao ChatGPT, Claude ou Gemini e traga perguntas, jogos e design, sem chave de API. O Lienzoo revisa a resposta, seus textos não mudam sem que você veja e tudo pode ser desfeito."
+  });
   D.help = {"base":"/pt/ajuda/","respaldo":"/en/help/","slugs":{"primeros-pasos":"primeiros-passos","importar-pdf":"importar-pdf","importar-powerpoint":"importar-powerpoint","elementos":"elementos","exportar":"exportar","subir-a-lms":"enviar-para-o-lms","privacidad":"privacidade","configuracion":"configuracoes","maquetas":"layouts","diseno":"design","problemas-frecuentes":"problemas-frequentes","que-hace-la-herramienta":"o-que-a-ferramenta-faz","curso-en-varios-idiomas":"curso-em-varios-idiomas"},"anchors":{"configuracion#recorrido":"como-o-curso-e-percorrido","privacidad#asistente":"assistente"}};
   D.ejemplos = "en";
   D.q = ["\u201c", "\u201d", "\u2018", "\u2019"];

@@ -4825,6 +4825,31 @@
       "«Gratis. Accesible. Código abierto.» «Crea tu primer curso hoy.» Botón: lienzoo.app": "« Gratuit. Accessible. Open source. » « Créez votre premier cours dès aujourd’hui. » Bouton : lienzoo.app"
   });
   D.frags.push(["). Para seguir otro día, arrástralo a la zona de la portada o elígelo con «Elegir archivo».", "). Pour continuer un autre jour, glissez-le dans la zone de la page d’accueil ou choisissez-le avec « Choisir un fichier »."]);
+  Object.assign(D.exact, {
+    "Pregunta a Enzoo": "Demandez à Enzoo",
+    "¡Tu SCORM está listo!": "Votre SCORM est prêt !",
+    "¡Tu PDF está listo!": "Votre PDF est prêt !",
+    "Preparando tu curso": "Préparation de votre cours",
+    "Aún no hay nada aquí": "Rien ici pour l’instant",
+    "Sube tu PDF o PowerPoint": "Importez votre PDF ou PowerPoint",
+    "Tu navegador no puede abrir Lienzoo": "Votre navigateur ne peut pas ouvrir Lienzoo",
+    "Lienzoo necesita JavaScript y un navegador actualizado.": "Lienzoo a besoin de JavaScript et d’un navigateur à jour.",
+    "Prueba con Chrome, Edge, Firefox o Safari.": "Essayez Chrome, Edge, Firefox ou Safari.",
+    "Cómo activar JavaScript": "Comment activer JavaScript",
+    "Conoce a Enzoo.": "Voici Enzoo.",
+    "La mascota de Lienzoo te acompaña al terminar de exportar, en la ayuda («Pregunta a Enzoo»), en los avisos y mientras se prepara tu curso. Además, logo nuevo y títulos con una letra más redondeada.": "La mascotte de Lienzoo vous accompagne à la fin de l’exportation, dans l’aide (« Demandez à Enzoo »), dans les avertissements et pendant la préparation de votre cours. Et aussi : un nouveau logo et des titres aux lettres plus arrondies.",
+    "Ups, no he podido abrir el archivo": "Oups, je n’ai pas pu ouvrir le fichier",
+    "Probar con otro": "Essayer un autre fichier",
+    "Sí. No hace falta cuenta ni registro y no hay límite de cursos. Tampoco hay marcas de agua, y el pie del curso no lleva «Creado con Lienzoo» salvo que lo actives en «Curso».": "Oui. Pas besoin de compte ni d’inscription, et pas de limite de cours. Pas de filigrane non plus, et le pied de page du cours n’affiche pas « Créé avec Lienzoo » sauf si vous activez cette option dans « Cours ».",
+    "Sin «Creado con Lienzoo» por defecto.": "Sans « Créé avec Lienzoo » par défaut.",
+    "En los cursos nuevos, el pie del curso ya no lleva la mención; si la quieres, márcala en «Curso». Tus proyectos guardados no cambian.": "Dans les nouveaux cours, le pied de page n’affiche plus la mention ; si vous la voulez, cochez-la dans « Cours ». Vos projets enregistrés ne changent pas.",
+    "Ver tutoriales paso a paso": "Voir les tutoriels pas à pas"
+  });
+  Object.assign(D.exact, {
+    "Crea con tu IA": "Créer avec votre IA",
+    "Crea con tu IA.": "Créer avec votre IA.",
+    "Lleva tu curso a ChatGPT, Claude o Gemini y trae preguntas, juegos y diseño, sin clave de API. Lienzoo revisa la respuesta, tus textos no cambian sin que lo veas y todo se puede deshacer.": "Apportez votre cours à ChatGPT, Claude ou Gemini et ramenez questions, jeux et design, sans clé d’API. Lienzoo vérifie la réponse, vos textes ne changent jamais sans que vous le voyiez et tout peut être annulé."
+  });
   D.help = {"base":"/fr/aide/","respaldo":"/en/help/","slugs":{"primeros-pasos":"premiers-pas","importar-pdf":"importer-pdf","importar-powerpoint":"importer-powerpoint","elementos":"elements","exportar":"exporter","subir-a-lms":"envoyer-au-lms","privacidad":"confidentialite","configuracion":"parametres","maquetas":"mises-en-page","diseno":"design","problemas-frecuentes":"problemes-frequents","que-hace-la-herramienta":"ce-que-fait-l-outil","curso-en-varios-idiomas":"cours-en-plusieurs-langues"},"anchors":{"configuracion#recorrido":"comment-parcourir","privacidad#asistente":"assistant"}};
   D.ejemplos = "en";
   if (typeof module === "object" && module.exports) { module.exports = D; }

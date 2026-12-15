@@ -190,7 +190,7 @@
       var r = presRels[s.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id") || attr(s, "r:id")];
       return r ? r.target : null;
     }).filter(Boolean);
-    if (!slidePaths.length) { throw friendly("La presentación no tiene diapositivas."); }
+    if (!slidePaths.length) { var ev = friendly("La presentación no tiene diapositivas."); ev.vacio = true; throw ev; }
     if (slidePaths.length > CS.LIMITS.PAGES) { throw friendly("La presentación tiene " + slidePaths.length + " diapositivas. El máximo es " + CS.LIMITS.PAGES + "."); }
 
     var project = CS.newProject({ w: W, h: H });

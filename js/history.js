@@ -140,6 +140,12 @@
     paint();
     if (!CS.App || CS.App.view === "edit") { restoreFocus(f, prev, entry); }
   }
+  Hs.replace = function (project, cur) {
+    held.clear(); Hs.commit(); if (!E.project || lastJson == null) { return false; }
+    undo.push({ json: lastJson, cur: E.cur, sel: E.sel || null }); if (undo.length > MAX) { undo.shift(); } redo = [];
+    var j = JSON.stringify(project); trim(j.length); apply({ json: j, cur: cur || 0, sel: null });
+    return true;
+  };
   Hs.undo = function () {
     held.clear(); Hs.commit();
     if (!undo.length) { return false; }

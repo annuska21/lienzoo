@@ -862,6 +862,7 @@
         else { ctx.fillStyle = cf.c1; }
         ctx.fillRect(fb.x, fb.y, fb.w, fb.h); ctx.globalAlpha = 1;
         ctx.save(); ctx.strokeStyle = lum(cf.under) < 0.2 ? "rgba(255,255,255,.2)" : "rgba(20,20,20,.22)"; ctx.lineWidth = 1; rr(ctx, fb.x + 0.5, fb.y + 0.5, fb.w - 1, fb.h - 1, frad); ctx.stroke(); ctx.restore();
+        if (o.hueco && el[f] && el[f].busca && !cf.img) { var hh0 = Math.min(40 * k, fb.h * 0.16); ctx.fillStyle = "#eceae2"; ctx.fillRect(fb.x, fb.y, fb.w, hh0); ctx.fillStyle = "#5c5c56"; ctx.font = fontCss(600, Math.min(13 * k, hh0 * 0.5), "Manrope"); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(CS.ct("Elige una imagen", lg), fb.x + fb.w / 2, fb.y + hh0 / 2); ctx.textAlign = "left"; ctx.textBaseline = "top"; }
         var fpad = Math.min((f === "back" ? 26 : 24) * k, fb.h * 0.12);
         var face = el[f] || {};
         var hint = f === "front" ? (o.pdf ? (CS.ct("ANVERSO", lg)) : (CS.ct("↻ Gira la tarjeta", lg))) : (CS.ct("REVERSO", lg));
@@ -1314,7 +1315,7 @@
       var cardNo = el.kind === "card" ? slide.cells.slice(0, i + 1).filter(function (x) { return x && x.kind === "card"; }).length : 0;
       var decBr = null;
       if (el.kind === "decision" && opts.pdf && CS.Branches) { var di = project.slides.indexOf(slide), gg = di >= 0 ? CS.Branches.groups(project).filter(function (g) { return g.d === di; })[0] : null; if (gg) { decBr = gg.br.map(function (b) { return b.a < 0 ? 0 : b.z - b.a + 1; }); } }
-      var oo = { step: el.kind === "text" && el.box === "label" ? CS.bandStep(project, slide, el) : 0, k: k, theme: th, slideBg: bg, radius: rad, pdf: !!opts.pdf, lang: project.lang, face: opts.faces && opts.faces[el.id], ph: !!opts.emptyCells, ins: ins, cardNo: cardNo,
+      var oo = { hueco: !!(opts.emptyCells || opts.thumbEmpty), step: el.kind === "text" && el.box === "label" ? CS.bandStep(project, slide, el) : 0, k: k, theme: th, slideBg: bg, radius: rad, pdf: !!opts.pdf, lang: project.lang, face: opts.faces && opts.faces[el.id], ph: !!opts.emptyCells, ins: ins, cardNo: cardNo,
         links: opts.links || null, editing: opts.editing || null, rectOut: opts.rectOut || null, decBr: decBr, decHover: opts.decHover };
       var f = 1, kf = 1;
       var fk = JSON.stringify(el) + "|" + Math.round(box.w) + "x" + Math.round(box.h) + "|" + k + "|" + th.fontHead + "|" + th.fontBody + "|" + rad + "|" + (slide.size || "") + "|" + (oo.face || "") + "|" + (oo.pdf ? 1 : 0) + "|" + (CS.InteractiveEditor && CS.Editor && CS.Editor.sel === el.id ? CS.InteractiveEditor.sub : "");
