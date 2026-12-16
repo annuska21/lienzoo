@@ -278,7 +278,7 @@
     var fp = CS.framed && CS.Editor && CS.Editor.project && CS.framed(slide, CS.Editor.project) ? CS.bgOf(CS.frameBgSlide(), CS.Editor.project.theme) : null;
     if (fp && fp.asset) { ids.push(fp.asset); }
     ((slide && slide.elements) || []).concat((slide && slide.cells) || []).forEach(function (e) { ids = ids.concat(CS.elementAssets ? CS.elementAssets(e, which === "pdf" ? "pdf" : true) : []); });
-    if (slide && CS.Img && (slide.type === "question" || slide.type === "result" || slide.type === "cover")) { ids = ids.concat(CS.Img.assetsOf(slide, which === "pdf" ? "pdf" : "canvas")); }
+    if (slide && CS.Img && slide.type !== "layout") { ids = ids.concat(CS.Img.assetsOf(slide, which === "pdf" ? "pdf" : "canvas")); }
     return ids;
   };
   CS.ensureImages = function (slide, key, which) {
@@ -487,7 +487,7 @@
     project.slides.forEach(function (s) {
       if (s.bg && s.bg.asset) { used.add(s.bg.asset); }
       (s.elements || []).concat(s.cells || []).forEach(function (e) { CS.elementAssets(e).forEach(function (id) { used.add(id); }); });
-      if (CS.Img && (s.type === "question" || s.type === "result" || s.type === "cover")) { CS.Img.assetsOf(s, "all").forEach(function (id) { used.add(id); }); }
+      if (CS.Img) { CS.Img.assetsOf(s, "all").forEach(function (id) { used.add(id); }); }
     });
     if (project.trm && CS.Idiomas) { CS.Idiomas.layerResources(project).assets.forEach(function (id) { used.add(id); }); }
     return used;

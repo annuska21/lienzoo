@@ -78,7 +78,7 @@
             arr(s.cards, k + ".cards", function (x, kk) { P(x, kk, "t", 300, si); img(x, kk, "img", si); });
           } else {
             arr(s.qs, k + ".qs", function (q, kk) {
-              P(q, kk, "q", 500, si); P(q, kk, "e", 600, si); P(q, kk, "c", 400, si);
+              P(q, kk, "q", 500, si); P(q, kk, "e", 600, si); P(q, kk, "c", 400, si); img(q, kk, "img", si);
               (Array.isArray(q.o) ? q.o : []).forEach(function (x, j) { if (typeof x === "string") { T(kk + ".o." + j, "plano", q.o, j, 200, si); } });
             });
           }
@@ -160,6 +160,7 @@
       } else if (s.type === "result") { ["passImg", "failImg", "endImg"].forEach(function (f) { img(s, k, f, si); }); }
       else if (s.type === "cover") { img(s, k, "img", si); }
       else if (s.type === "game" && s.game === "rosco") { (Array.isArray(s.items) ? s.items : []).forEach(function (it) { var kk = roscoKey(k, it); if (kk) { img(it, kk, "img", si); } }); }
+      else if (s.type === "game" && s.game === "concurso") { arr(s.qs, k + ".qs", function (x, kk) { img(x, kk, "img", si); }); }
       else if (s.type === "game" && s.game === "desliza") { arr(s.cards, k + ".cards", function (x, kk) { img(x, kk, "img", si); }); }
     });
   }

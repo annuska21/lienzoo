@@ -79,6 +79,10 @@
     { id: "terracota", name: "Terracota", primary: "#c2551f", secondary: "#2b3a55", text: "#2a1c15" },
     { id: "grafito", name: "Grafito", primary: "#33363b", secondary: "#a8eb58", text: "#191919" }
   ];
+  var LIMA = "#a8eb58", HUESO = "#faf8f4";
+  function tinte(t) { return CS.mix(t.primary, "#ffffff", 0.92); }
+  CS.softBg = function (t) { return t.primary === LIMA ? HUESO : tinte(t); };
+  CS.isSoftBg = function (t) { return t.bg === CS.softBg(t) || t.bg === tinte(t); };
   CS.THEME_TYPES = [
     { id: "moderna", name: "Moderna", desc: "Limpia, como en las aplicaciones.", fontHead: "Source Sans 3", fontBody: "Source Sans 3" },
     { id: "editorial", name: "Editorial", desc: "Títulos elegantes con serifa.", fontHead: "Fraunces", fontBody: "Source Sans 3" },

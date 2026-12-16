@@ -3185,8 +3185,6 @@
     "Preguntas de fácil a difícil, con puntos y comodines.": "Perguntas da mais fácil à mais difícil, com pontos e coringas.",
     "Juego · rosco de palabras": "Jogo · roda de palavras",
     "Juego · concurso por niveles": "Jogo · quiz por níveis",
-    "Oscuro de Lienzoo": "Escuro do Lienzoo",
-    "Color del tema (oscurecido)": "Cor do tema (escurecida)",
     "+ Añadir letra": "+ Adicionar letra",
     "Copiar preguntas del curso": "Copiar perguntas do curso",
     "Pegar lista": "Colar lista",
@@ -3208,12 +3206,12 @@
     "Fácil": "Fácil",
     "Media": "Média",
     "Difícil": "Difícil",
-    "Meta segura": "Nível garantido",
-    "(meta segura)": "(nível garantido)",
+    "Puntos seguros": "Pontos garantidos",
+    "(puntos seguros)": "(pontos garantidos)",
     "Respuestas (marca la correcta)": "Respostas (marque a correta)",
-    "Llamada": "Ligar para um amigo",
-    "opcional: quién y qué dice (sin texto, el comodín no sale en esta pregunta)": "opcional: quem é e o que diz (sem texto, o coringa não aparece nesta pergunta)",
-    "(el comodín «Llamada» está apagado en los ajustes)": "(o coringa «Ligar para um amigo» está desativado nos ajustes)",
+    "Sale en el inicio del juego. La letra, los colores y el fondo son los del curso (pestaña Diseño).": "Aparece no início do jogo. A fonte, as cores e o fundo são os do curso (aba Design).",
+    "opcional: sin texto, el comodín no sale en esta pregunta": "opcional: sem texto, o coringa não aparece nesta pergunta",
+    "(el comodín «Pista» está apagado en los ajustes)": "(o coringa “Dica” está desativado nos ajustes)",
     "Explicación": "Explicação",
     "se ve tras responder": "aparece depois de responder",
     "Enlace para repasar": "Link para revisar",
@@ -3226,9 +3224,9 @@
     "Aceptar una errata": "Aceitar um erro de digitação",
     "En palabras de 6 letras o más: una letra de más, de menos o cambiada. Nunca cuentan mayúsculas ni tildes, y la ñ vale como n.": "Em palavras de 6 letras ou mais: uma letra a mais, a menos ou trocada. Maiúsculas e acentos nunca contam, e o ñ vale como n.",
     "Niveles": "Níveis",
-    "Metas seguras": "Níveis garantidos",
+    "Niveles con puntos seguros": "Níveis com pontos garantidos",
     "Comodines": "Coringas",
-    "50 %": "50/50",
+    "Quitar dos": "Eliminar duas",
     "Público (votos simulados)": "Plateia (votos simulados)",
     "Al fallar": "Ao errar",
     "Sigue jugando": "Continua jogando",
@@ -3239,7 +3237,7 @@
     "Dentro de una respuesta de una decisión, el juego es siempre de práctica.": "Dentro de uma resposta de uma decisão, o jogo é sempre de prática.",
     "Acertado si llega al (%)": "Certo se chegar a (%)",
     "Con cuestionario final, el juego cuenta como una pregunta más, acertada si el alumno llega a este %. Sin cuestionario, la nota es aciertos/total. Los puntos nunca van al LMS.": "Com questionário final, o jogo conta como mais uma pergunta, certa se o aluno chegar a esse %. Sem questionário, a nota é acertos/total. Os pontos nunca vão para o LMS.",
-    "Con cuestionario final, el juego cuenta como una pregunta más, acertada si el alumno llega a este %. Sin cuestionario, la nota es aciertos/total. Los puntos nunca van al LMS. Si cuenta: siempre «Sigue jugando» y sin «Plantarme».": "Com questionário final, o jogo conta como mais uma pergunta, certa se o aluno chegar a esse %. Sem questionário, a nota é acertos/total. Os pontos nunca vão para o LMS. Se contar: sempre «Continua jogando» e sem «Parar».",
+    "Con cuestionario final, el juego cuenta como una pregunta más, acertada si el alumno llega a este %. Sin cuestionario, la nota es aciertos/total. Los puntos nunca van al LMS. Si cuenta: siempre «Sigue jugando» y sin «Me planto».": "Com questionário final, o jogo conta como mais uma pergunta, certa se o aluno chegar a esse %. Sem questionário, a nota é acertos/total. Os pontos nunca vão para o LMS. Se contar: sempre “Continua jogando” e sem “Parar”.",
     "Práctica: no envía nada al LMS; cuenta como diapositiva vista.": "Prática: não envia nada ao LMS; conta como slide visto.",
     "Probar como alumno": "Testar como aluno",
     "Ir a la letra": "Ir para a letra",
@@ -3263,7 +3261,7 @@
     "Revisar": "Revisar",
     "Letras": "Letras",
     "Una línea por letra: «Respuesta: definición». La letra se pone sola. Para elegirla: «B | Brillo | Ajuste de la pantalla». Para «Contiene»: «Z (contiene) | Cabeza | …». Lo que va tras un punto y coma se guarda como otra respuesta válida (Muñeca; muñecas: …). También vale pegar desde Excel.": "Uma linha por letra: «Resposta: definição». A letra é colocada automaticamente. Para escolher a letra: «B | Brilho | Ajuste da tela». Para «Contém»: «Z (contém) | Luz | …». O que vem depois de um ponto e vírgula é salvo como outra resposta válida (Pulso; pulsos: …). Também dá para colar do Excel.",
-    "Una línea por pregunta, con las columnas de la plantilla (nivel, dificultad, pregunta, opciones A a D, correcta, explicación y llamada), separadas por tabuladores (al copiar de Excel) o por punto y coma.": "Uma linha por pergunta, com as colunas do modelo (nível, dificuldade, pergunta, opções A a D, correta, explicação e ligação), separadas por tabulações (ao copiar do Excel) ou por ponto e vírgula.",
+    "Una línea por pregunta, con las columnas de la plantilla (nivel, dificultad, pregunta, opciones A a D, correcta, explicación y pista), separadas por tabuladores (al copiar de Excel) o por punto y coma.": "Uma linha por pergunta, com as colunas do modelo (nível, dificuldade, pergunta, opções A a D, correta, explicação e dica), separadas por tabulações (ao copiar do Excel) ou por ponto e vírgula.",
     "Preguntas de una respuesta": "Perguntas de uma resposta",
     "Copiar": "Copiar",
     "El curso no tiene preguntas de una respuesta con al menos dos opciones con texto.": "O curso não tem perguntas de uma resposta com pelo menos duas opções com texto.",
@@ -3289,8 +3287,8 @@
     "la respuesta": "a resposta",
     "la pregunta y alguna de las 4 respuestas": "a pergunta e alguma das 4 respostas",
     "alguna de las 4 respuestas": "alguma das 4 respostas",
-    "Ningún nivel tiene el texto de la llamada: el comodín no saldrá. Escríbelo en «▾» de cada nivel.": "Nenhum nível tem o texto da ligação: o coringa não vai aparecer. Escreva-o em «▾» de cada nível.",
-    "1 nivel no tiene el texto de la llamada: en él no sale este comodín.": "1 nível não tem o texto da ligação: nele este coringa não aparece."
+    "Ningún nivel tiene el texto de la pista: el comodín no saldrá. Escríbelo en «▾» de cada nivel.": "Nenhum nível tem o texto da dica: o coringa não vai aparecer. Escreva-o em “▾” de cada nível.",
+    "1 nivel no tiene el texto de la pista: en él no sale este comodín.": "1 nível não tem o texto da dica: nele este coringa não aparece."
   });
   D.patterns = [
     [/^Licencia: (CC0 1\.0 \(dominio público\)|Marca de dominio público 1\.0|Imagen creada con IA \(ChatGPT\) para Lienzoo)$/, "Licença: $1"],
@@ -3560,6 +3558,9 @@
     [/^Respuesta de la letra (.)$/, "Resposta da letra %1"],
     [/^Más opciones de la letra (.) \(otras respuestas, pista e imagen\)$/, "Mais opções da letra %1 (outras respostas, dica e imagem)"],
     [/^Quitar la letra (.)$/, "Remover a letra %1"],
+    [/^Imagen del nivel (\d+)$/, "Imagem do nível %1"],
+    [/^Falta alguna imagen que no venía en el archivo, en la diapositiva (\S+)\. Vuelve a ponerla\.$/, "Falta alguma imagem que não veio no arquivo, no slide %1. Coloque-a de novo."],
+    [/^Faltan imágenes que no venían en el archivo\. Diapositivas: (.+)\. Vuelve a ponerlas\.$/, "Faltam imagens que não vieram no arquivo. Slides: %1. Coloque-as de novo."],
     [/^Imagen de la letra (.)$/, "Imagem da letra %1"],
     [/^Letra (.) añadida\.$/, "Letra %1 adicionada."],
     [/^Letra (.) quitada\. Ctrl\+Z para deshacer\.$/, "Letra %1 removida. Ctrl+Z para desfazer."],
@@ -3609,7 +3610,7 @@
     [/^la respuesta «(.+)» no empieza por (.)\. ¿Querías «Contiene»\?$/, "a resposta «%1» não começa com %2. Você quis dizer «Contém»?"],
     [/^la respuesta «(.+)» no contiene la (.)\.$/, "a resposta «%1» não contém %2."],
     [/^Descripción de la imagen \(del CSV\): «(.+)»\. Se usará como texto alternativo al elegir la imagen\.$/, "Descrição da imagem (do CSV): «%1». Será usada como texto alternativo ao escolher a imagem."],
-    [/^(\d+) niveles no tienen el texto de la llamada: en ellos no sale este comodín\.$/, "%1 níveis não têm o texto da ligação: neles este coringa não aparece."],
+    [/^(\d+) niveles no tienen el texto de la pista: en ellos no sale este comodín\.$/, "%1 níveis não têm o texto da dica: neles este coringa não aparece."],
     [/^Ya es la primera pregunta del cuestionario inicial\. Para sacarla, usa «Mover a…»\.$/, "Já é a primeira pergunta do questionário inicial. Para tirá-la, use «Mover para…»."],
     [/^Ya es la última pregunta del cuestionario inicial\. Para sacarla, usa «Mover a…»\.$/, "Já é a última pergunta do questionário inicial. Para tirá-la, use «Mover para…»."],
     [/^Ya es la primera pregunta del cuestionario final\. Para sacarla, usa «Mover a…»\.$/, "Já é a primeira pergunta do questionário final. Para tirá-la, use «Mover para…»."],
@@ -4840,6 +4841,14 @@
     "Crea con tu IA": "Crie com a sua IA",
     "Crea con tu IA.": "Crie com a sua IA.",
     "Lleva tu curso a ChatGPT, Claude o Gemini y trae preguntas, juegos y diseño, sin clave de API. Lienzoo revisa la respuesta, tus textos no cambian sin que lo veas y todo se puede deshacer.": "Leve seu curso ao ChatGPT, Claude ou Gemini e traga perguntas, jogos e design, sem chave de API. O Lienzoo revisa a resposta, seus textos não mudam sem que você veja e tudo pode ser desfeito."
+  });
+  Object.assign(D.exact, {
+    "Una diapositiva": "Um slide",
+    "La portada con el diseño elegido": "A capa com o design escolhido",
+    "La portada tiene su propio fondo.": "A capa tem o próprio fundo.",
+    "El del curso no se ve en ella.": "O do curso não aparece nela.",
+    "Usar el del curso": "Usar o do curso",
+    "La portada usa ahora el fondo del curso.": "A capa agora usa o fundo do curso."
   });
   D.help = {"base":"/pt/ajuda/","respaldo":"/en/help/","slugs":{"primeros-pasos":"primeiros-passos","importar-pdf":"importar-pdf","importar-powerpoint":"importar-powerpoint","elementos":"elementos","exportar":"exportar","subir-a-lms":"enviar-para-o-lms","privacidad":"privacidade","configuracion":"configuracoes","maquetas":"layouts","diseno":"design","problemas-frecuentes":"problemas-frequentes","que-hace-la-herramienta":"o-que-a-ferramenta-faz","curso-en-varios-idiomas":"curso-em-varios-idiomas"},"anchors":{"configuracion#recorrido":"como-o-curso-e-percorrido","privacidad#asistente":"assistente"}};
   D.ejemplos = "en";

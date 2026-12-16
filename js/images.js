@@ -56,6 +56,8 @@
       out.push({ owner: x, key: "endImg", label: "Imagen de «Has llegado al final»", minW: 800, id: "end", drawn: "always" });
     } else if (x.type === "game" && x.game === "rosco") {
       (Array.isArray(x.items) ? x.items : []).forEach(function (o) { if (o && typeof o === "object") { out.push({ owner: o, key: "img", label: "Imagen de la letra " + o.l, minW: 520, id: "gl" + o.l, drawn: "never" }); } });
+    } else if (x.type === "game" && x.game === "concurso") {
+      (Array.isArray(x.qs) ? x.qs : []).forEach(function (o, i) { if (o && typeof o === "object") { out.push({ owner: o, key: "img", label: "Imagen del nivel " + (i + 1), minW: 520, id: "gn" + i, drawn: "never" }); } });
     } else if (x.type === "game" && x.game === "desliza") {
       (Array.isArray(x.cards) ? x.cards : []).forEach(function (o, i) { if (o && typeof o === "object") { out.push({ owner: o, key: "img", label: "Imagen de la tarjeta " + (i + 1), minW: 520, id: "dz" + i, drawn: "never" }); } });
     } else if (x.type === "cover") {

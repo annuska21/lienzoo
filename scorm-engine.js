@@ -31,7 +31,7 @@
 (function (global) {
   "use strict";
 
-  var VERSION = "1.3.0";
+  var VERSION = "1.3.2";
 
   var LABELS = {
     es: {
@@ -684,29 +684,29 @@
       },
       GL: {
         ab: "ABCDEFGHIJKLMNOPQRSTUVWXYZ", st: "Começa com", ct: "Contém", ans: "Sua resposta", send: "Enviar", pass: "Pular", hint: "Dica",
-        next: "Próxima letra", fin: "Terminar", okN: "acertos", koN: "erros", leftN: "faltam", okN1: "acerto", koN1: "erro", leftN1: "falta",
-        lg: ["Certa", "Errada", "Atual", "Pendente"], last: "Última letra", yAns: "Sua resposta: “{a}”.", rg1: "{h} de {t} acertos no jogo", rgN: "{h} de {t} acertos nos jogos",
+        fin: "Terminar", okN: "certas", koN: "erradas", leftN: "por jogar", okN1: "certa", koN1: "errada", leftN1: "por jogar",
+        last: "Última letra", yAns: "Sua resposta: “{a}”.", rg1: "{h} de {t} acertos no jogo", rgN: "{h} de {t} acertos nos jogos",
         rsOk: "Curso aprovado", rsKo: "Curso reprovado", rsMsg: "Você foi aprovado no curso.",
-        okM: "Correto: {a}.", left: "Faltam {n} letras.", left1: "Falta 1 letra.", left0: "Era a última.", try1: "Não está correto. Você tem mais 1 tentativa.",
+        okM: "Correto: {a}.", try1: "Não está correto. Você tem mais 1 tentativa.",
         tryN: "Não está correto. Você tem mais {n} tentativas.", koM: "A resposta era: {a}.", psM: "Pulada.", psB: "A {l} volta no final.", hintT: "Dica:",
         hintB: "Não gasta tentativas.", empty: "Escreva uma resposta ou toque em “Pular”.", lt: "Letra {l}, {n} de {t}.", endT: "Você terminou a roda",
-        endL: "{h} acertos de {t}.", endL1: "1 acerto de {t}.", rev: "Para revisar:", revB: "Revisar as erradas", revB1: "Revisar a errada", again: "Jogar de novo",
+        endL: "{h} acertos de {t}.", endL1: "1 acerto de {t}.", revB: "Revisar as {n}", revB1: "Revisar a errada", again: "Jogar de novo",
         stopT: "Terminar a roda agora?", stopB: "Faltam {n} letras sem resposta, e elas vão contar como erradas.", stopB1: "Falta 1 letra sem resposta, e ela vai contar como errada.",
-        keep: "Continuar jogando", stop: "Terminar", list: "Letras e seu status", sn: ["certa", "errada", "pendente", "atual"],
-        intro: "{t} letras. Em cada uma, você lê uma definição e escreve a palavra. Se não souber, pule: ela volta no final. Sem limite de tempo.",
-        practice: "Prática: não conta para a nota.", kept: "Sua nota deste jogo já está salva: {h} de {t}. Jogar de novo é só para praticar.",
-        lvl: "Nível", lvlN: "Nível {n} de {t}", secd: "{p} garantidos", hits: "{n} acertos", hits1: "1 acerto", quitB: "Parar com {p}", dif: ["Fácil", "Média", "Difícil"],
-        inPlay: "Dificuldade {d} · {p} pontos em jogo", opts: "Respostas", finalA: "Resposta final", chosen: "Escolhida", removed: "Eliminada", right: "Correta", yours: "Sua resposta",
-        l50: "50/50", call: "Ligar para um amigo", aud: "Plateia", used: "usado", nextQ: "Próxima pergunta", seeRes: "Ver o resultado",
-        okUp: "Correto! Você sobe para o nível {n}.", okSafe: "Correto! Nível {n} concluído: é um nível garantido, você já tem {p} pontos garantidos.", okLast: "Correto! Você concluiu o último nível.",
+        keep: "Continuar jogando", stop: "Terminar", list: "Letras e seu status", sn: ["certa", "errada", "por jogar", "atual"],
+        intro: "{t} letras. Em cada uma, você lê uma definição e escreve a palavra. Se não souber, pule: ela volta no final.",
+        ltc: "letra {n} de {t}", letN: "letras", let1: "letra", okB: "Isso mesmo!", koB: "Era {a}.", psC: "Ela volta no final.", intro1: "1 letra. Você lê a definição e escreve a palavra.", counts: "Conta para a nota.", nog: "Não conta para a nota.", endG: "Muito bem!", endN: "Você terminou.", missN: "Faltam {n} para revisar.", miss1: "Falta 1 para revisar.", miss0: "Você acertou todas.", ofW: "de {t} palavras", ofW1: "de 1 palavra", stopTC: "Terminar o quiz agora?", stopQ: "Faltam {n} perguntas sem resposta, e elas vão contar como erradas. Você leva {p} pontos.", stopQ1: "Falta 1 pergunta sem resposta, e ela vai contar como errada. Você leva {p} pontos.", stopA: "Terminar o jogo", barM: "O botão da barra agora é “{b}”.", resp: "Responder", stake: "Valendo {p}", sure: "{s} garantidos", rungKo: "errado", gotIt: "certa", notIt: "errada", practice: "Prática: não conta para a nota.", kept: "Sua nota deste jogo já está salva: {h} de {t}. Jogar de novo é só para praticar.",
+        lvl: "Nível", lvlN: "Nível {n} de {t}", secd: "{p} garantidos", 
+        right: "Correta", yours: "Sua resposta",
+        l50: "Eliminar duas", call: "Dica", aud: "Plateia", used: "usado", nextQ: "Próxima pergunta", seeRes: "Ver o resultado",
+        okUp: "Correto! Você sobe para o nível {n}.", okSafe: "Correto! Nível {n} concluído: você já tem {p} pontos garantidos.", okLast: "Correto! Você concluiu o último nível.",
         ckoM: "Não está correta. A correta é a {l}: {t}.", koBack: "Você volta para {p} pontos e continua no nível {n}.", koEnd: "O quiz acabou: você leva {p} pontos.",
-        revTo: "Revisar “{s}”", l50M: "Coringa 50/50 usado. Restam a {a} e a {b}.", callT: "Ligar para um amigo", audT: "Votos simulados da plateia", pick: "Escolha uma resposta.",
+        revTo: "Revisar “{s}”", l50M: "Restam as respostas {a} e {b}.", audT: "Votos simulados da plateia.", pick: "Escolha uma resposta.",
         introN: "{n} perguntas, da mais fácil à mais difícil.", safe1: "No nível {a} você garante os pontos.", safeN: "Nos níveis {a} você garante os pontos.", ll1: "Você tem um coringa.", llN: "Você tem {n} coringas.",
-        noTime: "Sem limite de tempo.", onC: "Se errar, você continua jogando.", onE: "Se errar, o quiz acaba.", start: "Começar", ladder: "Escada de níveis", here: "Você está aqui",
-        safe: "Nível garantido", top: "Final", done: "concluído", seeL: "Ver a escada", hideL: "Ocultar a escada", quitT: "Parar com {p} pontos?",
-        quitBd: "As perguntas que faltam não serão jogadas. Se continuar e errar, você volta para {s}.", quitGo: "Parar", reached: "Você chegou ao nível {n}",
-        planted: "Você parou no nível {n}", take: "Você leva {p} pontos", line: "{h} acertos de {t} ({p} %).", line1: "1 acerto de {t} ({p} %).", usedL: "Você usou: {x}.", noUsed: "Você não usou nenhum coringa.",
-        toRev: "Para revisar", seeA: "Ver as respostas", hideA: "Ocultar as respostas", cont: "Continuar o curso", pts: "pontos", and: " e ", lvlSr: "Nível {n} de {t}, {p} pontos.",
+        noTime: "Sem limite de tempo.", onC: "Se errar, você continua jogando.", onE: "Se errar, o quiz acaba.", start: "Começar", ladder: "Níveis", 
+        safe: "pontos garantidos", safeS: "garantidos", topS: "nível final", top: "final", quitT: "Parar com {p} pontos?",
+        quitBd: "As perguntas que faltam não serão jogadas.", quitBk: "Se continuar e errar, você volta para {s} pontos.", quitGo: "Parar", reached: "Você chegou ao nível {n}",
+        planted: "Você parou no nível {n}", take: "Você leva {p} pontos", line: "{h} acertos de {t} ({p} %).", line1: "1 acerto de {t} ({p} %).", usedL: "Você usou: {x}.", 
+        toRev: "Para revisar", seeA: "Ver as respostas", hideA: "Ocultar as respostas", pts: "pontos", and: " e ", lvlSr: "Nível {n} de {t}, {p} pontos.",
         rungDone: "concluído", rungHere: "você está aqui", noAns: "Sem resposta", pend: "Termine o jogo “{t}” para ver sua nota.", goG: "Ir para o jogo", game: "Jogo"
       },
       DZ: {
@@ -996,29 +996,29 @@
       },
       GL: {
         ab: "ABCDEFGHIJKLMNOPQRSTUVWXYZ", st: "Commence par", ct: "Contient", ans: "Votre réponse", send: "Envoyer", pass: "Passer", hint: "Indice",
-        next: "Lettre suivante", fin: "Terminer", okN: "trouvées", koN: "ratées", leftN: "restantes", okN1: "trouvée", koN1: "ratée", leftN1: "restante",
-        lg: ["Trouvée", "Ratée", "En cours", "À jouer"], last: "Dernière lettre", yAns: "Votre réponse\u00a0: «\u00a0{a}\u00a0».", rg1: "{h} sur {t} bonnes réponses dans le jeu", rgN: "{h} sur {t} bonnes réponses dans les jeux",
+        fin: "Terminer", okN: "trouvées", koN: "ratées", leftN: "à jouer", okN1: "trouvée", koN1: "ratée", leftN1: "à jouer",
+        last: "Dernière lettre", yAns: "Votre réponse\u00a0: «\u00a0{a}\u00a0».", rg1: "{h} sur {t} bonnes réponses dans le jeu", rgN: "{h} sur {t} bonnes réponses dans les jeux",
         rsOk: "Cours réussi", rsKo: "Cours non réussi", rsMsg: "Vous avez réussi le cours.",
-        okM: "Correct\u00a0: {a}.", left: "Encore {n} lettres.", left1: "Encore 1 lettre.", left0: "C’était la dernière.", try1: "Ce n’est pas correct. Il vous reste 1 tentative.",
+        okM: "Correct\u00a0: {a}.", try1: "Ce n’est pas correct. Il vous reste 1 tentative.",
         tryN: "Ce n’est pas correct. Il vous reste {n} tentatives.", koM: "La réponse était\u00a0: {a}.", psM: "Passée.", psB: "Le {l} reviendra à la fin.", hintT: "Indice\u00a0:",
         hintB: "Ne coûte pas de tentative.", empty: "Écrivez une réponse ou appuyez sur «\u00a0Passer\u00a0».", lt: "Lettre {l}, {n} sur {t}.", endT: "Vous avez terminé la roue",
-        endL: "Bonnes réponses\u00a0: {h} sur {t}.", endL1: "Bonnes réponses\u00a0: 1 sur {t}.", rev: "À réviser\u00a0:", revB: "Réviser les lettres ratées", revB1: "Réviser la lettre ratée", again: "Rejouer",
+        endL: "Bonnes réponses\u00a0: {h} sur {t}.", endL1: "Bonnes réponses\u00a0: 1 sur {t}.", revB: "Réviser les {n} lettres", revB1: "Réviser la lettre ratée", again: "Rejouer",
         stopT: "Terminer la roue maintenant\u00a0?", stopB: "{n} lettres sont sans réponse et compteront comme ratées.", stopB1: "1 lettre est sans réponse et comptera comme ratée.",
         keep: "Continuer à jouer", stop: "Terminer", list: "Lettres et leur état", sn: ["trouvée", "ratée", "à jouer", "en cours"],
-        intro: "{t} lettres. Pour chacune, lisez la définition et écrivez le mot. Si vous ne savez pas, passez\u00a0: elle reviendra à la fin. Sans limite de temps.",
-        practice: "Entraînement\u00a0: ne compte pas dans le score.", kept: "Votre score pour ce jeu est déjà enregistré\u00a0: {h} sur {t}. Rejouer sert seulement à vous entraîner.",
-        lvl: "Niveau", lvlN: "Niveau {n} sur {t}", secd: "{p} points assurés", hits: "{n} bonnes réponses", hits1: "1 bonne réponse", quitB: "M’arrêter avec {p}", dif: ["Facile", "Moyenne", "Difficile"],
-        inPlay: "Difficulté {d} · {p} points en jeu", opts: "Réponses", finalA: "Réponse définitive", finalAx: "Réponse définitive\u00a0: {l}", chosen: "Choisie", removed: "Retirée", right: "Correcte", yours: "Votre réponse",
-        l50: "50/50", call: "Appel à un ami", aud: "L’avis du public", used: "utilisé", nextQ: "Question suivante", seeRes: "Voir le résultat",
-        okUp: "Correct\u00a0! Vous passez au niveau {n}.", okSafe: "Correct\u00a0! Niveau {n} réussi\u00a0: c’est un palier, vous avez maintenant {p} points assurés.", okLast: "Correct\u00a0! Vous avez réussi le dernier niveau.",
+        intro: "{t} lettres. Pour chacune, lisez la définition et écrivez le mot. Si vous ne savez pas, passez\u00a0: la lettre reviendra à la fin.",
+        ltc: "lettre {n} sur {t}", letN: "lettres", let1: "lettre", okB: "C’est ça\u00a0!", koB: "La réponse était\u00a0: {a}.", psC: "Elle reviendra à la fin.", intro1: "1 lettre. Lisez sa définition et écrivez le mot.", counts: "Compte dans le score.", nog: "Ne compte pas dans le score.", endG: "Très bien\u00a0!", endN: "Vous avez terminé.", missN: "Il vous en reste {n} à réviser.", miss1: "Il vous en reste 1 à réviser.", miss0: "Vous les avez toutes trouvées.", ofW: "sur {t} mots", ofW1: "sur 1 mot", stopTC: "Terminer le défi maintenant\u00a0?", stopQ: "{n} questions sont sans réponse et compteront comme ratées. Vous repartez avec {p} points.", stopQ1: "1 question est sans réponse et comptera comme ratée. Vous repartez avec {p} points.", stopA: "Terminer le jeu", barM: "Le bouton de la barre du haut est maintenant «\u00a0{b}\u00a0».", resp: "Répondre", stake: "Vous jouez pour {p} points", sure: "{s} points assurés", rungKo: "raté", gotIt: "réussie", notIt: "ratée", practice: "Entraînement\u00a0: ne compte pas dans le score.", kept: "Votre score pour ce jeu est déjà enregistré\u00a0: {h} sur {t}. Rejouer sert seulement à vous entraîner.",
+        lvl: "Niveau", lvlN: "Niveau {n} sur {t}", secd: "{p} points assurés", 
+        right: "Correcte", yours: "Votre réponse",
+        l50: "Retirer deux réponses", call: "Indice", aud: "Vote du public", used: "utilisé", nextQ: "Question suivante", seeRes: "Voir le résultat",
+        okUp: "Correct\u00a0! Vous passez au niveau {n}.", okSafe: "Correct\u00a0! Niveau {n} réussi\u00a0: vous avez maintenant {p} points assurés.", okLast: "Correct\u00a0! Vous avez réussi le dernier niveau.",
         ckoM: "Ce n’est pas la bonne réponse. La bonne réponse est la {l}\u00a0: {t}.", koBack: "Vous revenez à {p} points et continuez au niveau {n}.", koEnd: "Le défi est terminé\u00a0: vous repartez avec {p} points.",
-        revTo: "Réviser «\u00a0{s}\u00a0»", l50M: "Joker 50/50 utilisé. Il reste les réponses {a} et {b}.", callT: "Appel à un ami", audT: "Votes simulés du public", pick: "Choisissez une réponse.",
+        revTo: "Réviser «\u00a0{s}\u00a0»", l50M: "Il reste les réponses {a} et {b}.", audT: "Votes simulés du public.", pick: "Choisissez une réponse.",
         introN: "{n} questions, de la plus facile à la plus difficile.", safe1: "Au niveau {a}, vos points sont assurés.", safeN: "Aux niveaux {a}, vos points sont assurés.", ll1: "Vous avez un joker.", llN: "Vous avez {n} jokers.",
-        noTime: "Sans limite de temps.", onC: "En cas d’erreur, vous continuez à jouer.", onE: "En cas d’erreur, le défi s’arrête.", start: "Commencer", ladder: "Échelle des niveaux", here: "Vous êtes ici",
-        safe: "Palier", top: "Sommet", done: "réussi", seeL: "Voir l’échelle", hideL: "Masquer l’échelle", quitT: "Vous arrêter avec {p} points\u00a0?",
-        quitBd: "Les questions restantes ne seront pas jouées. Si vous continuez et vous trompez, vous revenez à {s}.", quitGo: "Je m’arrête", reached: "Niveau {n} atteint",
-        planted: "Arrêt au niveau {n}", take: "Vous repartez avec {p} points", line: "Bonnes réponses\u00a0: {h} sur {t} ({p}\u00a0%).", line1: "Bonnes réponses\u00a0: 1 sur {t} ({p}\u00a0%).", usedL: "Jokers utilisés\u00a0: {x}.", noUsed: "Vous n’avez utilisé aucun joker.",
-        toRev: "À réviser", seeA: "Voir les réponses", hideA: "Masquer les réponses", cont: "Continuer le cours", pts: "points", and: " et ", lvlSr: "Niveau {n} sur {t}, {p} points.",
+        noTime: "Sans limite de temps.", onC: "En cas d’erreur, vous continuez à jouer.", onE: "En cas d’erreur, le défi s’arrête.", start: "Commencer", ladder: "Niveaux", 
+        safe: "points assurés", safeS: "assurés", topS: "niveau final", top: "final", quitT: "Vous arrêter avec {p} points\u00a0?",
+        quitBd: "Les questions restantes ne seront pas jouées.", quitBk: "Si vous continuez et que vous vous trompez, vous revenez à {s} points.", quitGo: "Je m’arrête", reached: "Niveau {n} atteint",
+        planted: "Arrêt au niveau {n}", take: "Vous repartez avec {p} points", line: "Bonnes réponses\u00a0: {h} sur {t} ({p}\u00a0%).", line1: "Bonnes réponses\u00a0: 1 sur {t} ({p}\u00a0%).", usedL: "Jokers utilisés\u00a0: {x}.", 
+        toRev: "À réviser", seeA: "Voir les réponses", hideA: "Masquer les réponses", pts: "points", and: " et ", lvlSr: "Niveau {n} sur {t}, {p} points.",
         rungDone: "réussi", rungHere: "vous êtes ici", noAns: "Sans réponse", pend: "Terminez le jeu «\u00a0{t}\u00a0» pour voir votre score.", goG: "Aller au jeu", game: "Jeu"
       },
       DZ: {
@@ -1162,14 +1162,14 @@
       '<footer id="foot">\n' +
       (data.hasText ? '  <button id="texttoggle" type="button" aria-expanded="false" aria-controls="textpanel">' + escHtml(L.showText) + '</button>\n' : '  <span></span>\n') +
       '  <span id="status" role="status" aria-live="polite"></span>\n' +
-      (opts.credit ? '  <a id="credit" href="https://lienzoo.app/" target="_blank" rel="noopener">' + CAT_SVG + escHtml(L.credit) + '</a>\n' : '  <span></span>\n') +
+      (opts.credit ? '  <a id="credit" href="https://lienzoo.app/" target="_blank" rel="noopener">' + MARCA_IMG + escHtml(L.credit) + '</a>\n' : '  <span></span>\n') +
       '</footer>\n' +
       '<div id="endscreen" hidden role="dialog" aria-modal="true" aria-labelledby="endtitle">\n' +
       '  <div class="endcard">\n    <div class="endicon" aria-hidden="true">&#10003;</div>\n' +
       '    <h2 id="endtitle" tabindex="-1"></h2>\n    <p>' + escHtml(L.endClose) + '</p>\n  </div>\n</div>\n';
   }
 
-  var CAT_SVG = '<svg class="cgt" viewBox="0 0 100 50" width="22" height="11" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="10.5"><circle cx="25" cy="25" r="19.75"/><circle cx="75" cy="25" r="19.75"/></g></svg>';
+  var MARCA_IMG = '<img class="cgt" alt="" width="22" height="22" src="data:image/webp;base64,UklGRiYGAABXRUJQVlA4TBkGAAAvX8AXEMfCOJJsJe993OVK/qmQCFzd4VkarCNJVnK4ayzknwYJ8OXu7J7jRpIUqWuZ7vw36azA5zJzTbmNbVtV9nf/H3f3FmiEiL6ox6nAISTT0OEGfVfct//m2CRsy6Bc56YYL38eWwGx577PoMqeluEJ/x0e+6zScZoksr97+ZoytW3LRXGXjC7DZEnV7qo6+jz8H96GwRaKJYUsCVml5xrRd/dBVTLRTMCBYL8KggfjPBtcWVVFAfPvvZ+ErkvfVfz1jhC2A0oH0ZIMDvF1K/r23qvPMf930Z6m05Ui8UHiQqkTk8Kn4juRVJFoY1+JLSCWkfuiCCFFAAI3VJqIVDEkdaAEvkfopKTeIZ4TUwZQgLsEPkA3UvrqBQm5n4GhfrM2Jds28k0z17mwty3PMnMeCwwFbdswCX/Y+0MQERPAV/NgnaBUOS35L93a3rZt6G1naaVDUivFGVSITJyD68hevP878SIAseNnRP8ZuG2kKN1j6vFe7weya+0N22aMnj71qQOwIUWFUkNapBm0hPbfxwJ/QJ4gov8M3LaN455Ih0FNz+0J/v9M++VJmRhdo3mpabTscC2wudqYxm0abWcqzC3SltCp9MzbHT4JcgUOHO0U2gMxDQZ8NmKG60bT6YHFoE1x75LCQishR4ZNEC5QIHHk9iSzcWRFjIB4goTJGdMkphJa4goyXoNck52AKZBmafkeMRd1BWWft4R2ZwgSyJnghmTHgEuFO5Bfj4nQYsulI1Jza4BkAJMUN5FdL8PJYmK8t2KHCXduscDdw1quIzE1D0f6Ul74AGMCxqyle0H31rYUldq4pig9vBcYF47ziooMGDHeUZGBB7y7Ou4FLyODvik+VJ275Z7gzGp01uVSqf37+1lzCgbFXDsR9ZpXk36FuWewHsQg0BEVpTYQVN+druUGojdJrC/ggQKP4iCUxnTS9nbtgy/gKwD6vnpp2F5QWmB+vFmFL1YpaEyyz8KqV1p4p7mKJGtKuKr7OWyBu7uV7WOgf/K4oXFEvwIM3a3Vw5CHhnety/k0sYrHqbU+AD1X1xnUqNVGsJsZ73wL/lPJESJ/rJc/w9YA/BN0uggmlxrqNV6Bll+N2nmaltwjWmfTVAVvapCJrhmom7BiPzQ6QHcz4ukFRZLdtTD9+oj/ZqJoPPyrwBNhZqQZ/XplcPCxCulM9xf8n3V2RTEezje7OWbGTz9p4wD/8I8TRE5+ixNxI/RlYiKHTaPtLmuYn37WxofKT7/8B2X3s36LaeOd7WFqWNMDsT7JL7aqNQ2URWP6fe0EUsr+B4bzxo/I9Qg+SSxe7rwZmDKbGrDkVLji3BIxIK2VT+R9PexI6tobYYg77AXo06BsFI7XF2TIymzeVUmznakChQcvOO7lHqArDIY76Lu8cRF+4aNYQgJyUfUX7ubR0GIdTbd+IYSUTqtzAuFtSXUp2k+Cx3P+HSmobtxkXFNO+qwzscA5fJCs4V3izHqMT3SC6kyh8Y0JXXHqo66jg2FzkjyjN4BjOFmYmtd1zqqPJoYXnpq/SkUHJ23oUKZDYxpjNWjJq+9mOINYO/g3v7PKpE8Gbedg1ncP7eIDySWUEYurt+iSW18vbE3aycRaMv7luiWmdotveOxg3HiyQaqH9QNzSVzFqrqFK7xJdB2KNvP3wTnxlSrDUJOydr76nImLezZ/f2BVIgm0bKXRK7Rji14P64vpeoZaSTfY8SiRpzUh3KFeYlxucqMxjhR1BZu60/2+t4p9z0/betOjUc1T3h928LQjN9MIuPb0+HrcwTMqxhOqg6/bnYcvvWHlxAOfHzabd730Y7aVCCmXhxfF9Ek/srl7fnjQbGDcR6T18frZR3iWIPUnrSS7jbJgyomkI44WF7BJxNFuFt0omMeeK+5z/kbGlRv/9D7qApnnKYtmZW6f/4u0i2IkWk5o3/sNrvpnNXF993WJl//ohT5ngMpryNTQW1879Eoa1a6HGdDVQ6+p3OquGsHmxmtrXCwB1cYUC9+PTFp3IMzVEbo2HfpeZfaL1nYAuCmiLQMAnW2LA+MjkZkepnlZHdd1fXxclXmaTI3/P5QHAA==">';
   function packageCsp(hasEmbed) {
     return "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; " +
       "connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; " +
@@ -1386,7 +1386,7 @@
     "a.lk:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}",
     "a.lk:focus-visible{outline:3px solid var(--accent-text);outline-offset:1px;background:color-mix(in srgb,var(--accent) 14%,transparent)}",
     "#status.wait{color:#92400e;font-weight:600}",
-    "#status.nudge{outline:2px solid #92400e;outline-offset:3px;border-radius:6px}",
+    "#status.nudge:not(:empty){outline:2px solid #92400e;outline-offset:3px;border-radius:6px}",
     ".cvov{position:fixed;inset:0;z-index:100;background:rgba(17,24,39,.6);display:grid;place-items:center;padding:16px}",
     ".cvdlg{box-sizing:border-box;width:min(480px,100%);background:#fff;color:#141414;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.35);font-family:var(--f-body,inherit);padding:24px 26px}",
     ".cvdlg p{white-space:pre-line}.cvdlg p .cvl{display:block}.cvdlg p .cvnl{display:none}.cvdlg p b{font-weight:600;color:var(--ix-text,#1d1d1b)}body.a11y .cvdlg p b{color:inherit}",
@@ -1753,6 +1753,10 @@
     "@container lstp (min-width:35em){#lslide .lstp.w3 .sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}#lslide .lstp.w4 .sgrid{grid-template-columns:repeat(4,minmax(0,1fr))}#lslide .lstp .sti{font-size:calc(32 * var(--k))}#lslide .lstp .ssub{margin-bottom:calc(20 * var(--k))}#lslide .lstp .stc{min-height:calc(210 * var(--k))}#lslide .lstp .sic{display:flex;width:calc(42 * var(--k));height:calc(42 * var(--k))}#lslide .lstp .sic svg{width:calc(20 * var(--k));height:calc(20 * var(--k))}#lslide .lstp .stt{font-size:calc(22 * var(--k))}#lslide .lstp .sdet{padding:calc(18 * var(--k)) calc(22 * var(--k))}#lslide .lstp .sdh{font-size:calc(21 * var(--k))}#lslide .lstp .sex{font-size:calc(22 * var(--k))}}",
     "@container lstp (min-width:35em){#lslide .lstp.op .stc{min-height:calc(185 * var(--k))}#lslide .lstp.op .ssub{margin-bottom:calc(14 * var(--k))}#lslide .lstp.op .sdet{padding:calc(12 * var(--k)) calc(22 * var(--k))}#lslide .lstp.op .stc{gap:calc(8 * var(--k));padding-top:calc(14 * var(--k))}#lslide .lstp.op .shd{gap:calc(8 * var(--k))}#lslide .lstp.op .sic{width:calc(36 * var(--k));height:calc(36 * var(--k))}#lslide .lstp.op .sic svg{width:calc(18 * var(--k));height:calc(18 * var(--k))}#lslide .lstp.op .sdh{font-size:calc(19 * var(--k))}#lslide .lstp.op .sex{font-size:calc(20 * var(--k))}#lslide .lstp.op .sft{margin-top:calc(10 * var(--k))}}",
     "@container lstp (min-width:23em) and (max-width:34.99em){#lslide .lstp.op .stc:not([aria-expanded=true]) .stb{display:none}#lslide .lstp.op .stc{gap:calc(6 * var(--k));padding-top:calc(12 * var(--k));padding-bottom:calc(12 * var(--k))}#lslide .lstp.op .shd{gap:calc(6 * var(--k))}#lslide .lstp.op .sact{padding-top:calc(4 * var(--k))}#lslide .lstp.op .ssub{margin-bottom:calc(10 * var(--k))}#lslide .lstp.op .sft{margin-top:calc(10 * var(--k))}}",
+    "#lslide .lstp{--ks:var(--k)}body:not(.a11y) #lslide .lstp>.lsin{--k:calc(var(--ks) * var(--st-fit,1))}",
+    "body:not(.a11y) #lslide .lstp.cp .lsin{padding-top:calc(4 * var(--k));padding-bottom:calc(4 * var(--k))}body:not(.a11y) #lslide .lstp.cp .ssub{margin-bottom:calc(10 * var(--k))}body:not(.a11y) #lslide .lstp.cp .sgrid{gap:calc(10 * var(--k))}body:not(.a11y) #lslide .lstp.cp .stc{min-height:0;gap:calc(6 * var(--k));padding-top:calc(10 * var(--k));padding-bottom:calc(10 * var(--k))}body:not(.a11y) #lslide .lstp.cp .shd{gap:calc(6 * var(--k));margin-top:0}body:not(.a11y) #lslide .lstp.cp .sic{width:calc(32 * var(--k));height:calc(32 * var(--k))}body:not(.a11y) #lslide .lstp.cp .sact{padding-top:calc(2 * var(--k))}body:not(.a11y) #lslide .lstp.cp .stb{line-height:1.35}body:not(.a11y) #lslide .lstp.cp .sdet{padding-top:calc(10 * var(--k));padding-bottom:calc(10 * var(--k))}body:not(.a11y) #lslide .lstp.cp .sdh{margin-bottom:calc(3 * var(--k))}body:not(.a11y) #lslide .lstp.cp .sld{margin-bottom:calc(5 * var(--k))}body:not(.a11y) #lslide .lstp.cp .sx{top:calc(10 * var(--k))}body:not(.a11y) #lslide .lstp.cp .sft{margin-top:calc(8 * var(--k))}",
+    "body:not(.a11y) #lslide .lstp.cp2 .sic{display:none}",
+    "#lslide .lc{scrollbar-width:thin}#lslide .lc.justa{overflow:hidden}",
     "@media (max-width:640px){#lslide .lstp{--k:1px;container-type:normal;min-height:0}#lslide .lstp .stc{min-height:44px}}",
     "@media (prefers-reduced-motion:reduce){#lslide .lstp .stc,#lslide .lstp .sarr{transition:none}}",
     "body.a11y #lslide .lstp{--k:1.15px;container-type:normal;color:#000}body.a11y #lslide .lstp .sey,body.a11y #lslide .lstp .sti,body.a11y #lslide .lstp .ssub,body.a11y #lslide .lstp .sft,body.a11y #lslide .lstp .stop,body.a11y #lslide .lstp .sok,body.a11y #lslide .lstp .sact{color:#000}",
@@ -2124,136 +2128,97 @@
     "@media (prefers-reduced-motion:reduce){" + LZA_OFF + "}",
     "@media (forced-colors:active){" + LZA_OFF + "}"
   ].join("\n") + "\n";
+  function gameCols(theme, accent) {
+    var bg = theme ? theme.bg.toLowerCase() : "#ffffff", dark = luminance(bg) < 0.2 && contrast(bg, "#ffffff") >= 4.5, pr = (theme ? theme.primary : accent).toLowerCase(), g;
+    function fit(c, against, min) { g = 0; while (against.some(function (x) { return contrast(c, x) < min; }) && g++ < 40) { c = dark ? lighten(c, 0.12) : darken(c, 0.9); } return against.some(function (x) { return contrast(c, x) < min; }) ? dark ? "#ffffff" : "#000000" : c; }
+    var up = 0.12, w7 = 0.07; while (dark && up > 0.005 && contrast(lighten(bg, up), "#ffffff") < 4.6) { up -= 0.01; } while (dark && w7 > 0.005 && contrast(mixHex(bg, "#ffffff", w7), "#ffffff") < 4.6) { w7 -= 0.01; }
+    var sf = dark ? lighten(bg, Math.max(0, up)) : "#ffffff", tx = fit(theme ? theme.text.toLowerCase() : "#1d1d1b", [bg, sf], 7), no = mixHex(bg, tx, Math.max(0, w7));
+    var bd = fit(mixHex(bg, tx, 0.45), [bg, sf], 3.2), sub = fit(mixHex(tx, bg, 0.26), [bg, sf], 4.7), nt = fit(mixHex(tx, bg, 0.5), [bg, no], 4.5);
+    var ko = "#77756e", best = 0;
+    for (var i = 0; i <= 12; i++) { var c = mixHex("#77756e", "#24231f", i / 12), m = Math.min(contrast(c, pr), contrast(c, tx), contrast(c, bg)); if (m > best + 0.01) { best = m; ko = c; } }
+    return { bg: bg, sf: sf, tx: tx, sub: sub, bd: bd, no: no, nt: nt, ln: mixHex(bg, tx, 0.2), ko: ko, kt: "#ffffff" };
+  }
+  function gameVeil(theme, fpre, veil) {
+    var c = gameCols(theme, theme.primary), ov = veil ? [veil[0] ? "#141414" : "#ffffff", veil[1]] : ["#ffffff", 0], a = 0;
+    var worst = fpre ? [mixHex(c.bg, theme.secondary, 0.3), theme.secondary, theme.primary] : [mixHex("#000000", ov[0], ov[1]), mixHex("#ffffff", ov[0], ov[1])];
+    while (a < 0.95 && worst.some(function (w) { return contrast(c.tx, mixHex(w, c.bg, a)) < (fpre ? 5.5 : 8); })) { a += 0.05; }
+    return a;
+  }
+  function gameVars(theme, accent, data) {
+    var c = gameCols(theme, accent), v = ":root{" + Object.keys(c).map(function (k) { return "--g-" + k + ":" + c[k]; }).join(";") + "}\n";
+    if (c.sf !== "#ffffff" && contrast(lighten(c.bg, 0.28), "#ffffff") < 4.6) { v += "body:not(.a11y) #qpanel:is(.gm-r,.gm-c) .qbtn.ghost{background:var(--g-sf);color:var(--g-tx);border-color:var(--g-bd)}\n"; }
+    var s = theme && data && data.slides.filter(function (x) { return x.type === "game" && x.bgSrc; })[0];
+    if (s) { v += "body:not(.a11y) #qpanel.gbg{--g-sub:" + c.tx + ";--g-vl:" + c.bg + ("0" + Math.round(gameVeil(theme, !!s.fpre, Array.isArray(s.veil) ? s.veil : null) * 255).toString(16)).slice(-2) + "}\n"; }
+    return v;
+  }
   var GAME_CSS = [
-    "html body #qpanel.gm.gm{container-type:inline-size;background:#1F201F;color:#F8F8F8;box-shadow:none;border-radius:14px;padding:clamp(14px,3vw,32px) clamp(12px,3.2vw,36px);gap:0;justify-content:flex-start}",
-    "html body #qpanel.gm.gm.gmt{background:color-mix(in srgb,var(--accent) 30%,#151615)}",
-    "#qpanel.gm :focus-visible{outline:3px solid #fff;outline-offset:3px}",
-    "#qpanel.gm .gcard :focus-visible{outline-color:#191919}",
-    "#qpanel.gm .gmk{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;margin:0 0 clamp(14px,2.4vw,26px);font-size:15px;color:#C9CEC9}",
-    "#qpanel.gm .gmk b{color:#fff;font-size:18px;margin-right:2px}",
-    "#qpanel.gm .gfin{margin-left:auto}",
-    "#qpanel.gm .gb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 20px;border-radius:12px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;line-height:1.2}",
-    "#qpanel.gm .gmk .gb.gfin,#qpanel.gm .gtop .gb.gfin{background:transparent;color:#F8F8F8;border:2px solid #F8F8F8;min-height:44px}",
-    "#qpanel.gm .gmk .gb.gfin:hover,#qpanel.gm .gtop .gb.gfin:hover{background:#ffffff1a}",
-    "#qpanel.gm .gmain{background:#A8EB58;color:#191919;border:2px solid #191919}",
-    "#qpanel.gm .gmain:hover{background:#C2F38A}",
-    "#qpanel.gm .gsec{background:#fff;color:#191919;border:2px solid #191919}",
-    "#qpanel.gm .gsec:hover{background:#F1F2F1}",
-    "#qpanel.gm .gsec:disabled{border-style:dashed;color:#505650;cursor:default}",
-    "#qpanel.gm .glink{background:none;border:0;padding:0;min-height:24px;color:#191919;text-decoration:underline;font:inherit;font-weight:700;cursor:pointer}",
-    "#qpanel.gm .grow{display:flex;gap:clamp(24px,5cqw,64px);align-items:center;justify-content:center;flex:1}",
-    "#qpanel.gm .gcard{flex:1 1 360px;max-width:520px;min-width:0;background:#fff;color:#191919;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}",
-    "#qpanel.gm .gcb{padding:20px 24px 24px;display:flex;flex-direction:column;gap:12px}",
-    "#qpanel.gm .gcimg{margin:-20px -24px 4px;height:170px;overflow:hidden;background:#EEF0EC}",
-    "#qpanel.gm .gpic{width:100%;height:100%;object-fit:cover;display:block}#qpanel.gm .gpic.contain{object-fit:contain}",
-    "#qpanel.gm .gdef{margin:0 0 6px;font-size:clamp(18px,2.6cqw,24px);line-height:1.3}",
-    "#qpanel.gm .gform{display:flex;flex-direction:column;gap:10px;margin:0}",
-    "#qpanel.gm .glb{font-size:14px;font-weight:700}",
-    "#qpanel.gm .grw{display:flex;gap:10px}",
-    "#qpanel.gm .ginp{flex:1;min-width:0;min-height:52px;border:2px solid #191919;border-radius:12px;padding:10px 14px;font:inherit;font-size:18px;background:#fff;color:#191919}",
-    "#qpanel.gm .gacts{display:flex;gap:10px;flex-wrap:wrap}",
-    "#qpanel.gm .gfb{display:flex;flex-direction:column;gap:8px}#qpanel.gm .gfb:empty{display:none}",
-    "#qpanel.gm .gmsg{display:flex;gap:12px;align-items:flex-start;border-radius:10px;padding:12px 14px;font-size:15px;background:#F1F2F1;color:#191919}",
-    "#qpanel.gm .gmsg b{display:block}",
-    "#qpanel.gm .gmi{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#fff;border:2px solid #747974}",
-    "#qpanel.gm .gmsg.ok .gmi{color:#23633D;border:2px solid #23633D}#qpanel.gm .gmsg.ko .gmi{color:#A23330;border:2px dashed #A23330}",
-    "#qpanel.gm .gmsg.ps .gmi{color:#505650;border:2px dotted #505650}#qpanel.gm .gmsg.em .gmi{color:#805000;border:2px dotted #805000}",
-    "#qpanel.gm .gfbk .gmain,#qpanel.gm .gend .gacts{align-self:flex-start}",
-    "#qpanel.gm .gendt{margin:0;font-size:clamp(22px,3.4cqw,30px);line-height:1.15;letter-spacing:-.01em}",
-    "#qpanel.gm .gend p,#qpanel.gm .gintro p{margin:0;font-size:16px;line-height:1.45}",
-    "#qpanel.gm .gnote{color:#505650;font-size:14px!important}#qpanel.gm .gnote:empty{display:none}",
-    "#qpanel.gm .gkick{color:#505650}",
-    "#qpanel.gm .gside{flex:0 1 440px;min-width:0;display:flex;flex-direction:column;align-items:center}",
-    "#qpanel.gm .gring{position:relative;width:min(440px,100%);aspect-ratio:1;container-type:inline-size}",
-    "#qpanel.gm .gz{position:absolute;width:10%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:max(12px,4cqw);font-style:normal;background:#3A3C3A;color:#fff;border:1.5px solid #5C615C;transition:background-color .2s ease,color .2s ease}",
-    "#qpanel.gm .gz.no{background:transparent;color:#8A8F8A;border-color:#3A3D3A}",
-    "#qpanel.gm .gz.ok{background:#D9DED9;color:#191919;border-color:#D9DED9}",
-    "#qpanel.gm .gz.ko{background:#3A3C3A;color:#B5BAB5;border-color:#5C615C}",
-    "#qpanel.gm .gz s{text-decoration:none;position:relative;display:inline-block;padding:0 .12em}#qpanel.gm .gz s::after{content:'';position:absolute;left:-.08em;right:-.08em;top:52%;height:.11em;min-height:2px;background:#B5BAB5;transform:rotate(-12deg)}",
-    "#qpanel.gm .gz.act{background:#A8EB58;color:#191919;border-color:#A8EB58;box-shadow:0 0 0 3px #1F201F,0 0 0 5px #fff}",
-    "#qpanel.gm .ghub{position:absolute;left:50%;top:50%;width:56%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#2C2D2C;display:grid;place-items:center}",
-    "#qpanel.gm .ghub b{font-size:23.5cqw;line-height:1;color:#fff}",
-    "#qpanel.gm .glg{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font-size:13px;color:#C9CEC9}",
-    "#qpanel.gm .glg li{display:inline-flex;gap:7px;align-items:center}",
-    "#qpanel.gm .glg .gz{position:relative;transform:none;width:18px;height:18px;font-size:10px;box-shadow:none}",
-    "#qpanel.gm.gm-r{position:relative}",
-    "#qpanel.gm.gm-r .gtop{display:flex;justify-content:flex-end;min-height:44px;margin:0 0 14px}",
-    "#qpanel.gm.gm-r .grow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5cqw,48px);align-items:stretch}",
-    "#qpanel.gm.gm-r .gcard{--k:1;max-width:none;border-radius:16px;border:1px solid rgba(20,20,20,.14);box-shadow:" + IG_SH + ";background:" + IG_SHEEN + ",#fff}",
-    "#qpanel.gm.gm-r .gcb{flex:1;padding:22px 24px;gap:10px}",
-    "#qpanel.gm.gm-r .gintro{margin:0 0 8px;font-size:14px;line-height:1.45;color:inherit;opacity:.85;max-width:60ch}" +
-    "#qpanel.gm.gm-r .gtag{margin:0;align-self:flex-start;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#3E5410}#qpanel.gm.gm-r .gtag b{font-size:inherit;color:inherit}",
-    "#qpanel.gm.gm-r .gcimg{margin:0 0 2px;height:170px;border-radius:12px}",
-    "#qpanel.gm.gm-r .gdef{margin:0;font-size:21px;line-height:1.4;font-weight:600}",
-    "#qpanel.gm.gm-r .glow{margin-top:auto;padding-top:8px;display:flex;flex-direction:column;gap:10px}",
-    "#qpanel.gm.gm-r .gform{gap:8px}",
-    "#qpanel.gm.gm-r .glr{display:flex;align-items:center;justify-content:space-between;gap:8px}",
-    "#qpanel.gm.gm-r .ghw .glink{min-height:32px;padding:0 4px;font-size:14px}#qpanel.gm.gm-r .ghw .glink:disabled{color:#505650;text-decoration:none;cursor:default}",
-    "#qpanel.gm.gm-r .ginp{flex:none;min-height:48px;border:1px solid #747974;border-radius:8px;padding:11px 14px;font-size:17px;outline:2px solid transparent;outline-offset:2px}",
-    "#qpanel.gm.gm-r .ginp:focus{border-color:#191919;box-shadow:0 0 0 2px #A8EB58,0 0 0 4px #191919;outline:2px solid transparent}",
-    "#qpanel.gm.gm-r .ginp[aria-invalid=true]{border:2px solid #191919;padding:10px 13px}",
-    "#qpanel.gm.gm-r .gerr{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.4;color:#191919}#qpanel.gm.gm-r .gerr[hidden]{display:none}",
-    "#qpanel.gm.gm-r .gerri{flex:none;width:20px;height:20px;border-radius:50%;background:#191919;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}",
-    "#qpanel.gm.gm-r .grw{display:flex;gap:10px}#qpanel.gm.gm-r .grw .gb,#qpanel.gm.gm-r .gendb .gb{flex:1 1 0;min-width:0;min-height:48px;border-radius:10px;padding:8px 12px}",
-    "#qpanel.gm.gm-r .gmsg{border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.4;background:#F1F2F1;color:#191919}",
-    "#qpanel.gm.gm-r .gmsg b{display:inline}#qpanel.gm.gm-r .gmsg b + span::before{content:' '}",
-    "#qpanel.gm.gm-r .gmi,#qpanel.gm.gm-r .gmsg.ok .gmi,#qpanel.gm.gm-r .gmsg.ps .gmi,#qpanel.gm.gm-r .gmsg.hi .gmi{width:26px;height:26px;font-size:13px;color:#191919;background:#fff;border:1.5px solid #191919}",
-    "#qpanel.gm.gm-r .gmsg.ko .gmi{color:#191919;border:1.5px dashed #191919}",
-    "#qpanel.gm.gm-r .gfbk{display:flex;flex-direction:column;gap:10px}#qpanel.gm.gm-r .gfbk .gmsg b{display:block}#qpanel.gm.gm-r .gfbk .gmsg b + span::before{content:none}",
-    "#qpanel.gm.gm-r .gnext{align-self:stretch;min-height:48px;border-radius:10px}",
-    "#qpanel.gm.gm-r .gside{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}",
-    "#qpanel.gm.gm-r .gring{width:min(400px,100%)}",
-    "#qpanel.gm.gm-r .gmk{margin:0;justify-content:center;gap:6px 18px;font-size:15px}#qpanel.gm.gm-r .gmk b{font-size:17px;margin-right:2px}",
-    "#qpanel.gm.gm-r .gend{padding:26px 28px;gap:12px}#qpanel.gm.gm-r .gendt{font-size:28px}#qpanel.gm.gm-r .gend .gendl{font-size:18px}",
-    "#qpanel.gm.gm-r .grev{font-size:15px;line-height:1.4}#qpanel.gm.gm-r .grevt{margin:0}#qpanel.gm.gm-r .grev ul{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px}",
-    "#qpanel.gm.gm-r .gend .gendb{margin-top:auto;align-self:stretch;display:flex;gap:10px;flex-wrap:nowrap}",
-    "@container (max-width:700px){#qpanel.gm.gm-r .gtop{margin:0 0 6px;min-height:0}#qpanel.gm.gm-r .gtop .gb.gfin{min-height:32px;padding:3px 8px;font-size:12px;border-radius:8px}#qpanel.gm.gm-r .grow{grid-template-columns:minmax(0,1fr);gap:12px}#qpanel.gm.gm-r .gside{order:-1;gap:6px}#qpanel.gm.gm-r .gring{width:210px}#qpanel.gm.gm-r .gz{width:max(20px,9.5%);font-size:12px}#qpanel.gm.gm-r .gmk{font-size:12px;gap:4px 12px}#qpanel.gm.gm-r .gmk b{font-size:14px}#qpanel.gm.gm-r .glg{display:grid;grid-template-columns:auto auto;gap:4px 14px;font-size:12px}#qpanel.gm.gm-r .glg .gz{width:18px;font-size:10px}#qpanel.gm.gm-r .gcb{padding:14px}#qpanel.gm.gm-r .gcard{margin-bottom:20px}#qpanel.gm.gm-r .gdef{font-size:19px}#qpanel.gm.gm-r .gcimg{height:100px}#qpanel.gm.gm-r .ginp{min-height:44px}#qpanel.gm.gm-r .grw .gb,#qpanel.gm.gm-r .gendb .gb,#qpanel.gm.gm-r .gnext{min-height:44px;padding:6px 8px}#qpanel.gm.gm-r .gend{padding:16px}#qpanel.gm.gm-r .gendt{font-size:22px}#qpanel.gm.gm-r .gend .gendl{font-size:16px}}",
-    "#qpanel.gm .gchip{display:inline-flex;align-items:center;gap:8px;background:#2A2C2A;border:1px solid #474A47;border-radius:999px;padding:5px 14px 5px 5px;font-size:14px;font-weight:600;color:#F8F8F8}",
-    "#qpanel.gm .gchip i{font-style:normal;min-width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;border:2px solid #BEC4BE}",
-    "#qpanel.gm .gchip.sf i{background:#DDE5DE;color:#191919;border-color:#DDE5DE}",
-    "#qpanel.gm.gm-c .gcard{max-width:600px;flex-basis:440px}",
-    "#qpanel.gm .gchc{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 20px;text-align:left}",
-    "#qpanel.gm .glvl b{display:inline-grid;place-items:center;min-width:32px;height:32px;border-radius:9px;background:#A8EB58;color:#191919;font-size:18px;margin-left:4px}",
-    "#qpanel.gm .gdif{font-size:14px}",
-    "#qpanel.gm .gq{margin:0;font-size:clamp(19px,3cqw,25px);line-height:1.25}",
-    "#qpanel.gm .gopts{display:flex;flex-direction:column;gap:10px}",
-    "#qpanel.gm .gopt{display:flex;align-items:center;gap:14px;min-height:54px;border:2px solid #BEC4BE;border-radius:14px;padding:8px 14px;font-size:17px;background:#fff;cursor:pointer}",
-    "#qpanel.gm .gopt:hover{border-color:#191919}",
-    "#qpanel.gm .gol{width:34px;height:34px;border-radius:50%;border:2px solid #191919;display:grid;place-items:center;flex:none;font-size:14px}",
-    "#qpanel.gm .got{flex:1;min-width:0}",
-    "#qpanel.gm .gotag{margin-left:auto;font-size:13px;font-weight:700;flex:none}",
-    "#qpanel.gm .gopt.sel{border:3px solid #191919}#qpanel.gm .gopt.sel .gol{background:#A8EB58}",
-    "#qpanel.gm .gopt.off{border-style:dashed;color:#5E635E;background:#F6F7F6;cursor:default}#qpanel.gm .gopt.off .got{text-decoration:line-through}#qpanel.gm .gopt.off .gol{border-color:#9BA09B}",
-    "#qpanel.gm .gopt.ok{border:3px solid #23633D;background:#EEF1EE;cursor:default}#qpanel.gm .gopt.ok .gol{color:#23633D;border-color:#23633D}",
-    "#qpanel.gm .gopt.ko{border:3px dashed #A23330;background:#F3EFEE;cursor:default}#qpanel.gm .gopt.ko .gol{color:#A23330;border-color:#A23330}",
-    "#qpanel.gm .gopt.dim{cursor:default}",
-    "#qpanel.gm .gcfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}",
-    "#qpanel.gm .glls{display:flex;gap:10px}",
-    "#qpanel.gm .gll{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;font:inherit;font-size:12.5px;font-weight:700;color:#191919;cursor:pointer;min-width:60px}",
-    "#qpanel.gm .glli{width:52px;height:52px;border-radius:50%;border:2px solid #191919;display:grid;place-items:center;font-size:18px;background:#fff}",
-    "#qpanel.gm .gll:hover .glli{background:#F1F2F1}",
-    "#qpanel.gm .gll.us{color:#5E635E;cursor:default}#qpanel.gm .gll.us .glli{border-style:dashed;border-color:#9BA09B}",
-    "#qpanel.gm .gcall{display:flex;flex-direction:column;gap:6px;font-size:15px}",
-    "#qpanel.gm .gbub{margin:0;background:#F1F2F1;border-radius:4px 16px 16px 16px;padding:12px 14px}",
-    "#qpanel.gm .gaud table{border-collapse:collapse;width:100%;font-size:14px}#qpanel.gm .gaud caption{text-align:left;font-weight:700;padding-bottom:4px}",
-    "#qpanel.gm .gaud th{width:24px;text-align:left}#qpanel.gm .gaud td{padding:3px 0}#qpanel.gm .gav{width:54px;text-align:right;font-weight:700}",
-    "#qpanel.gm .gab{display:block;height:10px;border-radius:5px;background:#505650;min-width:2px}",
-    "#qpanel.gm .glad{display:flex;flex-direction:column;gap:8px;width:min(400px,100%)}",
-    "#qpanel.gm .gbars,#qpanel.gm .gltog{display:none}",
-    "#qpanel.gm .grungs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}",
-    "#qpanel.gm .grung{display:flex;align-items:center;gap:10px;min-height:38px;width:var(--w,100%);margin-left:auto;border-radius:12px;padding:0 14px;background:#2A2C2A;border:1px solid #474A47;color:#C9CEC9;font-size:15px;font-variant-numeric:tabular-nums}",
-    "#qpanel.gm .grn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;border:1.5px solid #8A8F8A;color:#F8F8F8;flex:none}",
-    "#qpanel.gm .grt{font-size:12.5px}#qpanel.gm .grp{margin-left:auto;font-weight:700;color:#F8F8F8}",
-    "#qpanel.gm .grung.dn .grn{background:#DDE5DE;color:#191919;border-color:#DDE5DE}",
-    "#qpanel.gm .grung.sg{border:2px solid #F8F8F8}",
-    "#qpanel.gm .grung.top{border:2px solid #F8F8F8;color:#F8F8F8}",
-    "#qpanel.gm .grung.cur{background:#A8EB58;border:2px solid #fff;color:#191919;min-height:46px}#qpanel.gm .grung.cur .grn{background:#191919;color:#fff;border-color:#191919}#qpanel.gm .grung.cur .grp,#qpanel.gm .grung.cur .grt{color:#191919}",
-    "#qpanel.gm .grev ul,#qpanel.gm .gans ol{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:15px}",
-    "#qpanel.gm .grevt{font-weight:700}",
-    "@container (max-width:700px){#qpanel.gm .grow{flex-direction:column;align-items:stretch;gap:16px}#qpanel.gm .gside{order:-1;flex:none}#qpanel.gm .gcard{max-width:none;flex:none}#qpanel.gm .gring{width:min(300px,100%)}#qpanel.gm .glg{margin-top:10px}#qpanel.gm .gmk{gap:6px 14px;font-size:13px}#qpanel.gm .gmk b{font-size:16px}#qpanel.gm .gcb{padding:16px}#qpanel.gm .gcimg{margin:-16px -16px 4px;height:140px}#qpanel.gm .glad{width:100%}#qpanel.gm .gbars{display:flex;align-items:flex-end;gap:4px;height:70px}#qpanel.gm .gbar{flex:1;border-radius:5px 5px 2px 2px;background:#2E302E;border:1px solid #474A47;display:grid;place-items:end center;font-size:10px;color:#C9CEC9;padding-bottom:2px;font-weight:700}#qpanel.gm .gbar.dn{background:#DDE5DE;color:#191919;border-color:#DDE5DE}#qpanel.gm .gbar.sg{border:2px solid #F8F8F8}#qpanel.gm .gbar.cur{background:#A8EB58;color:#191919;border:2px solid #fff}#qpanel.gm .gltog{display:inline-flex;align-self:flex-start;min-height:44px;background:transparent;color:#F8F8F8;border:2px solid #F8F8F8}#qpanel.gm .grungs{display:none}#qpanel.gm .glad.open .grungs{display:flex}#qpanel.gm .grung{width:100%}#qpanel.gm .gcfoot{flex-direction:column;align-items:stretch}#qpanel.gm .gcfoot .gfinal{width:100%}#qpanel.gm .grw .gb{padding:8px 14px}#qpanel.gm .gacts .gb{flex:1 1 auto}}",
-    "@media (prefers-reduced-motion:reduce){#qpanel.gm .gz{transition:none}}",
-    "body.a11y #qpanel.gm .gz{transition:none}",
-    "@media (forced-colors:active){#qpanel.gm .gz{border:2px solid CanvasText;forced-color-adjust:auto}#qpanel.gm .gz.no{border-style:none}#qpanel.gm .gz.ok{border:4px double CanvasText}#qpanel.gm .gz.ko{border:2px dashed CanvasText}#qpanel.gm .gz s::after{forced-color-adjust:none;background:CanvasText}#qpanel.gm .gz.act{border:4px solid Highlight}#qpanel.gm.gm-r .ginp:focus{outline:3px solid Highlight;outline-offset:2px}#qpanel.gm .gopt.sel{border:4px solid Highlight}#qpanel.gm .gopt.ok{border:4px double CanvasText}#qpanel.gm .gopt.ko{border:3px dashed CanvasText}#qpanel.gm .grung.cur{border:3px solid Highlight}#qpanel.gm .gab{background:CanvasText}#qpanel.gm .gcard,#qpanel.gm .gmsg{border:1px solid CanvasText}}"
+    "html body #qpanel.gm.gm{container-type:inline-size;box-shadow:none;border-radius:14px;padding:clamp(14px,3vw,32px) clamp(12px,3.2vw,36px);gap:0;justify-content:flex-start}",
+    "html body #qpanel:is(.gm-r,.gm-c).gm.gm{--gu:1;--gf:1;container-type:normal;margin:auto;max-height:none;overflow:visible;overflow:clip;flex:none;background:var(--g-bg) center/cover no-repeat;color:var(--g-tx);font-family:var(--f-body,inherit);font-size:16px;padding:calc(44px * var(--gu)) calc(56px * var(--gu));border-radius:8px}",
+    "body:not(.a11y) #qpanel:is(.gm-r,.gm-c):not(.it)>*{animation:none}",
+    "html body.a11y #qpanel:is(.gm-r,.gm-c).gm.gm{background-image:none!important;--g-bg:#fff;--g-sf:#fff;--g-tx:#000;--g-sub:#1f1f1f;--g-bd:#000;--g-no:#f0f0f0;--g-nt:#595959;--g-ln:#767676;--g-ko:#4d4d4d;--g-kt:#fff}",
+    "#qpanel:is(.gm-r,.gm-c) .grow{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin:auto 0;width:100%}",
+    "#qpanel:is(.gm-r,.gm-c).gw .grow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(88px * var(--gu));align-items:center}",
+    "#qpanel:is(.gm-r,.gm-c).gw .gpi{align-self:stretch}",
+    "#qpanel:is(.gm-r,.gm-c) .gtx{display:flex;flex-direction:column;min-width:0}",
+    "#qpanel:is(.gm-r,.gm-c) .gtx>*{flex:none}",
+    "#qpanel:is(.gm-r,.gm-c) :is(p,h2,h3){margin:0;line-height:1.45;overflow-wrap:break-word}",
+    "#qpanel:is(.gm-r,.gm-c) .gti{font-family:var(--f-head,inherit);font-weight:var(--f-head-w,700);font-size:max(26px,calc(40px * var(--gu) * var(--gf)));line-height:1.12;margin-bottom:16px}",
+    "#qpanel:is(.gm-r,.gm-c) .gin{font-size:max(16px,calc(19px * var(--gu) * var(--gf)));margin-bottom:14px;max-width:44ch}",
+    "#qpanel:is(.gm-r,.gm-c) .gno{font-size:15px;color:var(--g-sub)}",
+    "#qpanel:is(.gm-r,.gm-c) .gimg{flex:none;height:var(--gih,170px);margin-bottom:16px;border-radius:calc(var(--gr,12) * 1px);overflow:hidden;background:var(--g-no)}",
+    "#qpanel:is(.gm-r,.gm-c).gw .gimg{flex:1 1 0;height:auto;min-height:var(--gim,110px);position:relative}",
+    "#qpanel:is(.gm-r,.gm-c) .gimg img{display:block;width:100%;height:100%;object-fit:cover}#qpanel:is(.gm-r,.gm-c).gw .gimg img{position:absolute;inset:0;height:100%}#qpanel:is(.gm-r,.gm-c) .gimg img.contain{object-fit:contain}",
+    "#qpanel:is(.gm-r,.gm-c) .gkk{font-size:max(15px,calc(18px * var(--gu) * var(--gf)));color:var(--g-sub);margin-bottom:calc(12px * var(--gf))}#qpanel:is(.gm-r,.gm-c) .gkk b{color:var(--g-tx)}",
+    "#qpanel:is(.gm-r,.gm-c) .gdef{font-family:var(--f-head,inherit);font-weight:var(--f-head-w,700);font-size:max(16px,calc(30px * var(--gu) * var(--gf)));line-height:1.25}",
+    "#qpanel.gm-c .gdef{font-size:max(16px,calc(27px * var(--gu) * var(--gf)))}#qpanel:is(.gm-r,.gm-c) .gpi .gdef{font-size:max(16px,calc(25px * var(--gu) * var(--gf)))}",
+    "#qpanel:is(.gm-r,.gm-c) .qactions{gap:12px;margin-top:calc(18px * var(--gf))}",
+    "#qpanel.gm-r .gfo{margin-top:calc(22px * var(--gf))}#qpanel.gm-r .glb{display:block;font-size:15px;font-weight:600;margin-bottom:6px}",
+    "#qpanel.gm-r .ginp{display:block;width:100%;box-sizing:border-box;min-height:52px;border:1.5px solid var(--g-bd);border-radius:calc(min(var(--gr,12),16) * 1px);background:var(--g-sf);color:var(--g-tx);font:inherit;font-size:18px;padding:10px 16px}",
+    "#qpanel.gm-r .ginp[aria-invalid=true]{border-color:var(--g-tx);box-shadow:inset 0 0 0 1.5px var(--g-tx)}",
+    "#qpanel:is(.gm-r,.gm-c) :focus-visible{outline:3px solid var(--g-tx);outline-offset:3px}#qpanel:is(.gm-r,.gm-c) [tabindex='-1']:focus-visible{outline-offset:6px}",
+    "#qpanel:is(.gm-r,.gm-c) .gms{display:flex;flex-direction:column;gap:6px;margin-top:14px}#qpanel:is(.gm-r,.gm-c) .gms:empty{display:none}#qpanel:is(.gm-r,.gm-c) .gmsg{font-size:max(15px,calc(17px * var(--gf)));line-height:1.4}",
+    "#qpanel:is(.gm-r,.gm-c) .glink{background:none;border:0;padding:0;min-height:24px;color:inherit;text-decoration:underline;text-underline-offset:3px;font:inherit;font-weight:600;cursor:pointer;text-align:left}",
+    "#qpanel.gm-r .gside{display:flex;flex-direction:column;align-items:center;gap:calc(20px * var(--gu));min-width:0}",
+    "#qpanel.gm-r .gring{position:relative;width:var(--gb,min(100%,340px));aspect-ratio:1;container-type:inline-size;flex:none;font-family:var(--f-head,inherit);font-weight:var(--f-head-w,700)}",
+    "#qpanel.gm-r .gz,#qpanel.gm-r .gzl{position:absolute;width:8.4%;aspect-ratio:1;margin:-4.2% 0 0 -4.2%;display:grid;place-items:center;font-size:max(11px,3.5cqw);line-height:1}",
+    "#qpanel.gm-r .gz b,#qpanel.gm-r .gzl b{font-weight:inherit;position:relative;top:calc(var(--gcy,0) * 1em)}",
+    "#qpanel.gm-r .gz{z-index:1;border-radius:50%;box-sizing:border-box;background:var(--g-sf);color:var(--g-tx)}",
+    "#qpanel.gm-r .gz.pe{border:1.5px solid var(--g-bd)}#qpanel.gm-r .gz.no{background:var(--g-no);color:var(--g-nt);font-weight:400}",
+    "#qpanel.gm-r .gz.ok,#qpanel.gm-r .gdot.ok{background:var(--accent);color:var(--on-accent)}#qpanel.gm-r .gz.ko,#qpanel.gm-r .gdot.ko{background:var(--g-ko);color:var(--g-kt)}",
+    "#qpanel.gm-r .gmark{position:absolute;inset:0;z-index:2}#qpanel.gm-r .gmark i{position:absolute;left:50%;top:5.8%;width:11.6%;aspect-ratio:1;margin:-5.8% 0 0 -5.8%;border-radius:50%;background:var(--g-tx)}",
+    "#qpanel.gm-r .gzl{z-index:3;color:var(--g-bg);font-size:max(12px,4cqw)}",
+    "#qpanel.gm-r .ghub{position:absolute;left:50%;top:50%;width:60%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center;z-index:1}",
+    "#qpanel.gm-r .ghub b{display:block;height:calc(var(--gch,.7) * 1em);line-height:calc(var(--gch,.7) * 1em);font-size:22cqw;font-weight:inherit;white-space:nowrap}#qpanel.gm-r .ghub b span{position:relative;top:calc(var(--gcy,0) * 1em)}",
+    "#qpanel.gm-r .ghub p{font-family:var(--f-body,inherit);font-weight:400;font-size:max(13px,3.4cqw);line-height:1.2;color:var(--g-sub);margin-top:5cqw}#qpanel.gm-r .gendr .ghub p{font-size:max(14px,4cqw);color:var(--g-tx)}",
+    "#qpanel.gm-r .glg{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;font-size:16px;line-height:1.35}",
+    "#qpanel.gm-r .glg li{display:inline-flex;align-items:center;gap:8px}#qpanel.gm-r .gdot{flex:none;width:18px;height:18px;border-radius:50%;box-sizing:border-box}#qpanel.gm-r .gdot.pe{background:var(--g-sf);border:1.5px solid var(--g-bd)}#qpanel.gm-r .glg b{display:inline-block}",
+    "#qpanel:is(.gm-r,.gm-c) .gend{display:flex;flex-direction:column;align-items:center;text-align:center;margin:auto 0;gap:calc(16px * var(--gu))}#qpanel:is(.gm-r,.gm-c) .gend .qactions{justify-content:center;margin-top:0}#qpanel:is(.gm-r,.gm-c) .gendt{font-size:max(17px,calc(20px * var(--gu)));line-height:1.35}#qpanel:is(.gm-r,.gm-c) .gendt:focus{outline:none}",
+    "#qpanel.gm-c .gtx .gendt{font-family:var(--f-head,inherit);font-weight:var(--f-head-w,700);font-size:max(26px,calc(42px * var(--gu) * var(--gf)));line-height:1.12;margin-bottom:14px}",
+    "#qpanel:is(.gm-r,.gm-c) .glist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:calc(8px * var(--gf));text-align:left;font-size:max(14px,calc(16px * var(--gf)));line-height:1.35}#qpanel:is(.gm-r,.gm-c) .glist li span{color:var(--g-sub)}#qpanel:is(.gm-r,.gm-c) .gans{margin-top:4px;width:100%}",
+    "#qpanel:is(.gm-r,.gm-c) .gh4{font-size:max(17px,calc(20px * var(--gu)));font-weight:700;margin-bottom:10px;text-align:left}",
+    "#qpanel.gm-c .gopts{display:flex;flex-direction:column;gap:calc(8px * var(--gf));margin-top:calc(20px * var(--gf))}",
+    "#qpanel.gm-c .gopt{position:relative;display:flex;align-items:center;gap:14px;min-height:max(44px,calc(52px * var(--gf)));box-sizing:border-box;border-radius:calc(min(var(--gr,12),16) * 1px);background:var(--g-sf);box-shadow:inset 0 0 0 1.5px var(--g-bd);padding:6px 18px;font-size:max(16px,calc(17px * var(--gf)));line-height:1.3;cursor:pointer}",
+    "#qpanel.gm-c .gol{font-family:var(--f-head,inherit);font-weight:var(--f-head-w,700);flex:none}#qpanel.gm-c .got{flex:1;min-width:0;overflow-wrap:anywhere}#qpanel.gm-c .gotag{flex:none;font-size:14px;font-weight:600}",
+    "#qpanel.gm-c .gopt:not([aria-disabled]):hover{box-shadow:inset 0 0 0 1.5px var(--g-tx)}#qpanel.gm-c .gopt.sel,#qpanel.gm-c .gopt.sel:hover{box-shadow:inset 0 0 0 3px var(--g-tx);font-weight:700}",
+    "#qpanel.gm-c .gopt[aria-disabled]{cursor:default}#qpanel.gm-c .gopt.off{background:none;box-shadow:inset 0 0 0 1px var(--g-ln)}#qpanel.gm-c .gopt.off>*{visibility:hidden}#qpanel.gm-c .gopt.ok{background:var(--accent);color:var(--on-accent);box-shadow:inset 0 0 0 3px var(--g-tx);font-weight:700}#qpanel.gm-c .gopt.ko{background:var(--g-ko);color:var(--g-kt);box-shadow:none;font-weight:700}",
+    "#qpanel.gm-c .gbl{position:absolute;inset:0;display:flex;align-items:center;gap:14px;padding:6px 18px;border-radius:inherit;background:var(--accent);color:var(--on-accent);box-shadow:inset 0 0 0 3px var(--g-tx);font-weight:700}",
+    "#qpanel.gm-c .gside{min-width:0}#qpanel.gm-c .gpath{position:relative;width:max-content;max-width:100%;margin:0 auto;font-size:max(14px,min(18px,calc(var(--gst,48px) * .42)))}",
+    "#qpanel.gm-c .gpath>i{position:absolute;left:calc(var(--gd,40px) * .7);margin-left:-1px;width:2px;top:calc(var(--gst,48px) / 2);bottom:calc(var(--gst,48px) / 2);background:var(--g-ln)}#qpanel.gm-c .gpath>i.gfil{width:4px;margin-left:-2px;background:var(--accent);transform-origin:bottom}",
+    "#qpanel.gm-c .gsteps{list-style:none;margin:0;padding:0;position:relative}#qpanel.gm-c .gst{display:flex;align-items:center;height:var(--gst,48px);line-height:1.2}",
+    "#qpanel.gm-c .gnc{flex:none;width:calc(var(--gd,40px) * 1.4);display:grid;place-items:center;position:relative;font-family:var(--f-head,inherit);font-weight:var(--f-head-w,700)}",
+    "#qpanel.gm-c .gn{width:var(--gd,40px);height:var(--gd,40px);border-radius:50%;box-sizing:border-box;display:grid;place-items:center;background:var(--g-sf);border:1.5px solid var(--g-bd);color:var(--g-tx);font-size:calc(var(--gd,40px) * .42);line-height:1;font-family:var(--f-head,inherit);font-weight:var(--f-head-w,700);font-style:normal}",
+    "#qpanel.gm-c .gn.ok{background:var(--accent);color:var(--on-accent);border-color:transparent;background-clip:border-box}#qpanel.gm-c .gn.ko{background:var(--g-ko);color:var(--g-kt);border-color:transparent}",
+    "#qpanel.gm-c .gcur{position:absolute;z-index:2;left:0;width:calc(var(--gd,40px) * 1.4);height:calc(var(--gd,40px) * 1.4);margin-top:calc((var(--gst,48px) - var(--gd,40px) * 1.4) / 2);border-radius:50%;background:var(--g-tx);color:var(--g-bg);display:grid;place-items:center;font-family:var(--f-head,inherit);font-weight:var(--f-head-w,700);font-size:calc(var(--gd,40px) * .54);line-height:1}",
+    "#qpanel.gm-c .gcur.gq{display:none}#qpanel.gm-c .gp{position:relative;min-width:var(--gpw,5.2em);margin-left:12px;font-variant-numeric:tabular-nums}#qpanel.gm-c .gst.sg .gp,#qpanel.gm-c .gst.cur .gp{font-weight:700}#qpanel.gm-c .gst.cur .gp{font-size:1.15em;min-width:calc(var(--gpw,5.2em) / 1.15)}",
+    "#qpanel.gm-c .gexw{flex:none;width:7em;margin-left:10px;white-space:nowrap;font-size:.88em}#qpanel.gm-c .gex{color:var(--g-sub)}#qpanel.gm-c .gsec{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:700}",
+    "#qpanel.gm-c .gp .gbl{inset:-7px auto -7px -10px;padding:0 10px;border-radius:10px;box-shadow:none}",
+    "#qpanel.gm-c .gmb{display:none;flex-wrap:wrap;gap:6px 4px;align-items:center;justify-content:space-between;--gd:26px}#qpanel.gm-c .gmb .gn.act{width:38px;height:38px;font-size:16px;background:var(--g-tx);border-color:var(--g-tx);color:var(--g-bg)}#qpanel.gm-c .gstk{display:none;margin-top:10px;font-size:15px;color:var(--g-sub)}#qpanel.gm-c .gstk b{position:relative;color:var(--g-tx)}#qpanel.gm-c .gstk .gbl{inset:-3px -6px;padding:0 6px;border-radius:8px;box-shadow:none;justify-content:center}",
+    "#qpanel:is(.gm-r,.gm-c) .gfx{position:absolute;z-index:4;pointer-events:none;opacity:0}#qpanel:is(.gm-r,.gm-c) .gfx.w{border-radius:50%;border:5px solid var(--accent);box-sizing:border-box}",
+    "html body #qpanel:is(.gm-r,.gm-c).gm.gm:not(.gw){padding:18px 16px calc(22px + var(--gpb,0px));margin:0 auto;align-self:flex-start}body:not(.a11y) #qpanel:is(.gm-r,.gm-c):not(.gw) .gside,#qpanel.gm-c:not(.gw) .gside{order:-1}#qpanel:is(.gm-r,.gm-c):not(.gw) .gi0 .gside{order:0}#qpanel.gm-r:not(.gw) .gside{gap:12px}#qpanel.gm-r:not(.gw) .glg{font-size:14px;gap:4px 14px}#qpanel.gm-r:not(.gw) .gdot{width:15px;height:15px}",
+    "#qpanel:is(.gm-r,.gm-c):not(.gw) .gdef{font-size:20px}#qpanel.gm-c:not(.gw) .gpath{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#qpanel.gm-c:not(.gw) .gmb{display:flex}#qpanel.gm-c:not(.gw) .gstk{display:block}#qpanel.gm-c:not(.gw) .gopt.off{display:none}#qpanel:is(.gm-r,.gm-c):not(.gw) .grow{align-content:start;margin:0 0 auto}",
+    "body.a11y #qpanel:is(.gm-r,.gm-c):not(.gw) .gdef{font-size:24px}body.a11y #qpanel:is(.gm-r,.gm-c) :is(.gkk,.gmsg,.gopt,.glist,.gin,.gno,.gstk,.glg){font-size:19px}",
+    "@media (forced-colors:active){#qpanel.gm-r .gz,#qpanel.gm-c .gn{border:1px solid CanvasText;forced-color-adjust:auto}#qpanel.gm-r .gz.no{border:0;color:GrayText}#qpanel.gm-r :is(.gz,.gdot).ok,#qpanel.gm-c .gn.ok{border:4px double CanvasText}#qpanel.gm-r :is(.gz,.gdot).ko,#qpanel.gm-c .gn.ko{border:2px dashed CanvasText}#qpanel.gm-r .gmark i,#qpanel.gm-c .gcur,#qpanel.gm-c .gmb .gn.act{background:Canvas;border:4px solid Highlight;box-sizing:border-box;color:CanvasText}#qpanel.gm-r .gzl{color:CanvasText}#qpanel.gm-c .gopt{border:1px solid CanvasText}#qpanel.gm-c .gopt.off{border:1px dotted GrayText}#qpanel.gm-c .gopt.sel{border:4px solid Highlight}#qpanel.gm-c .gopt.ok{border:5px double CanvasText}#qpanel.gm-c .gopt.ko{border:3px dashed CanvasText}#qpanel.gm-c .gpath>i{background:CanvasText}#qpanel.gm-c .gsec{border:1px solid CanvasText}html body #qpanel:is(.gm-r,.gm-c).gm.gm{background-image:none!important;border:1px solid CanvasText}}",
+    "#controls #next.gstop{background:#fff;color:var(--accent-text);border-color:var(--accent-text);box-shadow:inset 0 0 0 1px var(--accent-text)}body:not(.a11y) #controls #next.gstop{color:var(--chr-ac,var(--accent-text));border-color:var(--chr-ac,var(--accent-text));box-shadow:inset 0 0 0 1px var(--chr-ac,var(--accent-text));background:var(--chr-bg,#fff)}body:not(.a11y) #controls #next.gstop::after{display:none}body:not(.a11y) #controls #next.gstop:hover{background-image:linear-gradient(rgba(127,127,127,.12),rgba(127,127,127,.12))}body #controls #next.gstop.gstop:hover{box-shadow:inset 0 0 0 1px var(--chr-ac,var(--accent-text));border-color:var(--chr-ac,var(--accent-text))}"
   ].join("\n") + "\n";
   var DZ_CSS = [
     "html body #qpanel.gm.gm.gm-d{--dzl:#DCE7DA;--dzr:#F1E3D3;--dzl2:#C5D8C1;--dzr2:#E8CFB4;background:linear-gradient(90deg,var(--dzl) 50%,var(--dzr) 50%);color:#191919;padding:clamp(12px,2.4vw,20px) clamp(12px,2.4vw,22px);position:relative;overflow:hidden}",
@@ -2564,6 +2529,7 @@
   }
   var DARK_CHROME_CSS = "body:not(.a11y) #bar,body:not(.a11y) #foot,body:not(.a11y) #brnote,body:not(.a11y) #progress{background:var(--chr-bg);color:var(--chr-tx);border-color:var(--chr-bd)}" +
     "body:not(.a11y) #title,body:not(.a11y) #counter,body:not(.a11y) #counter.tag,body:not(.a11y) #pctr{color:var(--chr-tx)}body:not(.a11y) #pct,body:not(.a11y) #foot,body:not(.a11y) #credit,body:not(.a11y) #status{color:var(--chr-mu)}" +
+    "body:not(.a11y) .cgt{box-sizing:border-box;width:26px;height:26px;padding:2px;border-radius:8px;background:#F6F7F6}" +
     "body:not(.a11y) #menubtn,body:not(.a11y) #a11y,body:not(.a11y) #controls #exit,body:not(.a11y) #foot button,body:not(.a11y) #brnote .brtry{background:transparent;color:var(--chr-tx);border-color:var(--chr-bt)}" +
     "body:not(.a11y) #controls #prev{background:transparent;color:var(--chr-ac);border-color:var(--chr-ac)}body:not(.a11y) #brnote .brtry{color:var(--chr-ac);border-color:var(--chr-ac)}" +
     "body:not(.a11y) #menubtn:hover,body:not(.a11y) #a11y:hover,body:not(.a11y) #controls #exit:hover{background:rgba(255,255,255,.08)}" +
@@ -3534,60 +3500,60 @@
 /*LZG{*/
     var GL = C.lang === "en" ? {
       ab: "ABCDEFGHIJKLMNOPQRSTUVWXYZ", st: "Starts with", ct: "Contains", ans: "Your answer", send: "Send", pass: "Skip", hint: "Hint",
-      next: "Next letter", fin: "Finish", okN: "correct", koN: "wrong", leftN: "to go", okN1: "correct", koN1: "wrong", leftN1: "to go", lg: ["Correct", "Wrong", "Current", "To go"], last: "Last letter", yAns: "Your answer: “{a}”.", rg1: "{h} of {t} correct in the game", rgN: "{h} of {t} correct in the games", rsOk: "Course passed", rsKo: "Course not passed", rsMsg: "You have passed the course.",
-      okM: "Correct: {a}.", left: "{n} letters to go.", left1: "1 letter to go.", left0: "That was the last one.", try1: "Not correct. You have 1 try left.",
+      fin: "Finish", okN: "correct", koN: "wrong", leftN: "to go", okN1: "correct", koN1: "wrong", leftN1: "to go", last: "Last letter", yAns: "Your answer: “{a}”.", rg1: "{h} of {t} correct in the game", rgN: "{h} of {t} correct in the games", rsOk: "Course passed", rsKo: "Course not passed", rsMsg: "You have passed the course.",
+      okM: "Correct: {a}.", try1: "Not correct. You have 1 try left.",
       tryN: "Not correct. You have {n} tries left.", koM: "The answer was: {a}.", psM: "Skipped.", psB: "{l} will come back at the end.", hintT: "Hint:",
       hintB: "It does not use up a try.", empty: "Type an answer or press “Skip”.", lt: "Letter {l}, {n} of {t}.", endT: "You have finished the word wheel",
-      endL: "{h} correct out of {t}.", endL1: "1 correct out of {t}.", rev: "To review:", revB: "Review the ones you missed", revB1: "Review the one you missed", again: "Play again",
+      endL: "{h} correct out of {t}.", endL1: "1 correct out of {t}.", revB: "Review the {n} you missed", revB1: "Review the one you missed", again: "Play again",
       stopT: "Finish the word wheel now?", stopB: "{n} letters are still unanswered and will count as not correct.", stopB1: "1 letter is still unanswered and will count as not correct.",
       keep: "Keep playing", stop: "Finish", list: "Letters and their status", sn: ["correct", "wrong", "to go", "current"],
-      intro: "{t} letters. For each one, read the definition and type the word. If you do not know it, skip it: it will come back at the end. No time limit.",
-      practice: "Practice: it does not count towards your score.", kept: "Your score for this game is already saved: {h} of {t}. Playing again is just for practice.",
-      lvl: "Level", lvlN: "Level {n} of {t}", secd: "{p} secured", hits: "{n} correct", hits1: "1 correct", quitB: "Walk away with {p}", dif: ["Easy", "Medium", "Hard"],
-      inPlay: "{d} difficulty · {p} points at stake", opts: "Answers", finalA: "Final answer", chosen: "Chosen", removed: "Removed", right: "Correct", yours: "Your answer",
-      l50: "50/50", call: "Phone a friend", aud: "Ask the audience", used: "used", nextQ: "Next question", seeRes: "See the result",
-      okUp: "Correct! You move up to level {n}.", okSafe: "Correct! Level {n} done: it is a safe level, you now have {p} points secured.", okLast: "Correct! You have completed the last level.",
+      intro: "{t} letters. For each one, read the definition and type the word. If you do not know it, skip it: it will come back at the end.",
+      ltc: "letter {n} of {t}", letN: "letters", let1: "letter", okB: "That’s it!", koB: "It was {a}.", psC: "It will come back at the end.", intro1: "1 letter. Read its definition and type the word.", counts: "It counts towards your score.", nog: "It does not count towards your score.", endG: "Well done!", endN: "You have finished.", missN: "You have {n} left to review.", miss1: "You have 1 left to review.", miss0: "You got them all right.", ofW: "of {t} words", ofW1: "of 1 word", stopTC: "Finish the quiz show now?", stopQ: "{n} questions are still unanswered and will count as not correct. You take {p} points.", stopQ1: "1 question is still unanswered and will count as not correct. You take {p} points.", stopA: "Finish the game", barM: "The button in the top bar is now “{b}”.", resp: "Answer", stake: "Playing for {p}", sure: "{s} secured", rungKo: "missed", gotIt: "correct", notIt: "wrong", practice: "Practice: it does not count towards your score.", kept: "Your score for this game is already saved: {h} of {t}. Playing again is just for practice.",
+      lvl: "Level", lvlN: "Level {n} of {t}", secd: "{p} secured", 
+      right: "Correct", yours: "Your answer",
+      l50: "Remove two", call: "Hint", aud: "Audience vote", used: "used", nextQ: "Next question", seeRes: "See the result",
+      okUp: "Correct! You move up to level {n}.", okSafe: "Correct! Level {n} done: you now have {p} points secured.", okLast: "Correct! You have completed the last level.",
       ckoM: "Not correct. The correct answer is {l}: {t}.", koBack: "You go back to {p} points and carry on to level {n}.", koEnd: "The game is over: you take {p} points.",
-      revTo: "Review “{s}”", l50M: "50/50 used. {a} and {b} remain.", callT: "Phone a friend", audT: "Simulated audience votes", pick: "Choose an answer.",
+      revTo: "Review “{s}”", l50M: "Answers {a} and {b} remain.", audT: "Simulated audience votes.", pick: "Choose an answer.",
       introN: "{n} questions, from easy to hard.", safe1: "At level {a} you secure your points.", safeN: "At levels {a} you secure your points.", ll1: "You have one lifeline.", llN: "You have {n} lifelines.",
-      noTime: "No time limit.", onC: "If you get one wrong, you keep playing.", onE: "If you get one wrong, the game is over.", start: "Start", ladder: "Level ladder", here: "You are here",
-      safe: "Safe level", top: "Final", done: "done", seeL: "See the ladder", hideL: "Hide the ladder", quitT: "Walk away with {p} points?",
-      quitBd: "The remaining questions will not be played. If you carry on and get one wrong, you go back to {s}.", quitGo: "Walk away", reached: "You reached level {n}",
-      planted: "You walked away at level {n}", take: "You take {p} points", line: "{h} correct out of {t} ({p} %).", line1: "1 correct out of {t} ({p} %).", usedL: "You used: {x}.", noUsed: "You did not use any lifelines.",
-      toRev: "To review", seeA: "See the answers", hideA: "Hide the answers", cont: "Continue the course", pts: "points", and: " and ", lvlSr: "Level {n} of {t}, {p} points.",
+      noTime: "No time limit.", onC: "If you get one wrong, you keep playing.", onE: "If you get one wrong, the game is over.", start: "Start", ladder: "Levels", 
+      safe: "secured points", safeS: "secured", topS: "final level", top: "final", quitT: "Walk away with {p} points?",
+      quitBd: "The remaining questions will not be played.", quitBk: "If you carry on and get one wrong, you go back to {s} points.", quitGo: "Walk away", reached: "You reached level {n}",
+      planted: "You walked away at level {n}", take: "You take {p} points", line: "{h} correct out of {t} ({p} %).", line1: "1 correct out of {t} ({p} %).", usedL: "You used: {x}.", 
+      toRev: "To review", seeA: "See the answers", hideA: "Hide the answers", pts: "points", and: " and ", lvlSr: "Level {n} of {t}, {p} points.",
       rungDone: "done", rungHere: "you are here", noAns: "No answer", pend: "Finish the game “{t}” to see your score.", goG: "Go to the game"
     } : {
       ab: "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ", st: "Empieza por", ct: "Contiene", ans: "Tu respuesta", send: "Enviar", pass: "Pasar", hint: "Pista",
-      next: "Siguiente letra", fin: "Terminar", okN: "aciertos", koN: "fallos", leftN: "quedan", okN1: "acierto", koN1: "fallo", leftN1: "queda", lg: ["Acertada", "Fallada", "Actual", "Pendiente"], last: "Última letra", yAns: "Tu respuesta: «{a}».", rg1: "{h} de {t} aciertos en el juego", rgN: "{h} de {t} aciertos en los juegos", rsOk: "Curso superado", rsKo: "Curso no superado", rsMsg: "Has superado el curso.",
-      okM: "Correcto: {a}.", left: "Quedan {n} letras.", left1: "Queda 1 letra.", left0: "Era la última.", try1: "No es correcto. Te queda 1 intento.",
+      fin: "Terminar", okN: "acertadas", koN: "falladas", leftN: "por jugar", okN1: "acertada", koN1: "fallada", leftN1: "por jugar", last: "Última letra", yAns: "Tu respuesta: «{a}».", rg1: "{h} de {t} aciertos en el juego", rgN: "{h} de {t} aciertos en los juegos", rsOk: "Curso superado", rsKo: "Curso no superado", rsMsg: "Has superado el curso.",
+      okM: "Correcto: {a}.", try1: "No es correcto. Te queda 1 intento.",
       tryN: "No es correcto. Te quedan {n} intentos.", koM: "La respuesta era: {a}.", psM: "Pasada.", psB: "La {l} volverá al final.", hintT: "Pista:",
       hintB: "No gasta intentos.", empty: "Escribe una respuesta o pulsa «Pasar».", lt: "Letra {l}, {n} de {t}.", endT: "Has terminado el rosco",
-      endL: "{h} aciertos de {t}.", endL1: "1 acierto de {t}.", rev: "Para repasar:", revB: "Repasar las falladas", revB1: "Repasar la fallada", again: "Jugar otra vez",
+      endL: "{h} aciertos de {t}.", endL1: "1 acierto de {t}.", revB: "Repasar las {n}", revB1: "Repasar la fallada", again: "Volver a jugar",
       stopT: "¿Terminar el rosco ahora?", stopB: "Quedan {n} letras sin responder y contarán como no acertadas.", stopB1: "Queda 1 letra sin responder y contará como no acertada.",
-      keep: "Seguir jugando", stop: "Terminar", list: "Letras y su estado", sn: ["acertada", "fallada", "pendiente", "actual"],
-      intro: "{t} letras. En cada una lees una definición y escribes la palabra. Si no la sabes, pasa: volverá al final. Sin límite de tiempo.",
-      practice: "Práctica: no cuenta para la nota.", kept: "Tu nota de este juego ya está guardada: {h} de {t}. Jugar otra vez es solo para practicar.",
-      lvl: "Nivel", lvlN: "Nivel {n} de {t}", secd: "{p} asegurados", hits: "{n} aciertos", hits1: "1 acierto", quitB: "Plantarme con {p}", dif: ["Fácil", "Media", "Difícil"],
-      inPlay: "Dificultad {d} · {p} puntos en juego", opts: "Respuestas", finalA: "Respuesta definitiva", chosen: "Elegida", removed: "Quitada", right: "Correcta", yours: "Tu respuesta",
-      l50: "50 %", call: "Llamada", aud: "Público", used: "usado", nextQ: "Siguiente pregunta", seeRes: "Ver el resultado",
-      okUp: "¡Correcto! Subes al nivel {n}.", okSafe: "¡Correcto! Nivel {n} superado: es meta segura, ya tienes {p} puntos asegurados.", okLast: "¡Correcto! Has superado el último nivel.",
+      keep: "Seguir jugando", stop: "Terminar", list: "Letras y su estado", sn: ["acertada", "fallada", "por jugar", "actual"],
+      intro: "{t} letras. En cada una lees una definición y escribes la palabra. Si no la sabes, pasa: volverá al final.",
+      ltc: "letra {n} de {t}", letN: "letras", let1: "letra", okB: "¡Eso es!", koB: "Era {a}.", psC: "Volverá al final.", intro1: "1 letra. Lees su definición y escribes la palabra.", counts: "Cuenta para la nota.", nog: "No cuenta para la nota.", endG: "¡Muy bien!", endN: "Has terminado.", missN: "Te faltan {n} por repasar.", miss1: "Te falta 1 por repasar.", miss0: "Las has acertado todas.", ofW: "de {t} palabras", ofW1: "de 1 palabra", stopTC: "¿Terminar el concurso ahora?", stopQ: "Quedan {n} preguntas sin responder y contarán como no acertadas. Te llevas {p} puntos.", stopQ1: "Queda 1 pregunta sin responder y contará como no acertada. Te llevas {p} puntos.", stopA: "Terminar el juego", barM: "El botón de la barra es ahora «{b}».", resp: "Responder", stake: "Juegas por {p}", sure: "aseguras {s}", rungKo: "fallado", gotIt: "acertada", notIt: "fallada", practice: "Práctica: no cuenta para la nota.", kept: "Tu nota de este juego ya está guardada: {h} de {t}. Jugar otra vez es solo para practicar.",
+      lvl: "Nivel", lvlN: "Nivel {n} de {t}", secd: "{p} asegurados", 
+      right: "Correcta", yours: "Tu respuesta",
+      l50: "Quitar dos", call: "Pista", aud: "Público", used: "usado", nextQ: "Siguiente pregunta", seeRes: "Ver el resultado",
+      okUp: "¡Correcto! Subes al nivel {n}.", okSafe: "¡Correcto! Nivel {n} superado: ya tienes {p} puntos asegurados.", okLast: "¡Correcto! Has superado el último nivel.",
       ckoM: "No es correcta. La correcta es la {l}: {t}.", koBack: "Vuelves a {p} puntos y sigues en el nivel {n}.", koEnd: "Se acaba el concurso: te llevas {p} puntos.",
-      revTo: "Repasar «{s}»", l50M: "Comodín 50 % usado. Quedan la {a} y la {b}.", callT: "Llamada", audT: "Votos simulados del público", pick: "Elige una respuesta.",
+      revTo: "Repasar «{s}»", l50M: "Quedan las respuestas {a} y {b}.", audT: "Votos simulados del público.", pick: "Elige una respuesta.",
       introN: "{n} preguntas, de fácil a difícil.", safe1: "En el nivel {a} aseguras los puntos.", safeN: "En los niveles {a} aseguras los puntos.", ll1: "Tienes un comodín.", llN: "Tienes {n} comodines.",
-      noTime: "Sin límite de tiempo.", onC: "Si fallas, sigues jugando.", onE: "Si fallas, se acaba el concurso.", start: "Empezar", ladder: "Escalera de niveles", here: "Estás aquí",
-      safe: "Meta segura", top: "Final", done: "superado", seeL: "Ver la escalera", hideL: "Ocultar la escalera", quitT: "¿Te plantas con {p} puntos?",
-      quitBd: "Las preguntas que quedan no se juegan. Si sigues y fallas, vuelves a {s}.", quitGo: "Me planto", reached: "Has llegado al nivel {n}",
-      planted: "Te has plantado en el nivel {n}", take: "Te llevas {p} puntos", line: "{h} aciertos de {t} ({p} %).", line1: "1 acierto de {t} ({p} %).", usedL: "Usaste: {x}.", noUsed: "No usaste ningún comodín.",
-      toRev: "Para repasar", seeA: "Ver las respuestas", hideA: "Ocultar las respuestas", cont: "Continuar el curso", pts: "puntos", and: " y ", lvlSr: "Nivel {n} de {t}, {p} puntos.",
+      noTime: "Sin límite de tiempo.", onC: "Si fallas, sigues jugando.", onE: "Si fallas, se acaba el concurso.", start: "Empezar", ladder: "Niveles", 
+      safe: "puntos seguros", safeS: "seguros", topS: "nivel final", top: "final", quitT: "¿Te plantas con {p} puntos?",
+      quitBd: "Las preguntas que quedan no se juegan.", quitBk: "Si sigues y fallas, vuelves a {s} puntos.", quitGo: "Me planto", reached: "Has llegado al nivel {n}",
+      planted: "Te has plantado en el nivel {n}", take: "Te llevas {p} puntos", line: "{h} aciertos de {t} ({p} %).", line1: "1 acierto de {t} ({p} %).", usedL: "Usaste: {x}.", 
+      toRev: "Para repasar", seeA: "Ver las respuestas", hideA: "Ocultar las respuestas", pts: "puntos", and: " y ", lvlSr: "Nivel {n} de {t}, {p} puntos.",
       rungDone: "superado", rungHere: "estás aquí", noAns: "Sin responder", pend: "Termina el juego «{t}» para ver tu nota.", goG: "Ir al juego"
     };/*LZT{*/
-    if (TX) { GL.ab = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; txIn(GL, TX.GL); ["lg", "sn", "dif"].forEach(function (k) { var a = TX.GL && TX.GL[k]; if (Array.isArray(a) && a.length === GL[k].length && a.every(function (x) { return typeof x === "string"; })) { GL[k] = a.slice(); } }); }/*}LZT*/
+    if (TX) { GL.ab = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; txIn(GL, TX.GL); ["sn"].forEach(function (k) { var a = TX.GL && TX.GL[k]; if (Array.isArray(a) && a.length === GL[k].length && a.every(function (x) { return typeof x === "string"; })) { GL[k] = a.slice(); } }); }/*}LZT*/
     function gPts(L) { return ({ 5: [100, 500, 2000, 8000, 32000], 10: [100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000],
       15: [100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000, 64000, 125000, 250000, 500000, 1000000] })[L] || []; }
     function gf(t, o) { return String(t).replace(/\{(\w)\}/g, function (m, c) { return o && o[c] != null ? String(o[c]) : m; }); }
-    function gnum(n) { var s = String(Math.round(n)), sep = C.lang === "en" ? "," : /*LZT{*/C.lang === "fr" ? "\u202f" : /*}LZT*/"."; if (C.lang !== "en" && s.length <= 4) { return s; } return s.replace(/\B(?=(\d{3})+(?!\d))/g, sep); }
+    function gnum(n) { var s = String(Math.round(n)), sep = C.lang === "en" ? "," : /*LZT{*/C.lang === "fr" ? "\u202f" : /*}LZT*/"."; return s.replace(/\B(?=(\d{3})+(?!\d))/g, sep); }
     function gjoin(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + GL.and + a[a.length - 1]; }
-    function gcalm() { return document.body.classList.contains("a11y") || !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
+    function gcalm() { return C.still === 1 || document.body.classList.contains("a11y") || !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
     function gnorm(t) {
       return String(t == null ? "" : t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
         .replace(/\s+/g, " ").replace(/^[\s.,;:!?¡¿"'«»()\-]+|[\s.,;:!?¡¿"'«»()\-]+$/g, "");
@@ -3608,7 +3574,7 @@
     }
     function gNew(q) {/*LZS{*/
       if (q.g === "d") { return dzNew(q); }/*}LZS*/
-      if (q.g === "r") { var s = ""; for (var j = 0; j < q.it.length; j++) { s += "."; } return { st: s, cur: 0, u: 0, ph: 0, hs: 0, rv: 0, an: q.it.map(function () { return null; }) }; }
+      if (q.g === "r") { var s = ""; for (var j = 0; j < q.it.length; j++) { s += "."; } return { st: s, cur: 0, u: 0, ph: 3, hs: 0, rv: 0, an: q.it.map(function () { return null; }) }; }
       var r = ""; for (var j2 = 0; j2 < q.lv.length; j2++) { r += "."; }
       return { lv: 0, res: r, pts: 0, sec: 0, used: 0, rm: 0, sh: 0, ph: 0, sel: -1, pl: 0, ln: 0 };
     }
@@ -3668,7 +3634,7 @@
         if (!q || q.type !== "game" || !Array.isArray(a)) { return; }/*LZS{*/
         if (q.g === "d") { dzUnpack(k, q, a); return; }/*}LZS*/
         if (q.g === "r") {
-          if (typeof a[0] !== "string" || a[0].length !== q.it.length || !/^[.oxp]*$/.test(a[0]) || !gInt(a[1], 0, q.it.length - 1) || !gInt(a[2], 0, 3) || !gInt(a[3], 0, 2) || !gInt(a[4], 0, 1) || !gInt(a[5], 0, 1)) { return; }
+          if (typeof a[0] !== "string" || a[0].length !== q.it.length || !/^[.oxp]*$/.test(a[0]) || !gInt(a[1], 0, q.it.length - 1) || !gInt(a[2], 0, 3) || !gInt(a[3], 0, 3) || !gInt(a[4], 0, 1) || !gInt(a[5], 0, 1)) { return; }
           var an = Array.isArray(a[6]) && a[6].length === q.it.length && a[6].every(function (x) { return x === null || x === 0 || (typeof x === "string" && x.length <= 30); }) ? a[6] : q.it.map(function () { return null; });
           gst[k] = { st: a[0], cur: a[1], u: Math.min(a[2], q.tr - 1), ph: a[3], hs: a[4], rv: a[5], an: an };
         } else {
@@ -3679,253 +3645,362 @@
       });
     }
 
+    var gA = null, gFx = null, gIn = {};
     function renderGame(k) {
       var q = S[k];
-      qpanel.className = "gm gm-" + q.g + (q.bg === "t" ? " gmt" : "");
+      gStop0(); qpanel.style.removeProperty("--gpb");
+      qpanel.className = "gm gm-" + q.g/*LZS{*/ + (q.g === "d" && q.bg === "t" ? " gmt" : "")/*}LZS*/;
       qpanel.innerHTML = "";
-      var h = el("h2", "vh", q.title || (C.lang === "en" ? "Game" : /*LZT{*/TX && TX.GL && typeof TX.GL.game === "string" ? TX.GL.game : /*}LZT*/"Juego")); h.tabIndex = -1; qpanel.appendChild(h);
-      if (q.g === "r") { gRosco(k, q); }/*LZS{*/ else if (q.g === "d") { gDz(k, q); }/*}LZS*/ else { gConc(k, q); }
+      var h = el("h2", "vh", q.title || (C.lang === "en" ? "Game" : /*LZT{*/TX && TX.GL && typeof TX.GL.game === "string" ? TX.GL.game : /*}LZT*/"Juego")); h.tabIndex = -1; qpanel.appendChild(h);/*LZS{*/
+      if (q.g === "d") { gDz(k, q); gNav(); return; }/*}LZS*/
+      var bgOn = !!q.bgSrc;
+      qpanel.classList.toggle("gbg", bgOn); qpanel.style.setProperty("--gr", String(q.r == null ? 12 : q.r));
+      if (bgOn) { var vl = Array.isArray(q.veil) ? (q.veil[0] ? "rgba(20,20,20," : "rgba(255,255,255,") + q.veil[1] + ")" : ""; qpanel.style.backgroundImage = "linear-gradient(var(--g-vl),var(--g-vl))" + (vl ? ",linear-gradient(" + vl + "," + vl + ")" : "") + ",url(\"" + q.bgSrc + "\")"; }
+      if (q.g === "r") { gRosco(k, q, h); } else { gConc(k, q, h); }
+      if (document.body.classList.contains("pv-single") && gPlaying(k)) { var pb = el("div", "qactions"); pb.style.justifyContent = "center"; pb.appendChild(gBtn("ghost gfin", GL.fin, function () { gStopAsk(k); })); qpanel.appendChild(pb); }
+      gFit(); gNav();
+      var fx = gFx; gFx = null; if (!gIn[k]) { gIn[k] = 1; gLoad(k); if (!fx) { fx = { t: "in" }; } }
+      if (fx && !gcalm()) { gEnter(k, q, fx); }
     }
-    function gBtn(cls, label, on) { var b = el("button", "gb " + cls, label); b.type = "button"; b.addEventListener("click", on); return b; }
-    function gFocus(node) { if (node) { try { node.focus({ preventScroll: false }); } catch (e) { node.focus(); } } }
-    function gMsg(kind, ico, title, body) {
-      var m = el("div", "gmsg " + kind), ic = el("span", "gmi", ico); ic.setAttribute("aria-hidden", "true"); m.appendChild(ic);
-      var t = el("div"); if (title) { t.appendChild(el("b", null, title)); } if (body) { t.appendChild(el("span", null, body)); } m.appendChild(t);
-      return m;
-    }
+    function gBtn(cls, label, on) { var b = el("button", ("qbtn " + cls).trim(), label); b.type = "button"; b.addEventListener("click", on); return b; }
+    function gFocus(node) { if (node) { var m = S[idx] && S[idx].type === "game" && /*LZS{*/S[idx].g !== "d" && /*}LZS*/!qpanel.classList.contains("gw"); try { node.focus({ preventScroll: m }); } catch (e) { node.focus(); } if (m) { gSee(); } } }
+    function gInside() { var a = document.activeElement; return !a || a === document.body || qpanel.contains(a); }
+    function gSay(cls, strong, rest) { var p = el("p", "gmsg " + cls); if (strong) { p.appendChild(el("b", null, strong)); } if (rest) { p.appendChild(document.createTextNode((strong ? " " : "") + rest)); } return p; }
+    function gMid(text) { var b = el("b", null), s = el("span", null, text); b.appendChild(s); return b; }
+    function gPic(r) { var im = pic(r, "gpic"); im.decoding = "sync"; return im; }
+    function gLoad(k) { (S[k].it || S[k].lv).forEach(function (x) { if (x.img) { var im = new Image(); im.src = x.img.src; } }); }
+    function gColon(a, b) { return a + /*LZT{*/(C.lang === "fr" ? " " : "") + /*}LZT*/": " + b; }
 
-    function gRosco(k, q) {
-      var g = gS(k), N2 = q.it.length;
-      if (g.ph !== 2 && g.st.charAt(g.cur) !== "." && g.st.charAt(g.cur) !== "p" && g.ph === 0) { var n0 = gRNext(g); if (n0 < 0) { g.ph = 2; } else { g.cur = n0; } }
-      var ok = gCount(g.st, "o"), ko = gCount(g.st, "x"), left = gCount(g.st, ".p");
-      var top = el("div", "gtop");
-      if (g.ph !== 2 && !(g.ph === 1 && !left)) { top.appendChild(gBtn("gfin", GL.fin, function () { gRStop(k); })); }
-      qpanel.appendChild(top);
-      var row = el("div", "grow"), card = el("div", "gcard");
-      row.appendChild(card);
-      if (g.ph === 2) { gREnd(k, q, g, card); }
-      else {
-        var it = q.it[g.cur], body = el("div", "gcb");
-        var last = g.ph === 0 && left === 1;
-        if (last) { body.appendChild(el("p", "gtag", GL.last)); }
-        var hd = el("p", "gch gtag");
-        hd.appendChild(document.createTextNode((it.c ? GL.ct : GL.st) + " ")); hd.appendChild(el("b", null, it.l)); body.appendChild(hd);
-        if (it.img) { var fg = el("div", "gcimg"); fg.appendChild(pic(it.img, "gpic")); body.appendChild(fg); }
-        var df = el("p", "gdef", it.d); df.id = "gdef-" + k; body.appendChild(df);
-        var low = el("div", "glow");
-        if (g.ph === 0) {
-          var fo = el("form", "gform"); fo.setAttribute("novalidate", "");
-          var fb = el("div", "gfb"); fb.id = "gfb-" + k;
-          var lr = el("div", "glr"), lb = el("label", "glb", GL.ans), inp = el("input", "ginp"); inp.id = "ginp-" + k; lb.htmlFor = inp.id;
-          inp.type = "text"; inp.autocomplete = "off"; inp.spellcheck = false; inp.setAttribute("autocapitalize", "off"); inp.maxLength = 80; inp.setAttribute("aria-describedby", df.id);
-          lr.appendChild(lb);
-          var hw = el("div", "gacts ghw");
-          if (it.h) { var hb = gBtn("glink", GL.hint, function () { g.hs = 1; save(); hb.disabled = true; gRHint(fb, it); gFocus(inp); announce(GL.hintT + " " + it.h + " " + GL.hintB); }); if (g.hs) { hb.disabled = true; } hw.appendChild(hb); lr.appendChild(hw); }
-          var er = el("div", "gerr"); er.id = "gerr-" + k; er.hidden = true;
-          inp.addEventListener("input", function () { if (inp.getAttribute("aria-invalid")) { inp.removeAttribute("aria-invalid"); inp.setAttribute("aria-describedby", df.id); er.hidden = true; er.textContent = ""; } });
-          var rw = el("div", "gacts grw"), sb = el("button", "gb gmain", GL.send); sb.type = "submit";
-          rw.appendChild(sb); rw.appendChild(gBtn("gsec", GL.pass, function () { gRPass(k); }));
-          fo.appendChild(fb); fo.appendChild(lr); fo.appendChild(inp); fo.appendChild(er); fo.appendChild(rw);
-          if (g.hs && it.h) { gRHint(fb, it); }
-          if (g.u > 0) { fb.insertBefore(gKo(q.tr - g.u === 1 ? GL.try1 : gf(GL.tryN, { n: q.tr - g.u })), fb.firstChild); }
-          fo.addEventListener("submit", function (ev) { ev.preventDefault(); gRSend(k, inp.value, inp, fb, er); });
-          low.appendChild(fo);
-        } else {
-          var s0 = g.st.charAt(g.cur), fw = el("div", "gfbk"), an = g.an && g.an[g.cur];
-          if (s0 === "o") { fw.appendChild(gMsg("ok", "✓", gf(GL.okM, { a: it.a }), left ? (left === 1 ? GL.left1 : gf(GL.left, { n: left })) : GL.left0)); }
-          else if (s0 === "x") { fw.appendChild(gMsg("ko", "✕", gf(GL.koM, { a: it.a }), typeof an === "string" ? gf(GL.yAns, { a: an }) : null)); }
-          else { fw.appendChild(gMsg("ps", "↷", GL.psM, gf(GL.psB, { l: it.l }))); }
-          var nb = gBtn("gmain gnext", left ? GL.next : GL.fin, function () { gRGo(k); });
-          fw.appendChild(nb); low.appendChild(fw);
-          card.setAttribute("data-f", "1");
-        }
-        body.appendChild(low); card.appendChild(body);
-      }
-      var side = el("div", "gside"), ring = el("div", "gring"); ring.setAttribute("aria-hidden", "true");
-      var AB = GL.ab.split(""), byL = {}; q.it.forEach(function (x, j) { byL[x.l] = j; });
-      AB.forEach(function (l, j) {
-        var a = -Math.PI / 2 + j * 2 * Math.PI / AB.length, d = el("span", "gz"), ix = byL[l];
-        var cl = ix == null ? "no" : g.ph === 0 && ix === g.cur ? "act" : { o: "ok", x: "ko" }[g.st.charAt(ix)] || "pe";
-        d.className = "gz " + cl;
-        if (cl === "ko") { d.appendChild(el("s", null, l)); } else { d.textContent = l; }
-        d.style.left = (50 + 44 * Math.cos(a)).toFixed(2) + "%"; d.style.top = (50 + 44 * Math.sin(a)).toFixed(2) + "%";
-        ring.appendChild(d);
-      });
-      var hub = el("div", "ghub"); if (g.ph !== 2) { hub.appendChild(el("b", null, q.it[g.cur].l)); } ring.appendChild(hub);
-      side.appendChild(ring);
-      var mk = el("div", "gmk");
-      mk.appendChild(gStat(ok, ok === 1 ? GL.okN1 : GL.okN)); mk.appendChild(gStat(ko, ko === 1 ? GL.koN1 : GL.koN)); mk.appendChild(gStat(left, left === 1 ? GL.leftN1 : GL.leftN));
-      side.appendChild(mk);
-      var lg = el("ul", "glg"); lg.setAttribute("aria-hidden", "true");
-      [["ok", "A"], ["ko", "B"], ["act", "P"], ["pe", "T"]].forEach(function (c, j) { var li = el("li"), z = el("i", "gz " + c[0]); if (c[0] === "ko") { z.appendChild(el("s", null, c[1])); } else { z.textContent = c[1]; } li.appendChild(z); li.appendChild(document.createTextNode(GL.lg[j])); lg.appendChild(li); });
-      side.appendChild(lg);
-      var sl = el("ul", "vh"); sl.setAttribute("aria-label", GL.list);
-      q.it.forEach(function (x, j) { var c = g.st.charAt(j), w = g.ph === 0 && j === g.cur ? GL.sn[3] : c === "o" ? GL.sn[0] : c === "x" ? GL.sn[1] : GL.sn[2]; sl.appendChild(el("li", null, x.l + /*LZT{*/(C.lang === "fr" ? "\u00a0" : "") + /*}LZT*/": " + w)); });
-      side.appendChild(sl);
-      row.appendChild(side);
-      qpanel.appendChild(row);
-      var intro = el("p", "gintro", gf(GL.intro, { t: N2 }));
-      qpanel.insertBefore(intro, qpanel.children[1]);
+    var gCap = {};
+    function gCapOf(fam, w) {
+      var key = fam + w, c = gCap[key]; if (c) { return c; }
+      c = { h: 0.7, y: 0 };
+      try { var x = document.createElement("canvas").getContext("2d"); x.font = w + " 100px " + fam; var m = x.measureText("H"); if (m.fontBoundingBoxAscent) { c = { h: m.actualBoundingBoxAscent / 100, y: (m.actualBoundingBoxAscent - m.fontBoundingBoxAscent + m.fontBoundingBoxDescent) / 200 }; } } catch (e) {  }
+      gCap[key] = c; return c;
     }
-    function gStat(n, t) { var s = el("span", "gst"); s.appendChild(el("b", null, String(n))); s.appendChild(document.createTextNode(" " + t)); return s; }
-    function gKo(m) { var i = m.indexOf(". "); return i > 0 ? gMsg("ko", "✕", m.slice(0, i + 1), m.slice(i + 2)) : gMsg("ko", "✕", null, m); }
-    function gRHint(fb, it) { var old = fb.querySelector(".gmsg.hi"); if (old) { return; } fb.appendChild(gMsg("hi", "?", GL.hintT + " " + it.h, GL.hintB)); }
+    function gFit() {
+      var q = S[idx]; if (!q || q.type !== "game" || /*LZS{*/q.g === "d" || /*}LZS*/qpanel.hidden) { return; }
+      var big = !!qpanel.style.minHeight, st = qpanel.style, set = function (n, v) { st.setProperty(n, v); }, W = qpanel.clientWidth, calm = document.body.classList.contains("a11y");
+      var wide = !calm && W > 700, u = Math.max(0.8, Math.min(1.5, W / 1180)), one = qpanel.querySelector(".gend"), row = one || qpanel.querySelector(".grow"); if (!row) { return; }
+      qpanel.classList.toggle("gw", wide);
+      set("--gu", wide ? String(Math.round(u * 1000) / 1000) : "1"); set("--gf", "1"); ["--gb", "--gst", "--gd", "--gim", "--gih"].forEach(function (n) { st.removeProperty(n); });
+      var cs = getComputedStyle(qpanel), any = qpanel.querySelector(".gring,.gnc"), fs = getComputedStyle(any || qpanel), cp = gCapOf(fs.fontFamily, fs.fontWeight);
+      set("--gcy", cp.y.toFixed(3)); set("--gch", cp.h.toFixed(3));
+      if (!wide) {
+        var fo = qpanel.querySelector(".gfo"), rg = qpanel.querySelector(".gring"), ig = qpanel.querySelector(".gimg"); if (calm || !rg || !fo) { return; }
+        var sp = getComputedStyle(stage), ah = stage.clientHeight - parseFloat(sp.paddingTop) - parseFloat(sp.paddingBottom), b0 = rg.offsetWidth, bz = b0, hz = 170, pb = st.getPropertyValue("--gpb"), cabe = function () { return qpanel.offsetHeight <= ah; }; set("--gpb", "0px");
+        if (!cabe()) { set("--gf", "0.7"); } while (!cabe() && bz > 230) { bz = Math.max(230, bz - 10); set("--gb", bz + "px"); } while (ig && !cabe() && hz > 90) { hz -= 10; set("--gih", hz + "px"); } while (!cabe() && bz > 190) { bz -= 10; set("--gb", bz + "px"); }
+        if (!cabe()) { set("--gf", "1"); st.removeProperty("--gb"); st.removeProperty("--gih"); if (pb) { set("--gpb", pb); } } return;
+      }
+      var pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom), extra = 0;
+      [].forEach.call(qpanel.children, function (c) { if (c !== row && !c.classList.contains("vh")) { extra += c.offsetHeight + parseFloat(getComputedStyle(c).marginTop || 0); } });
+      var H = (big ? parseFloat(st.minHeight) : Math.max(420, Math.min(stage.clientHeight - 40, W * 9 / 16))) - pad - extra, ring = qpanel.querySelector(".gring"), steps = qpanel.querySelector(".gsteps");
+      if (one) {
+        set("--gb", "0px"); var rest = one.offsetHeight; set("--gb", Math.floor(Math.max(200, Math.min(470 * u, H - rest))) + "px"); return;
+      }
+      if (ring) { var side = ring.parentNode, lg = side.querySelector(".glg"), gap = parseFloat(getComputedStyle(side).rowGap) || 0; set("--gb", Math.floor(Math.max(220, Math.min(side.clientWidth, H - (lg ? lg.offsetHeight + gap : 0)))) + "px"); }
+      if (steps) { var n = steps.children.length, h = Math.min(56 * u, H / n); set("--gst", h.toFixed(2) + "px"); set("--gd", Math.min(40 * u, h * 0.76).toFixed(2) + "px"); }
+      var f = 1, im = qpanel.querySelector(".gimg"), fits = function () { return row.offsetHeight <= H + 1; };
+      while (!fits() && f > 0.76) { f -= 0.04; set("--gf", f.toFixed(2)); }
+      if (!fits() && im) { set("--gim", "64px"); }
+      while (!fits() && f > 0.54) { f -= 0.04; set("--gf", f.toFixed(2)); }
+    }
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function () { gCap = {}; gFit(); }); }
+
+    var gNavOn = false, gNavT = 0;
+    function gPlaying(k) { var q = S[k], g; if (!q || q.type !== "game"/*LZS{*/ || q.g === "d"/*}LZS*/) { return false; } g = gS(k); return q.g === "r" ? g.ph === 0 : g.ph === 1 || g.ph === 2; }
+    function gNav() {
+      var on = gPlaying(idx);
+      if (on !== gNavOn) { gNavOn = on; gNavT = Date.now(); if (!on) { next.classList.remove("gstop"); next.removeAttribute("aria-label"); updateNav(); return; } }
+      if (!on) { return; }
+      next.disabled = false; next.title = ""; next.textContent = GL.fin; next.setAttribute("aria-label", GL.stopA);
+      next.classList.remove("finish", "soft"); next.classList.add("gstop");
+    }
+    function gBar() { return document.body.classList.contains("pv-single") ? "" : " " + gf(GL.barM, { b: gPlaying(idx) ? GL.stopA : idx === lastOfPath() ? L.finish : L.next }); }
+    function gNext(ev) {
+      if (S[idx] && S[idx].type === "game" && Date.now() - gNavT < 600) { return true; }
+      if (!gPlaying(idx)) { return false; }
+      if (!ev || !(ev.detail > 1)) { gStopAsk(idx); }
+      return true;
+    }
+    function gStopAsk(k) { if (S[k].g === "r") { gRStop(k); } else { gCStop(k); } }
+
+    function gStop0() { if (!gA) { return null; } var a = gA; gA = null; clearTimeout(a.t); document.removeEventListener("keydown", a.on, true); document.removeEventListener("pointerdown", a.on, true); return a; }
+    function gSkip() { var a = gStop0(); if (a && idx === a.k) { a.run(); } }
+    function gWait(k, ms, run) {
+      gStop0();
+      var a = { k: k, run: run };
+      a.on = function (ev) {
+        if (ev.type === "keydown") { if (/^(Shift|Control|Alt|AltGraph|Meta|CapsLock)$/.test(ev.key)) { return; } if ((ev.key === "Enter" || ev.key === " ") && qpanel.contains(document.activeElement)) { ev.preventDefault(); } }
+        gSkip();
+        if (ev.type === "pointerdown" && qpanel.contains(document.activeElement)) { var f = document.activeElement; setTimeout(function () { if (document.contains(f) && (!document.activeElement || document.activeElement === document.body)) { gFocus(f); } }, 0); }
+      };
+      a.t = setTimeout(gSkip, ms); gA = a;
+      document.addEventListener("keydown", a.on, true); document.addEventListener("pointerdown", a.on, true);
+    }
+    function gAni(n, fr, ms, delay, ease, it) { if (n && n.animate) { try { return n.animate(fr, { duration: ms, delay: delay || 0, easing: ease || "ease-out", iterations: it || 1, fill: "backwards" }); } catch (e) {  } } return null; }
+    var G_POP = [{ transform: "scale(0)", opacity: 0 }, { transform: "scale(1.15)", opacity: 1, offset: 0.7 }, { transform: "scale(1)", opacity: 1 }];
+    function gBump(n, delay) { gAni(n, [{ transform: "scale(.6)", opacity: 0.2 }, { transform: "scale(1.5)", opacity: 1, offset: 0.4 }, { transform: "none", opacity: 1 }], 350, delay); }
+    function gSlide(n, delay) { gAni(n, [{ transform: "translateY(14px)", opacity: 0 }, { transform: "none", opacity: 1 }], 350, delay); }
+    function gSpark(box, x, y, d, n) {
+      var w = el("i", "gfx w"); w.setAttribute("aria-hidden", "true"); w.style.width = w.style.height = d + "px"; w.style.left = (x - d / 2) + "px"; w.style.top = (y - d / 2) + "px"; box.appendChild(w);
+      gAni(w, [{ transform: "scale(.7)", opacity: 0.9 }, { transform: "scale(2.2)", opacity: 0 }], 750);
+      for (var j = 0; j < n; j++) {
+        var s = el("i", "gfx"), a = 2 * Math.PI * j / n + 0.2, r = d * (j % 2 ? 1 : 0.8); s.setAttribute("aria-hidden", "true");
+        s.style.cssText = ""; s.style.width = s.style.height = "10px"; s.style.left = (x - 5) + "px"; s.style.top = (y - 5) + "px"; s.style.borderRadius = j % 2 ? "50%" : "3px"; s.style.background = j % 2 ? "var(--accent)" : "var(--g-tx)"; box.appendChild(s);
+        gAni(s, [{ transform: "translate(0,0) scale(.6)", opacity: 1 }, { transform: "translate(" + (r * Math.cos(a)).toFixed(0) + "px," + (r * Math.sin(a)).toFixed(0) + "px) scale(1)", opacity: 1, offset: 0.6 }, { transform: "translate(" + (r * 1.2 * Math.cos(a)).toFixed(0) + "px," + (r * 1.2 * Math.sin(a)).toFixed(0) + "px) scale(0)", opacity: 0 }], 900);
+      }
+    }
+    function gParty() {
+      var W = qpanel.clientWidth, H = qpanel.clientHeight, col = ["var(--accent)", "var(--g-tx)", "var(--g-ko)"];
+      for (var j = 0; j < 14; j++) {
+        var s = el("i", "gfx"), x = W * (0.12 + 0.76 * ((j * 37) % 14) / 13), dx = (j % 2 ? 1 : -1) * (12 + j * 2); s.setAttribute("aria-hidden", "true");
+        s.style.width = "9px"; s.style.height = j % 3 ? "14px" : "9px"; s.style.borderRadius = j % 3 ? "2px" : "50%"; s.style.left = x + "px"; s.style.top = "0"; s.style.background = col[j % 3]; qpanel.appendChild(s);
+        gAni(s, [{ transform: "translate(0,-20px) rotate(0)", opacity: 0 }, { transform: "translate(" + dx / 2 + "px," + H * 0.2 + "px) rotate(120deg)", opacity: 1, offset: 0.2 }, { transform: "translate(" + dx + "px," + H * 0.8 + "px) rotate(400deg)", opacity: 0 }], 1900, 900 + j * 60, "ease-in");
+      }
+    }
+    function gCountUp(n, to, fmt) { var j = 0, N3 = 9; if (to < 1) { return; } (function step() { if (!document.contains(n)) { return; } j++; n.textContent = fmt(j >= N3 ? to : Math.floor(to * j / N3)); if (j < N3) { setTimeout(step, 120); } else { gBump(n.parentNode); } })(); }
+    function gEnter(k, q, fx) {
+      var A = function (s) { return [].slice.call(qpanel.querySelectorAll(s)); }, n = 0;
+      if (fx.t === "in") { A(".gz").forEach(function (z, j) { gAni(z, G_POP, 420, j * 22); }); n = A(".gst").length; A(".gst").forEach(function (z, j) { gAni(z, G_POP, 420, (n - 1 - j) * 40); }); gAni(qpanel.querySelector(".gmark") || qpanel.querySelector(".gcur"), [{ opacity: 0 }, { opacity: 1 }], 300, 900); }
+      if (fx.t === "go" || fx.t === "up" || fx.t === "q") { A(".gkk,.gdef,.gimg,.ghub,.gopt").forEach(function (z, j) { if (fx.t !== "up") { if (z.className === "ghub") { gAni(z.firstChild, [{ transform: "translateY(14px)", opacity: 0 }, { transform: "none", opacity: 1 }], 350, 150); } else { gSlide(z, 60 + (z.className === "gopt" ? j * 40 : 0)); } } }); }
+      if (fx.t === "go") {
+        var mk = qpanel.querySelector(".gmark"), lz = qpanel.querySelector(".gzl"), a = gAng(q, fx.from), b = gAng(q, gS(k).cur); if (b < a) { b += 360; }
+        gAni(mk, [{ transform: "rotate(" + a + "deg)" }, { transform: "rotate(" + b + "deg)" }], 600, 0, "cubic-bezier(.5,0,.2,1)"); gAni(lz, [{ opacity: 0 }, { opacity: 1 }], 200, 450);
+      }
+      if (fx.t === "up") {
+        var c = qpanel.querySelector(".gcur"), st = parseFloat(qpanel.style.getPropertyValue("--gst")) || 0, fl = qpanel.querySelector(".gfil"), opt = qpanel.querySelector(".gopt.ok");
+        gAni(opt, [{ transform: "scale(1)" }, { transform: "scale(1.035)", offset: 0.4 }, { transform: "none" }], 350);
+        if (st && c) { gAni(c, [{ transform: "translateY(" + st * (gCCur(q, gS(k)) - fx.n) + "px)" }, { transform: "none" }], 600, 200, "cubic-bezier(.5,0,.2,1)"); }
+        if (fl && fx.f != null) { gAni(fl, [{ transform: "scaleY(" + fx.f + ")" }, { transform: fl.style.transform }], 600, 200); }
+        var sec = qpanel.querySelector(".gsec"); if (sec) { gAni(sec, [{ transform: "scale(.8)", opacity: 0 }, { transform: "scale(1.06)", opacity: 1, offset: 0.6 }, { transform: "none", opacity: 1 }], 450, 450); }
+      }
+      if (fx.t === "end") {
+        var big = qpanel.querySelector(".gcount"); if (big) { gCountUp(big, +big.getAttribute("data-n"), big.getAttribute("data-f") ? gnum : String); }
+        A(".gz").forEach(function (z, j) { gAni(z, [{ transform: "none" }, { transform: "scale(1.28)", offset: 0.4 }, { transform: "none" }], 450, 1200 + j * 30); });
+        A(".gst").forEach(function (z, j, all) { gAni(z, [{ transform: "none" }, { transform: "translateX(6px)", offset: 0.4 }, { transform: "none" }], 400, 1200 + (all.length - 1 - j) * 45); });
+        if (fx.ok) { gParty(); }
+      }
+      if (fx.t === "half") { A(".gopt.off>*").forEach(function (z) { gAni(z, [{ visibility: "visible", transform: "none", opacity: 1 }, { visibility: "visible", transform: "scale(.92)", opacity: 0 }], 450); }); }
+    }
+    function gWell(k) { var h = gHits(k), t = gTotal(k); return h * 2 > t || (S[k].gr === 1 && Math.floor(h * 100 / t + 1e-9) >= S[k].gp); }
+
+    function gAng(q, j) { return 360 * GL.ab.indexOf(q.it[j].l) / GL.ab.length; }
+    function gRosco(k, q, h) {
+      var g = gS(k), N2 = q.it.length;
+      if (g.ph === 1 || (g.ph === 0 && "ox".indexOf(g.st.charAt(g.cur)) >= 0)) { var n0 = gRNext(g); if (n0 < 0) { g.ph = 2; gFinish(k); } else { if (g.st.charAt(n0) === "p") { gSet(g, n0, "."); } g.cur = n0; g.ph = 0; g.u = 0; g.hs = 0; } }
+      var ok = gCount(g.st, "o"), ko = gCount(g.st, "x"), left = gCount(g.st, ".p");
+      var ring = el("div", "gring"), AB = GL.ab.split(""), byL = {}; ring.setAttribute("aria-hidden", "true"); q.it.forEach(function (x, j) { byL[x.l] = j; });
+      AB.forEach(function (l, j) {
+        var a = -Math.PI / 2 + j * 2 * Math.PI / AB.length, ix = byL[l], act = g.ph === 0 && ix === g.cur, d = el("span", "gz " + (ix == null ? "no" : { o: "ok", x: "ko" }[g.st.charAt(ix)] || "pe") + (act ? " act" : ""));
+        d.appendChild(gMid(l)); d.style.left = (50 + 44.2 * Math.cos(a)).toFixed(2) + "%"; d.style.top = (50 + 44.2 * Math.sin(a)).toFixed(2) + "%"; ring.appendChild(d);
+        if (act) { var z = el("span", "gzl"); z.appendChild(gMid(l)); z.style.left = d.style.left; z.style.top = d.style.top; ring.appendChild(z); var mk = el("span", "gmark"); mk.appendChild(el("i")); mk.style.transform = "rotate(" + gAng(q, g.cur).toFixed(2) + "deg)"; ring.appendChild(mk); }
+      });
+      var hub = el("div", "ghub"); ring.appendChild(hub);
+      if (g.ph === 2) { gREnd(k, q, g, ring, hub, ok); return; }
+      hub.appendChild(gMid(g.ph === 3 ? String(N2) : q.it[g.cur].l)); hub.appendChild(el("p", null, g.ph === 3 ? (N2 === 1 ? GL.let1 : GL.letN) : gf(GL.ltc, { n: g.cur + 1, t: N2 })));
+      var row = el("div", "grow" + (g.ph === 3 ? " gi0" : "")), tx = el("div", "gtx");
+      if (g.ph === 3) {
+        h.className = "gti"; h.textContent = q.title || h.textContent; tx.appendChild(h);
+        tx.appendChild(el("p", "gin", gf(N2 === 1 ? GL.intro1 : GL.intro, { t: N2 }))); tx.appendChild(el("p", "gno", GL.noTime + " " + (q.gr === 1 ? GL.counts : GL.nog)));
+        var ac = el("div", "qactions"); ac.appendChild(gBtn("gstart", GL.start, function () { g.ph = 0; gRepaint(k); announce(gRLt(q, g) + gBar()); })); tx.appendChild(ac);
+      } else { gRPlay(k, q, g, tx); }
+      row.appendChild(tx);
+      var side = el("div", "gside"); side.appendChild(ring);
+      var lg = el("ul", "glg"); [["ok", ok, GL.okN1, GL.okN], ["ko", ko, GL.koN1, GL.koN], ["pe", left, GL.leftN1, GL.leftN]].forEach(function (c) { var li = el("li"), dt = el("i", "gdot " + c[0]), sp = el("span"); dt.setAttribute("aria-hidden", "true"); li.appendChild(dt); sp.appendChild(el("b", null, String(c[1]))); sp.appendChild(document.createTextNode(" ")); sp.appendChild(el("span", null, c[1] === 1 ? c[2] : c[3])); li.appendChild(sp); lg.appendChild(li); });
+      side.appendChild(lg); side.appendChild(gRList(q, g)); row.appendChild(side); qpanel.appendChild(row);
+    }
+    function gRList(q, g) {
+      var sl = el("ul", "vh"); sl.setAttribute("aria-label", GL.list);
+      q.it.forEach(function (x, j) { var c = g.st.charAt(j); sl.appendChild(el("li", null, gColon(x.l, g.ph === 0 && j === g.cur ? GL.sn[3] : c === "o" ? GL.sn[0] : c === "x" ? GL.sn[1] : GL.sn[2]))); });
+      return sl;
+    }
+    function gRLt(q, g) { return (gCount(g.st, ".p") === 1 && q.it.length > 1 ? GL.last + ". " : "") + gf(GL.lt, { l: q.it[g.cur].l, n: g.cur + 1, t: q.it.length }); }
+    function gWord(a) { a = String(a); return a.charAt(0).toUpperCase() + a.slice(1); }
+    function gRLast(q, g) {
+      var m = g.lm; if (!m) { return null; }
+      var x = q.it[m[0]], an = g.an && g.an[m[0]];
+      if (m[1] === "o") { return gSay("ok", x.l + " · " + GL.okB, gWord(x.a) + "."); }
+      if (m[1] === "x") { return gSay("ko", x.l + " · " + gf(GL.koB, { a: gWord(x.a) }), typeof an === "string" ? gf(GL.yAns, { a: an }) : ""); }
+      return gSay("ps", x.l + " · " + GL.psM, GL.psC);
+    }
+    function gRPlay(k, q, g, tx) {
+      var it = q.it[g.cur];
+      if (it.img) { tx.classList.add("gpi"); var fg = el("div", "gimg"); fg.appendChild(gPic(it.img)); tx.appendChild(fg); }
+      var kk = el("p", "gkk"); kk.appendChild(document.createTextNode((it.c ? GL.ct : GL.st) + " ")); kk.appendChild(el("b", null, it.l)); tx.appendChild(kk);
+      var df = el("p", "gdef", it.d); df.id = "gdef-" + k; kk.id = "gkk-" + k; tx.appendChild(df);
+      var fo = el("form", "gfo"), lb = el("label", "glb", GL.ans), inp = el("input", "ginp"), ms = el("div", "gms"); fo.setAttribute("novalidate", ""); inp.id = "ginp-" + k; ms.id = "gms-" + k; lb.htmlFor = inp.id;
+      inp.type = "text"; inp.autocomplete = "off"; inp.spellcheck = false; inp.setAttribute("autocapitalize", "off"); inp.maxLength = 80; inp.setAttribute("aria-describedby", kk.id + " " + df.id);
+      inp.addEventListener("input", function () { if (inp.getAttribute("aria-invalid")) { inp.removeAttribute("aria-invalid"); inp.setAttribute("aria-describedby", kk.id + " " + df.id); var e = ms.querySelector(".em"); if (e) { ms.removeChild(e); } } });
+      var rw = el("div", "qactions"), sb = el("button", "qbtn", GL.send); sb.type = "submit"; rw.appendChild(sb); rw.appendChild(gBtn("ghost gpass", GL.pass, function () { gRPass(k); }));
+      if (it.h) { var hb = gBtn("ghost ghint", GL.hint, function () { g.hs = 1; save(); hb.disabled = true; ms.appendChild(gSay("hi", GL.hintT, it.h)); gFit(); gFocus(inp); announce(GL.hintT + " " + it.h + " " + GL.hintB); }); hb.disabled = !!g.hs; rw.appendChild(hb); }
+      fo.appendChild(lb); fo.appendChild(inp); fo.appendChild(rw); fo.appendChild(ms);
+      if (g.u > 0) { ms.appendChild(gRTry(q, g)); } else { var lm = gRLast(q, g); if (lm) { ms.appendChild(lm); } }
+      if (g.hs && it.h) { ms.appendChild(gSay("hi", GL.hintT, it.h)); }
+      fo.addEventListener("submit", function (ev) { ev.preventDefault(); gRSend(k, inp.value, inp, ms); });
+      tx.appendChild(fo);
+    }
+    function gRTry(q, g) { var m = q.tr - g.u === 1 ? GL.try1 : gf(GL.tryN, { n: q.tr - g.u }), i = m.indexOf(". "); return gSay("tr", i > 0 ? m.slice(0, i + 1) : m, i > 0 ? m.slice(i + 2) : ""); }
     function gRNext(g) {
       for (var j = g.cur + 1; j < g.st.length; j++) { if (g.st.charAt(j) === ".") { return j; } }
       for (var j2 = 0; j2 < g.st.length; j2++) { var c = g.st.charAt(j2); if (c === "." || c === "p") { return j2; } }
       return -1;
     }
     function gSet(g, j, c) { g.st = g.st.slice(0, j) + c + g.st.slice(j + 1); }
-    function gRSend(k, val, inp, fb, er) {
-      var q = S[k], g = gS(k), it = q.it[g.cur];
+    function gShake(inp) { if (!gcalm()) { gAni(inp, [{ transform: "none" }, { transform: "translateX(-7px)" }, { transform: "translateX(6px)" }, { transform: "translateX(-4px)" }, { transform: "none" }], 340, 0, "linear"); } }
+    function gRSend(k, val, inp, ms) {
+      var q = S[k], g = gS(k), it = q.it[g.cur], was = g.cur;
       if (!gnorm(val)) {
-        er.textContent = ""; var ei = el("span", "gerri", "!"); ei.setAttribute("aria-hidden", "true"); er.appendChild(ei); er.appendChild(el("span", null, GL.empty)); er.hidden = false;
-        inp.setAttribute("aria-invalid", "true"); inp.setAttribute("aria-describedby", inp.getAttribute("aria-describedby").split(" ")[0] + " " + er.id);
+        if (!ms.querySelector(".em")) { ms.insertBefore(gSay("em", "", GL.empty), ms.firstChild); gFit(); }
+        inp.setAttribute("aria-invalid", "true"); inp.setAttribute("aria-describedby", "gkk-" + k + " gdef-" + k + " " + ms.id);
         announce(GL.empty); gFocus(inp); return;
       }
-      if (grOk(it, val, q.ty === 1)) { gSet(g, g.cur, "o"); g.ph = 1; g.u = 0; g.hs = 0; var lf = gCount(g.st, ".p"); gRepaint(k); announce(gf(GL.okM, { a: it.a }) + " " + (lf ? (lf === 1 ? GL.left1 : gf(GL.left, { n: lf })) : GL.left0)); return; }
-      g.u++;
-      if (g.u < q.tr) {
-        save(); var m = q.tr - g.u === 1 ? GL.try1 : gf(GL.tryN, { n: q.tr - g.u });
-        [].slice.call(fb.querySelectorAll(".gmsg.ko")).forEach(function (x) { x.parentNode.removeChild(x); });
-        fb.insertBefore(gKo(m), fb.firstChild); announce(m); inp.select(); gFocus(inp); return;
-      }
-      if (!g.an) { g.an = q.it.map(function () { return null; }); }
-      var typed = String(val).replace(/\s+/g, " ").trim().slice(0, 30); g.an[g.cur] = typed;
-      gSet(g, g.cur, "x"); g.ph = 1; g.u = 0; g.hs = 0; gRepaint(k); announce(gf(GL.koM, { a: it.a }) + " " + gf(GL.yAns, { a: typed }));
+      var right = grOk(it, val, q.ty === 1), say;
+      if (!right) {
+        g.u++; gShake(inp);
+        if (g.u < q.tr) {
+          save(); var m = gRTry(q, g); [].slice.call(ms.querySelectorAll(".tr,.ok,.ko,.ps,.em")).forEach(function (x) { ms.removeChild(x); });
+          ms.insertBefore(m, ms.firstChild); gFit(); announce(m.textContent); inp.select(); gFocus(inp); return;
+        }
+        if (!g.an) { g.an = q.it.map(function () { return null; }); }
+        g.an[was] = String(val).replace(/\s+/g, " ").trim().slice(0, 30); say = gf(GL.koM, { a: it.a }) + " " + gf(GL.yAns, { a: g.an[was] });
+      } else { say = gf(GL.okM, { a: it.a }); }
+      gSet(g, was, right ? "o" : "x"); g.lm = [was, right ? "o" : "x"];
+      var end = gRStep(k), well = end && gWell(k); save();
+      announce(say + " " + (end ? gREndSay(k) + gBar() : gRLt(q, g)));
+      if (gcalm()) { gRepaint(k, end); return; }
+      ms.textContent = ""; ms.appendChild(gRLast(q, g)); gSlide(ms.firstChild); gFit();
+      var lis = qpanel.querySelectorAll(".glg li"), cnt = [gCount(g.st, "o"), gCount(g.st, "x"), gCount(g.st, ".p")], wd = [[GL.okN1, GL.okN], [GL.koN1, GL.koN], [GL.leftN1, GL.leftN]];
+      [right ? 0 : 1, 2].forEach(function (j) { var b = lis[j].querySelector("b"); b.textContent = String(cnt[j]); b.parentNode.lastChild.textContent = wd[j][cnt[j] === 1 ? 0 : 1]; gBump(b, 250); });
+      if (right) { var rg = qpanel.querySelector(".gring"), z = rg.querySelector(".gz.act"), d = z.offsetWidth * 1.4; gSpark(rg, z.offsetLeft + z.offsetWidth / 2, z.offsetTop + z.offsetHeight / 2, d, 6); }
+      gWait(k, right ? 1000 : 1300, function () { gFx = end ? { t: "end", ok: well } : { t: "go", from: was }; gRepaint(k, end); });
     }
     function gRPass(k) {
-      var q = S[k], g = gS(k), it = q.it[g.cur], was = g.cur; gSet(g, g.cur, "p"); g.u = 0; g.hs = 0;
-      var n = gRNext(g); if (g.st.charAt(n) === "p") { gSet(g, n, "."); }
-      g.cur = n; g.ph = 0; gRepaint(k);
-      var lt = gf(GL.lt, { l: q.it[n].l, n: n + 1, t: q.it.length }), lf = gCount(g.st, ".p");
-      announce((n === was ? "" : GL.psM + " " + gf(GL.psB, { l: it.l }) + " ") + (lf === 1 ? GL.last + ". " : "") + lt);
+      var q = S[k], g = gS(k), it = q.it[g.cur], was = g.cur; gSet(g, was, "p"); gRStep(k); g.lm = g.cur === was ? null : [was, "p"];
+      gFx = g.cur === was ? null : { t: "go", from: was }; gRepaint(k);
+      announce((g.cur === was ? "" : GL.psM + " " + gf(GL.psB, { l: it.l }) + " ") + gRLt(q, g));
     }
-    function gRGo(k) {
-      var g = gS(k), n = gRNext(g);
-      if (n < 0) { g.ph = 2; gFinish(k); gRepaint(k, true); return; }
+    function gRStep(k) {
+      var g = gS(k), n = gRNext(g); g.u = 0; g.hs = 0;
+      if (n < 0) { g.ph = 2; gFinish(k); return true; }
       if (g.st.charAt(n) === "p") { gSet(g, n, "."); }
-      g.cur = n; g.ph = 0; g.u = 0; g.hs = 0; gRepaint(k);
-      var q = S[k]; announce((gCount(g.st, ".p") === 1 ? GL.last + ". " : "") + gf(GL.lt, { l: q.it[n].l, n: n + 1, t: q.it.length }));
+      g.cur = n; g.ph = 0; return false;
     }
+    function gREndSay(k) { var h = gHits(k), t = gTotal(k); return GL.endT + ". " + gf(h === 1 ? GL.endL1 : GL.endL, { h: h, t: t }); }
     function gRStop(k) {
       var g = gS(k), left = gCount(g.st, ".p");
-      var end = function () { if (!g.an) { g.an = S[k].it.map(function () { return null; }); } for (var j = 0; j < g.st.length; j++) { var c = g.st.charAt(j); if (c === "." || c === "p") { gSet(g, j, "x"); g.an[j] = 0; } } g.ph = 2; gFinish(k); gRepaint(k, true); };
-      if (!left) { end(); return; }
-      askDialog(GL.stopT, left === 1 ? GL.stopB1 : gf(GL.stopB, { n: left }), [{ label: GL.keep, main: true, focus: true }, { label: GL.stop, run: end }], null);
+      askDialog(GL.stopT, left === 1 ? GL.stopB1 : gf(GL.stopB, { n: left }), [{ label: GL.keep, main: true, focus: true }, { label: GL.stop, run: function () {
+        if (!g.an) { g.an = S[k].it.map(function () { return null; }); }
+        for (var j = 0; j < g.st.length; j++) { var c = g.st.charAt(j); if (c === "." || c === "p") { gSet(g, j, "x"); g.an[j] = 0; } }
+        g.ph = 2; gFinish(k); gFx = { t: "end", ok: gWell(k) }; gRepaint(k, true); announce(gREndSay(k) + gBar());
+      } }], null);
     }
-    function gREnd(k, q, g, card) {
-      var ok = gCount(g.st, "o"), miss = [];
-      q.it.forEach(function (x, j) { if (g.st.charAt(j) !== "o") { miss.push(j); } });
-      var b = el("div", "gcb gend"), h3 = el("h3", "gendt", GL.endT); h3.tabIndex = -1; b.appendChild(h3);
-      var p = el("p", "gendl"); p.appendChild(el("b", null, gf(ok === 1 ? GL.endL1 : GL.endL, { h: ok, t: q.it.length }))); b.appendChild(p);
-      if (miss.length) {
-        var rv = el("div", "grev"); rv.appendChild(el("p", "grevt", GL.toRev)); var ul = el("ul");
-        miss.forEach(function (j) {
-          var x = q.it[j], an = g.an && g.an[j], li = el("li"), w = String(x.a);
-          li.appendChild(el("b", null, x.l + " · " + w.charAt(0).toUpperCase() + w.slice(1) + "."));
-          if (an === 0) { li.appendChild(document.createTextNode(" " + GL.noAns + ".")); } else if (typeof an === "string") { li.appendChild(document.createTextNode(" " + gf(GL.yAns, { a: an }))); }
-          ul.appendChild(li);
-        });
-        rv.appendChild(ul); b.appendChild(rv);
-      }
-      b.appendChild(el("p", "gnote", q.gr === 1 && gres[k] ? gf(GL.kept, { h: gres[k][0], t: gres[k][1] }) : q.gr === 1 ? "" : GL.practice));
-      var acts = el("div", "gacts gendb");
-      if (miss.length) { acts.appendChild(gBtn("gmain", miss.length === 1 ? GL.revB1 : GL.revB, function () { miss.forEach(function (j) { gSet(g, j, "."); if (g.an) { g.an[j] = null; } }); g.cur = miss[0]; g.ph = 0; g.u = 0; g.hs = 0; g.rv = 1; gRepaint(k); announce(gf(GL.lt, { l: q.it[g.cur].l, n: g.cur + 1, t: q.it.length })); })); }
-      acts.appendChild(gBtn((miss.length ? "gsec" : "gmain") + " gagain", GL.again, function () { gst[k] = gNew(q); gRepaint(k); announce(gf(GL.lt, { l: q.it[0].l, n: 1, t: q.it.length })); }));
-      b.appendChild(acts); card.appendChild(b);
+    function gREnd(k, q, g, ring, hub, ok) {
+      var N2 = q.it.length, miss = []; q.it.forEach(function (x, j) { if (g.st.charAt(j) !== "o") { miss.push(j); } });
+      var b = gMid(String(ok)), n = b.firstChild; n.className = "gcount"; n.setAttribute("data-n", String(ok)); hub.appendChild(b); hub.appendChild(el("p", null, N2 === 1 ? GL.ofW1 : gf(GL.ofW, { t: N2 })));
+      var t = el("h3", "gendt"), m = miss.length; t.tabIndex = -1; t.appendChild(el("span", "vh", gREndSay(k) + " ")); t.appendChild(el("b", null, gWell(k) ? GL.endG : GL.endN)); t.appendChild(document.createTextNode(" " + (!m ? GL.miss0 : m === 1 ? GL.miss1 : gf(GL.missN, { n: m }))));
+      var acts = el("div", "qactions");
+      var go = function (st) { return function () { gst[k] = st(); gIn[k] = 1; gRepaint(k); announce(gRLt(q, gS(k)) + gBar()); }; };
+      if (m) { acts.appendChild(gBtn("grevw", m === 1 ? GL.revB1 : gf(GL.revB, { n: m }), go(function () { miss.forEach(function (j) { gSet(g, j, "."); if (g.an) { g.an[j] = null; } }); g.cur = miss[0]; g.ph = 0; g.u = 0; g.hs = 0; g.rv = 1; g.lm = null; return g; }))); }
+      acts.appendChild(gBtn((m ? "ghost " : "") + "gre", GL.again, go(function () { var x = gNew(q); x.ph = 0; return x; })));
+      var note = el("p", "gno", q.gr === 1 && gres[k] ? gf(GL.kept, { h: gres[k][0], t: gres[k][1] }) : q.gr === 1 ? GL.counts : GL.nog);
+      if (g.sa && m) {
+        var row = el("div", "grow"), tx = el("div", "gtx"), side = el("div", "gside"); tx.appendChild(t); t.style.marginBottom = "14px"; tx.appendChild(gRAns(k, q, g, miss)); tx.appendChild(acts); note.style.marginTop = "12px"; tx.appendChild(note);
+        row.appendChild(tx); side.appendChild(ring); side.appendChild(gRList(q, g)); row.appendChild(side); ring.parentNode.className = "gside gendr"; qpanel.appendChild(row);
+      } else { var e = el("div", "gend gendr"); [ring, t, acts, note, gRList(q, g)].forEach(function (x) { e.appendChild(x); }); qpanel.appendChild(e); }
+      if (m) { acts.appendChild(gSeeA(k, g)); }
     }
-    function gRepaint(k, end) {
-      save(); renderGame(k);
-      var f = qpanel.querySelector(end ? ".gendt" : ".ginp") || qpanel.querySelector(".gcard[data-f] .gmain") || qpanel.querySelector(".gendt");
-      gFocus(f);
+    function gRAns(k, q, g, miss) {
+      var d = el("div", "gans"), ul = el("ul", "glist"); d.id = "gans-" + k; d.appendChild(el("p", "gh4", GL.toRev));
+      miss.forEach(function (j) { var x = q.it[j], an = g.an && g.an[j], li = el("li"); li.appendChild(el("b", null, x.l + " · " + gWord(x.a) + ".")); if (an === 0) { li.appendChild(el("span", null, " " + GL.noAns + ".")); } else if (typeof an === "string") { li.appendChild(el("span", null, " " + gf(GL.yAns, { a: an }))); } ul.appendChild(li); });
+      d.appendChild(ul); return d;
+    }
+    function gSeeA(k, g) {
+      var b = gBtn("ghost gsee", g.sa ? GL.hideA : GL.seeA, function () { g.sa = g.sa ? 0 : 1; renderGame(k); if (g.sa) { gTop(qpanel.querySelector(".gans")); } else { gFocus(qpanel.querySelector(".gsee")); } });
+      b.setAttribute("aria-expanded", g.sa ? "true" : "false"); if (g.sa) { b.setAttribute("aria-controls", "gans-" + k); } return b;
+    }
+    function gTop(d) {
+      d.tabIndex = -1; d.setAttribute("role", "group"); d.setAttribute("aria-label", S[idx].g === "r" ? GL.toRev : GL.seeA); try { d.focus({ preventScroll: true }); } catch (e) { d.focus(); }
+      var sc = getComputedStyle(stage).overflowY === "visible" ? document.scrollingElement : stage, vt = sc === stage ? stage.getBoundingClientRect().top : Math.max(0, $("bar").getBoundingClientRect().bottom), vh = sc === stage ? stage.clientHeight : window.innerHeight - vt, r = d.getBoundingClientRect();
+      if (r.top < vt + 8 || r.bottom > vt + vh) { sc.scrollTop += r.top - vt - 16; }
+    }
+    function gRepaint(k, end) { var f = gInside(); save(); renderGame(k); if (f) { gFocus(qpanel.querySelector(end ? ".gendt" : ".ginp") || qpanel.querySelector(".gendt")); } }
+    function gSee() {
+      if (qpanel.classList.contains("gw")) { return; }
+      var sc = getComputedStyle(stage).overflowY === "visible" ? document.scrollingElement : stage, R = function (n) { return n.getBoundingClientRect(); }, vt = sc === stage ? R(stage).top : 0, vh = sc === stage ? stage.clientHeight : window.innerHeight;
+      var all = [].slice.call(qpanel.querySelectorAll(".gfo>.qactions,.gtx>.qactions,.gms,.gend>.qactions")).filter(function (n) { return n.offsetHeight; }); if (!all.length) { return; }
+      var bot = Math.max.apply(null, all.map(function (n) { return R(n).bottom; })), tops = [qpanel].concat([].slice.call(qpanel.querySelectorAll(".gimg,.gkk"))).map(function (n) { return R(n).top; }), t = tops.filter(function (y) { return bot - y <= vh - 16; })[0];
+      var d = (t == null ? tops[tops.length - 1] : t) - vt - 8, falta = d - (sc.scrollHeight - sc.clientHeight - sc.scrollTop);
+      if (d > 0 && falta > 0 && !document.body.classList.contains("a11y")) { qpanel.style.setProperty("--gpb", Math.ceil(falta + (parseFloat(qpanel.style.getPropertyValue("--gpb")) || 0)) + "px"); }
+      sc.scrollTop += d;
     }
 
-    function gConc(k, q) {
-      var g = gS(k), L = q.lv.length, P = gPts(L), SF = q.sf || [];
-      var mk = el("div", "gmk");
-      if (g.ph > 0 && g.ph < 3) {
-        mk.appendChild(gChip(String(g.lv + 1), gf(GL.lvlN, { n: g.lv + 1, t: L }), "lv"));
-        if (SF.length) { mk.appendChild(gChip("◆", gf(GL.secd, { p: gnum(g.sec) }), "sf")); }
-        mk.appendChild(gChip("✓", gCount(g.res, "o") === 1 ? GL.hits1 : gf(GL.hits, { n: gCount(g.res, "o") }), "ht"));
-        if (q.gr !== 1 && q.pq === 1 && g.ph === 1 && g.pts > 0) { mk.appendChild(gBtn("gfin", gf(GL.quitB, { p: gnum(g.pts) }), function () { gCQuit(k); })); }
-      }
-      qpanel.appendChild(mk);
-      var row = el("div", "grow"), card = el("div", "gcard");
-      row.appendChild(card);
-      if (g.ph === 0) { gCIntro(k, q, g, card); }
-      else if (g.ph === 3) { gCEnd(k, q, g, card); }
-      else { gCPlay(k, q, g, card); }
-      var side = el("div", "gside");
-      var cur = g.ph === 3 ? gCount(g.res, "ox") : g.ph === 0 ? -1 : g.lv;
-      side.appendChild(gLadder(q, g, cur));
-      row.appendChild(side);
-      qpanel.appendChild(row);
+    function gCState(g, L, n) {
+      var c = g.res.charAt(n); return c === "o" ? "ok" : c === "x" ? "ko" : "pe";
     }
-    function gChip(ic, t, cls) { var s = el("span", "gchip " + cls), i = el("i", null, ic); i.setAttribute("aria-hidden", "true"); s.appendChild(i); s.appendChild(document.createTextNode(t)); return s; }
-    function gLadder(q, g, cur) {
-      var L = q.lv.length, P = gPts(L), SF = q.sf || [], box = el("div", "glad");
-      var mb = el("div", "gbars"); mb.setAttribute("aria-hidden", "true");
-      for (var n = 1; n <= L; n++) { var bar = el("span", "gbar" + (n - 1 === cur ? " cur" : n - 1 < cur ? " dn" : "") + (SF.indexOf(n) >= 0 ? " sg" : ""), String(n)); bar.style.height = (34 + n * (40 / L)) + "%"; mb.appendChild(bar); }
-      box.appendChild(mb);
-      var tg = el("button", "gb gsec gltog", GL.seeL); tg.type = "button"; tg.setAttribute("aria-expanded", "false");
-      var ul = el("ol", "grungs"); ul.setAttribute("aria-label", GL.ladder); ul.id = "grungs-" + Math.random().toString(36).slice(2, 8); tg.setAttribute("aria-controls", ul.id);
-      tg.addEventListener("click", function () { var o = !box.classList.contains("open"); box.classList.toggle("open", o); tg.setAttribute("aria-expanded", o ? "true" : "false"); tg.textContent = o ? GL.hideL : GL.seeL; });
-      box.appendChild(tg);
-      for (var m = L; m >= 1; m--) {
-        var li = el("li", "grung" + (m - 1 === cur ? " cur" : m - 1 < cur ? " dn" : "") + (SF.indexOf(m) >= 0 ? " sg" : "") + (m === L ? " top" : ""));
-        li.style.setProperty("--w", (62 + (m - 1) * (38 / Math.max(1, L - 1))).toFixed(1) + "%");
-        var nn = el("span", "grn", String(m)); li.appendChild(nn);
-        var tag = m - 1 === cur ? GL.here : SF.indexOf(m) >= 0 ? GL.safe : m === L ? GL.top : "";
-        var tgs = el("span", "grt", tag); li.appendChild(tgs);
-        li.appendChild(el("span", "grp", gnum(P[m - 1])));
-        var sr = [GL.lvl + " " + m]; if (SF.indexOf(m) >= 0) { sr.push(GL.safe.toLowerCase()); } if (m === L) { sr.push(GL.top.toLowerCase()); } if (m - 1 < cur) { sr.push(GL.rungDone); } if (m - 1 === cur) { sr.push(GL.rungHere); } sr.push(gnum(P[m - 1]) + " " + GL.pts);
-        li.setAttribute("aria-label", sr.join(", "));
-        ul.appendChild(li);
-      }
-      box.appendChild(ul);
-      return box;
+    function gCCur(q, g) {
+      if (g.ph === 0 || g.ph === 3) { return -1; }
+      if (g.ph === 2) { return g.lv + 1 >= q.lv.length || (q.of === "e" && g.res.charAt(g.lv) === "x") ? -1 : g.lv + 1; }
+      return g.lv;
     }
-    function gCIntro(k, q, g, card) {
-      var b = el("div", "gcb gintro"), h3 = el("h3", "gendt", q.title || ""); b.appendChild(h3);
+    function gConc(k, q, h) {
+      var g = gS(k), row = el("div", "grow" + (g.ph === 0 ? " gi0" : "")), tx = el("div", "gtx");
+      if (g.ph === 0) { gCIntro(k, q, g, tx, h); } else if (g.ph === 3) { gCEnd(k, q, g, tx); } else { gCPlay(k, q, g, tx); }
+      row.appendChild(tx); row.appendChild(gPath(q, g)); qpanel.appendChild(row);
+    }
+    function gPath(q, g) {
+      var L = q.lv.length, P = gPts(L), SF = q.sf || [], cur = gCCur(q, g), side = el("div", "gside"), box = el("div", "gpath"), mb = el("div", "gmb"), j;
+      var ln = el("i", "gln"), fl = el("i", "gfil"), top = cur >= 0 ? cur : gCount(g.res, "ox") - 1; ln.setAttribute("aria-hidden", "true"); fl.setAttribute("aria-hidden", "true");
+      fl.style.transform = "scaleY(" + (Math.max(0, top) / (L - 1)).toFixed(4) + ")"; fl._f = Math.max(0, top) / (L - 1); box.appendChild(ln); box.appendChild(fl);
+      var ol = el("ol", "gsteps"); ol.setAttribute("aria-label", GL.ladder); ol.setAttribute("reversed", ""); if (L === 15) { box.style.setProperty("--gpw", "6.4em"); }
+      for (j = L - 1; j >= 0; j--) {
+        var n = j + 1, safe = SF.indexOf(n) >= 0, stt = j === cur ? "pe" : gCState(g, L, j), li = el("li", "gst" + (j === cur ? " cur" : "") + (safe || n === L ? " sg" : "")), nc = el("span", "gnc"), a = el("span", "gn " + stt), pt = el("span", "gp", gnum(P[j]));
+        var sr = [GL.lvl + " " + n, gnum(P[j]) + " " + GL.pts]; if (safe) { sr.push(GL.safeS); } if (n === L) { sr.push(GL.topS); } if (j === cur) { sr.push(GL.rungHere); } else if (stt === "ok") { sr.push(GL.rungDone); } else if (stt === "ko") { sr.push(GL.rungKo); }
+        li.appendChild(el("span", "vh", sr.join(", ")));
+        a.appendChild(gMid(String(n))); nc.appendChild(a); nc.setAttribute("aria-hidden", "true"); li.appendChild(nc); pt.setAttribute("aria-hidden", "true"); li.appendChild(pt);
+        var ex = safe ? (g.ph === 2 && j === g.lv && g.res.charAt(j) === "o" ? "*" : GL.safe) : n === L ? GL.top : "";
+        var xw = el("span", "gexw"); xw.setAttribute("aria-hidden", "true"); li.appendChild(xw); if (ex) { xw.appendChild(el("span", ex === "*" ? "gsec" : "gex", ex === "*" ? gf(GL.secd, { p: gnum(P[j]) }) : ex)); }
+        ol.appendChild(li);
+      }
+      box.appendChild(ol);
+      if (cur >= 0) { var m = el("span", "gcur"); m.setAttribute("aria-hidden", "true"); m.appendChild(gMid(String(cur + 1))); m.style.top = "calc(var(--gst,48px) * " + (L - 1 - cur) + ")"; box.appendChild(m); }
+      mb.setAttribute("aria-hidden", "true"); for (j = 0; j < L; j++) { var c = el("span", "gn " + (j === cur ? "act" : gCState(g, L, j))); c.appendChild(gMid(String(j + 1))); mb.appendChild(c); }
+      side.appendChild(mb);
+      if (g.ph === 1) { var sk = el("p", "gstk"), p1 = GL.stake.split("{p}"); sk.appendChild(document.createTextNode(p1[0])); sk.appendChild(el("b", "gstp", gnum(P[g.lv]))); sk.appendChild(document.createTextNode(p1[1] || "")); if (SF.length && g.sec) { var p2 = GL.sure.split("{s}"); sk.appendChild(document.createTextNode(" · " + p2[0])); sk.appendChild(el("b", null, gnum(g.sec))); sk.appendChild(document.createTextNode(p2[1] || "")); } side.appendChild(sk); }
+      side.appendChild(box); return side;
+    }
+    function gCIntro(k, q, g, tx, h) {
+      h.className = "gti"; h.textContent = q.title || h.textContent; tx.appendChild(h);
       var t = [gf(GL.introN, { n: q.lv.length })], SF = q.sf || [];
       if (SF.length) { t.push(gf(SF.length === 1 ? GL.safe1 : GL.safeN, { a: gjoin(SF.map(String)) })); }
       var nl = (q.l5 ? 1 : 0) + (q.lc && q.lv.some(function (x) { return !!x.c; }) ? 1 : 0) + (q.la ? 1 : 0);    if (nl) { t.push(nl === 1 ? GL.ll1 : gf(GL.llN, { n: nl })); }
-      b.appendChild(el("p", null, t.join(" ")));
-      b.appendChild(el("p", "gnote", GL.noTime + " " + (q.of === "e" ? GL.onE : GL.onC) + (q.gr === 1 ? "" : " " + GL.practice)));
-      var acts = el("div", "gacts"); acts.appendChild(gBtn("gmain", GL.start, function () { g.ph = 1; gCRepaint(k, "h3"); var q0 = S[k].lv[0]; announce(gf(GL.lvlSr, { n: 1, t: S[k].lv.length, p: gnum(gPts(S[k].lv.length)[0]) })); })); b.appendChild(acts);
-      card.appendChild(b);
+      tx.appendChild(el("p", "gin", t.join(" ")));
+      tx.appendChild(el("p", "gno", GL.noTime + " " + (q.of === "e" ? GL.onE : GL.onC) + " " + (q.gr === 1 ? GL.counts : GL.nog)));
+      var ac = el("div", "qactions"); ac.appendChild(gBtn("gstart", GL.start, function () { g.ph = 1; gCRepaint(k, ".gdef"); announce(gCLt(q, g) + gBar()); })); tx.appendChild(ac);
     }
-    function gCPlay(k, q, g, card) {
-      var L = q.lv.length, P = gPts(L), it = q.lv[g.lv], fbm = g.ph === 2, gave = g.res.charAt(g.lv);
-      var hd = el("div", "gch gchc"), lv = el("span", "glvl"); lv.appendChild(document.createTextNode(GL.lvl + " ")); lv.appendChild(el("b", null, String(g.lv + 1))); hd.appendChild(lv);
-      hd.appendChild(el("span", "gdif", gf(GL.inPlay, { d: GL.dif[it.d].toLowerCase(), p: gnum(P[g.lv]) }))); card.appendChild(hd);
-      var b = el("div", "gcb"), h3 = el("h3", "gq", it.q); h3.tabIndex = -1; h3.id = "gq-" + k; b.appendChild(h3);
-      var rg = el("div", "gopts"); rg.setAttribute("role", "radiogroup"); rg.setAttribute("aria-labelledby", h3.id);
-      var bts = [];
+    function gCLt(q, g) { return gf(GL.lvlSr, { n: g.lv + 1, t: q.lv.length, p: gnum(gPts(q.lv.length)[g.lv]) }); }
+    function gCPlay(k, q, g, tx) {
+      var L = q.lv.length, P = gPts(L), it = q.lv[g.lv], fbm = g.ph === 2, gave = g.res.charAt(g.lv), AL = "ABCD", aud = !fbm && (g.sh & 4) ? gVotes(k, g, it) : null;
+      if (it.img) { tx.classList.add("gpi"); var fg = el("div", "gimg"); fg.appendChild(gPic(it.img)); tx.appendChild(fg); }
+      var kk = el("p", "gkk"), t0 = GL.lvlN.split("{n}"); kk.appendChild(document.createTextNode(t0[0])); kk.appendChild(el("b", null, String(g.lv + 1))); kk.appendChild(document.createTextNode(gf(t0[1], { t: L }))); tx.appendChild(kk);
+      var h3 = el("h3", "gdef", it.q); h3.tabIndex = -1; h3.id = "gq-" + k; tx.appendChild(h3);
+      var rg = el("div", "gopts"), bts = []; rg.setAttribute("role", "radiogroup"); rg.setAttribute("aria-labelledby", h3.id);
       it.o.forEach(function (t, j) {
-        var off = !!(g.rm & (1 << j)), o = el("div", "gopt"), L0 = "ABCD".charAt(j);
-        o.setAttribute("role", "radio"); o.setAttribute("aria-checked", g.sel === j ? "true" : "false");
-        var badge = el("b", "gol", fbm && j === it.k ? "✓" : fbm && j === g.sel && gave === "x" ? "✕" : L0); badge.setAttribute("aria-hidden", "true");
-        o.appendChild(badge); o.appendChild(el("span", "got", t));
-        var tag = fbm ? (j === it.k ? GL.right : j === g.sel ? GL.yours : off ? GL.removed : "") : off ? GL.removed : g.sel === j ? GL.chosen : "";
-        if (tag) { o.appendChild(el("span", "gotag", tag)); }
-        o.setAttribute("aria-label", L0 + ". " + t + (tag ? ". " + tag : ""));
-        if (off) { o.classList.add("off"); o.setAttribute("aria-disabled", "true"); }
-        if (g.sel === j) { o.classList.add("sel"); }
-        if (fbm) { o.setAttribute("aria-disabled", "true"); if (j === it.k) { o.classList.add("ok"); } else if (j === g.sel) { o.classList.add("ko"); } else if (!off) { o.classList.add("dim"); } }
-        o.tabIndex = -1;
-        bts.push(o); rg.appendChild(o);
+        var off = !!(g.rm & (1 << j)), o = el("div", "gopt"), b = el("b", "gol", AL.charAt(j)); b.setAttribute("aria-hidden", "true");
+        o.setAttribute("role", "radio"); o.setAttribute("aria-checked", g.sel === j ? "true" : "false"); o.appendChild(b); o.appendChild(el("span", "got", t));
+        var tag = fbm ? (j === it.k ? GL.right : j === g.sel ? GL.yours : "") : aud && !off ? aud[j] + " %" : ""; if (tag) { o.appendChild(el("span", "gotag", tag)); }
+        o.setAttribute("aria-label", AL.charAt(j) + ". " + t + (tag ? ". " + tag : ""));
+        if (off) { o.classList.add("off"); o.setAttribute("aria-disabled", "true"); o.setAttribute("aria-hidden", "true"); }
+        if (g.sel === j && !fbm) { o.classList.add("sel"); }
+        if (fbm) { o.setAttribute("aria-disabled", "true"); if (j === it.k) { o.classList.add("ok"); } else if (j === g.sel) { o.classList.add("ko"); } }
+        o.tabIndex = -1; bts.push(o); rg.appendChild(o);
       });
-      var live = bts.filter(function (x, j) { return !(g.rm & (1 << j)); });
-      var tabAt = g.sel >= 0 && !(g.rm & (1 << g.sel)) ? bts[g.sel] : live[0];
+      var live = bts.filter(function (x, j) { return !(g.rm & (1 << j)); }), tabAt = g.sel >= 0 && !(g.rm & (1 << g.sel)) ? bts[g.sel] : live[0];
       if (!fbm && tabAt) { tabAt.tabIndex = 0; }
-      function choose(j, moveOnly) {
-        if (fbm || (g.rm & (1 << j))) { return; }
-        g.sel = j; save();
-        bts.forEach(function (x, i2) { var on = i2 === j, off = !!(g.rm & (1 << i2)); x.classList.toggle("sel", on); x.setAttribute("aria-checked", on ? "true" : "false"); x.tabIndex = on ? 0 : -1; var tg2 = x.querySelector(".gotag"); var want = off ? GL.removed : on ? GL.chosen : ""; if (want && !tg2) { tg2 = el("span", "gotag"); x.appendChild(tg2); } if (tg2) { if (want) { tg2.textContent = want; } else { x.removeChild(tg2); } } x.setAttribute("aria-label", "ABCD".charAt(i2) + ". " + it.o[i2] + (want ? ". " + want : "")); });
-        fin.textContent = /*LZT{*/TX && TX.GL && typeof TX.GL.finalAx === "string" ? gf(TX.GL.finalAx, { l: "ABCD".charAt(j) }) : /*}LZT*/GL.finalA + ": " + "ABCD".charAt(j);
-        if (!moveOnly) { gFocus(bts[j]); }
+      function choose(j) {
+        if (g.rm & (1 << j)) { return; }
+        g.sel = j; save(); bts.forEach(function (x, i2) { var on = i2 === j; x.classList.toggle("sel", on); x.setAttribute("aria-checked", on ? "true" : "false"); x.tabIndex = on ? 0 : -1; });
+        var em = ms.querySelector(".em"); if (em) { ms.removeChild(em); } gFit(); gFocus(bts[j]);
       }
       if (!fbm) {
         bts.forEach(function (x, j) {
@@ -3934,57 +4009,42 @@
             var dir = ev.key === "ArrowDown" || ev.key === "ArrowRight" ? 1 : ev.key === "ArrowUp" || ev.key === "ArrowLeft" ? -1 : 0;
             if (ev.key === " " || ev.key === "Enter") { ev.preventDefault(); choose(j); return; }
             if (!dir) { return; }
-            ev.preventDefault();
-            var i2 = j; for (var t2 = 0; t2 < 4; t2++) { i2 = (i2 + dir + 4) % 4; if (!(g.rm & (1 << i2))) { break; } }
+            ev.preventDefault(); var i2 = j; for (var t2 = 0; t2 < 4; t2++) { i2 = (i2 + dir + 4) % 4; if (!(g.rm & (1 << i2))) { break; } }
             choose(i2);
           });
         });
       }
-      b.appendChild(rg);
-      var fbx = el("div", "gfb");
+      tx.appendChild(rg);
+      var rw = el("div", "qactions"), ms = el("div", "gms"); ms.id = "gcm-" + k; tx.appendChild(rw); tx.appendChild(ms);
       if (fbm) {
-        var right = gave === "o", lvN = g.lv + 1, SF = q.sf || [], last = lvN === L;
-        var m1 = right ? (last ? GL.okLast : SF.indexOf(lvN) >= 0 ? gf(GL.okSafe, { n: lvN, p: gnum(P[g.lv]) }) : gf(GL.okUp, { n: lvN + 1 })) : gf(GL.ckoM, { l: "ABCD".charAt(it.k), t: it.o[it.k] });
-        var m2 = right ? "" : q.of === "e" ? gf(GL.koEnd, { p: gnum(g.sec) }) : last ? gf(GL.koEnd, { p: gnum(g.sec) }) : gf(GL.koBack, { p: gnum(g.sec), n: lvN + 1 });
-        var box = gMsg(right ? "ok" : "ko", right ? "✓" : "✕", m1, m2 + (it.e ? (m2 ? " " : "") + it.e : ""));
-        if (!right && typeof it.rv === "number" && gSecK(it.rv) >= 0) { var rb = gBtn("glink", gf(GL.revTo, { s: it.rvn || "" }), function () { gToSec(it.rv); }); box.lastChild.appendChild(document.createTextNode(" ")); box.lastChild.appendChild(rb); }
-        fbx.appendChild(box);
-        var endNow = last || (!right && q.of === "e");
-        var nx = gBtn("gmain", endNow ? GL.seeRes : GL.nextQ, function () { if (endNow) { g.ph = 3; gFinish(k); gCRepaint(k, ".gendt"); } else { g.lv++; g.sel = -1; g.rm = 0; g.sh = 0; g.ph = 1; gCRepaint(k, "h3"); announce(gf(GL.lvlSr, { n: g.lv + 1, t: L, p: gnum(P[g.lv]) })); } });
-        fbx.appendChild(nx);
-        b.appendChild(fbx);
-      } else {
-        var foot = el("div", "gcfoot");
-        var fin = gBtn("gmain gfinal", g.sel >= 0 ? /*LZT{*/TX && TX.GL && typeof TX.GL.finalAx === "string" ? gf(TX.GL.finalAx, { l: "ABCD".charAt(g.sel) }) : /*}LZT*/GL.finalA + ": " + "ABCD".charAt(g.sel) : GL.finalA, function () { gCAnswer(k); });
-        foot.appendChild(fin);
-        var lls = el("div", "glls");
-        if (q.l5) { lls.appendChild(gLL("½", GL.l50, !!(g.used & 1), function () { gC50(k); })); }
-        if (q.lc && it.c) { lls.appendChild(gLL("☎", GL.call, !!(g.used & 2), function () { g.used |= 2; g.sh |= 2; gCRepaint(k, ".gcall"); announce(GL.callT + /*LZT{*/(C.lang === "fr" ? "\u00a0" : "") + /*}LZT*/": " + it.c); })); }
-        if (q.la) { lls.appendChild(gLL("☰", GL.aud, !!(g.used & 4), function () { g.used |= 4; g.sh |= 4; gCRepaint(k, ".gaud"); })); }
-        foot.appendChild(lls);
-        b.appendChild(foot);
-        var mm = el("div", "gfb"); mm.id = "gcm-" + k; b.appendChild(mm);
-        if (g.sh & 2 && it.c) { var cb = el("div", "gcall"); cb.tabIndex = -1; cb.appendChild(el("b", null, GL.callT)); cb.appendChild(el("p", "gbub", it.c)); mm.appendChild(cb); }
-        if (g.sh & 4) { mm.appendChild(gAud(k, q, g, it)); }
+        var right = gave === "o", lvN = g.lv + 1, SF = q.sf || [], last = lvN === L, endNow = last || (!right && q.of === "e");
+        var m1 = right ? (last ? GL.okLast : SF.indexOf(lvN) >= 0 ? gf(GL.okSafe, { n: lvN, p: gnum(P[g.lv]) }) : gf(GL.okUp, { n: lvN + 1 })) : gf(GL.ckoM, { l: AL.charAt(it.k), t: it.o[it.k] });
+        var m2 = right ? "" : endNow ? gf(GL.koEnd, { p: gnum(g.sec) }) : gf(GL.koBack, { p: gnum(g.sec), n: lvN + 1 }), p = gSay(right ? "ok" : "ko", m1, m2 + (it.e ? (m2 ? " " : "") + it.e : ""));
+        if (!right && typeof it.rv === "number" && gSecK(it.rv) >= 0) { p.appendChild(document.createTextNode(" ")); p.appendChild(gLink(it)); }
+        ms.appendChild(p);
+        rw.appendChild(gBtn("gnx", endNow ? GL.seeRes : GL.nextQ, function () {
+          if (endNow) { gCFinish(k); gCRepaint(k, ".gendt"); announce(gCEndSay(q, g) + gBar()); return; }
+          g.lv++; g.sel = -1; g.rm = 0; g.sh = 0; g.ph = 1; gFx = { t: "q" }; gCRepaint(k, ".gdef"); announce(gCLt(q, g));
+        }));
+        return;
       }
-      card.appendChild(b);
+      rw.appendChild(gBtn("gresp", GL.resp, function () { gCAnswer(k); }));
+      if (q.l5) { rw.appendChild(gLL(GL.l50, g.used & 1, function () { gC50(k); })); }
+      if (q.lc && it.c) { rw.appendChild(gLL(GL.call, g.used & 2, function () { g.used |= 2; g.sh |= 2; gCRepaint(k, ".gcall"); announce(gColon(GL.call, it.c)); })); }
+      if (q.la) { rw.appendChild(gLL(GL.aud, g.used & 4, function () { g.used |= 4; g.sh |= 4; gCRepaint(k, ".gaud"); announce(qpanel.querySelector(".gaud").textContent); })); }
+      if (g.rm) { var a2 = [0, 1, 2, 3].filter(function (j) { return !(g.rm & (1 << j)); }); ms.appendChild(gSay("hf", "", gf(GL.l50M, { a: AL.charAt(a2[0]), b: AL.charAt(a2[1]) }))); }
+      if (g.sh & 2 && it.c) { var cb = gSay("gcall", gColon(GL.call, "").trim(), it.c); cb.tabIndex = -1; ms.appendChild(cb); }
+      if (aud) { var au = gSay("gaud", "", GL.audT); au.tabIndex = -1; au.appendChild(el("span", "vh", " " + aud.map(function (v, j) { return g.rm & (1 << j) ? "" : AL.charAt(j) + " " + v + " %"; }).filter(Boolean).join(", ") + ".")); ms.appendChild(au); }
     }
-    function gLL(ic, t, used, on) {
-      var b = el("button", "gll" + (used ? " us" : "")); b.type = "button";
-      var i = el("span", "glli", ic); i.setAttribute("aria-hidden", "true"); b.appendChild(i);
-      b.appendChild(el("span", "gllt", used ? t + /*LZT{*/(C.lang === "fr" ? "\u00a0" : "") + /*}LZT*/": " + GL.used : t));
-      if (used) { b.disabled = true; } else { b.addEventListener("click", on); }
-      return b;
-    }
-    function gAud(k, q, g, it) {
+    function gLink(x) { var b = el("button", "glink", gf(GL.revTo, { s: x.rvn || "" })); b.type = "button"; b.addEventListener("click", function () { gToSec(x.rv); }); return b; }
+    function gLL(t, used, on) { var b = gBtn("ghost gll", t, on); if (used) { b.disabled = true; b.appendChild(el("span", "vh", ", " + GL.used)); } return b; }
+    function gVotes(k, g, it) {
       var seed = (k + 1) * 7919 + g.lv * 104729, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
       var live = [0, 1, 2, 3].filter(function (j) { return !(g.rm & (1 << j)); }), v = [0, 0, 0, 0];
       var base = [64, 50, 38][it.d] + Math.floor(rnd() * 12); v[it.k] = live.length === 2 ? base + 15 : base;
       var rest = 100 - v[it.k], others = live.filter(function (j) { return j !== it.k; }), wts = others.map(function () { return 0.4 + rnd(); }), sw = wts.reduce(function (a, b) { return a + b; }, 0);
       others.forEach(function (j, n) { v[j] = n === others.length - 1 ? rest - others.slice(0, -1).reduce(function (a, o) { return a + v[o]; }, 0) : Math.round(rest * wts[n] / sw); });
-      var box = el("div", "gaud"); box.tabIndex = -1; var tb = el("table"), cap = el("caption", null, GL.audT); tb.appendChild(cap);
-      v.forEach(function (x, j) { var tr = el("tr"), th = el("th", null, "ABCD".charAt(j)); th.scope = "row"; tr.appendChild(th); var td = el("td"), bar = el("span", "gab"); bar.style.width = x + "%"; td.appendChild(bar); tr.appendChild(td); tr.appendChild(el("td", "gav", x + " %")); tb.appendChild(tr); });
-      box.appendChild(tb); return box;
+      return v;
     }
     function gC50(k) {
       var q = S[k], g = gS(k), it = q.lv[g.lv], wrong = [0, 1, 2, 3].filter(function (j) { return j !== it.k; });
@@ -3992,51 +4052,54 @@
       g.used |= 1; g.rm = 0; wrong.forEach(function (j) { if (j !== keep) { g.rm |= 1 << j; } });
       if (g.sel >= 0 && (g.rm & (1 << g.sel))) { g.sel = -1; }
       var left = [0, 1, 2, 3].filter(function (j) { return !(g.rm & (1 << j)); }).map(function (j) { return "ABCD".charAt(j); });
-      gCRepaint(k, ".gopt[tabindex='0']"); announce(gf(GL.l50M, { a: left[0], b: left[1] }));
+      gFx = { t: "half" }; gCRepaint(k, ".gopt[tabindex='0']"); announce(gColon(GL.l50, gf(GL.l50M, { a: left[0], b: left[1] })));
     }
     function gCAnswer(k) {
       var q = S[k], g = gS(k), it = q.lv[g.lv], P = gPts(q.lv.length);
-      if (g.sel < 0) { var mm = document.getElementById("gcm-" + k); if (mm && !mm.querySelector(".gmsg.em")) { mm.insertBefore(gMsg("em", "!", null, GL.pick), mm.firstChild); } announce(GL.pick); var f = qpanel.querySelector(".gopt[tabindex='0']"); gFocus(f); return; }
-      var right = g.sel === it.k;
+      if (g.sel < 0) { var mm = document.getElementById("gcm-" + k); if (mm && !mm.querySelector(".em")) { mm.insertBefore(gSay("em", "", GL.pick), mm.firstChild); gFit(); } announce(GL.pick); gFocus(qpanel.querySelector(".gopt[tabindex='0']")); return; }
+      var right = g.sel === it.k, f0 = qpanel.querySelector(".gfil"), from = { f: f0 ? f0._f : null, n: g.lv };
       g.res = g.res.slice(0, g.lv) + (right ? "o" : "x") + g.res.slice(g.lv + 1); g.ln = g.lv + 1;
       if (right) { g.pts = P[g.lv]; if ((q.sf || []).indexOf(g.lv + 1) >= 0) { g.sec = P[g.lv]; } } else { g.pts = g.sec; }
-      g.ph = 2; gCRepaint(k, ".gfb .gmain");
-      var t = qpanel.querySelector(".gfb .gmsg"); if (t) { announce(t.textContent); }
+      g.ph = 2; save();
+      var done = function () { gFx = { t: "up", f: from.f, n: from.n }; gCRepaint(k, ".gnx"); };
+      if (gcalm()) { done(); announce(gCSay()); return; }
+      var tmp = el("div"); gCPlay(k, q, g, tmp); announce(tmp.querySelector(".gmsg").textContent);
+      var o = qpanel.querySelector(".gopt.sel"), ov = []; if (o) { var c = el("span", "gbl"); c.appendChild(o.querySelector(".gol").cloneNode(true)); c.appendChild(el("span", "got", it.o[g.sel])); ov.push([o, c]); }
+      [].forEach.call(qpanel.querySelectorAll(".gst.cur .gp,.gstp"), function (x) { ov.push([x, el("span", "gbl", gnum(P[g.lv]))]); });
+      ov.forEach(function (x) { x[1].setAttribute("aria-hidden", "true"); x[0].appendChild(x[1]); gAni(x[1], [{ opacity: 0.08 }, { opacity: 1, offset: 0.45 }, { opacity: 1, offset: 0.6 }, { opacity: 0.08 }], 500, 0, "ease-in-out", 3); });
+      gWait(k, 1500, done);
     }
-    function gCQuit(k) {
-      var g = gS(k);
-      askDialog(gf(GL.quitT, { p: gnum(g.pts) }), gf(GL.quitBd, { s: gnum(g.sec) }), [{ label: GL.keep, main: true, focus: true }, { label: GL.quitGo, run: function () { g.pl = 1; g.ph = 3; gFinish(k); gCRepaint(k, ".gendt"); } }], null);
+    function gCSay() { var t = qpanel.querySelector(".gmsg"); return t ? t.textContent : ""; }
+    function gCFinish(k) { var g = gS(k); g.ph = 3; gFinish(k); gFx = { t: "end", ok: gWell(k) }; }
+    function gCStop(k) {
+      var q = S[k], g = gS(k), L = q.lv.length, quit = q.pq === 1 && q.gr !== 1 && g.pts > 0, left = gCount(g.res, ".");
+      if (g.ph === 2 && (!left || (q.of === "e" && g.res.charAt(g.lv) === "x"))) { gCFinish(k); gCRepaint(k, ".gendt"); announce(gCEndSay(q, g) + gBar()); return; }
+      var end = function () { if (quit) { g.pl = 1; if (g.ph === 2) { g.lv = Math.min(L - 1, g.lv + 1); } } else { g.pts = g.sec; } g.sel = -1; gCFinish(k); gCRepaint(k, ".gendt"); announce(gCEndSay(q, g) + gBar()); };
+      if (quit) { askDialog(gf(GL.quitT, { p: gnum(g.pts) }), GL.quitBd + (g.pts > g.sec ? " " + gf(GL.quitBk, { s: gnum(g.sec) }) : ""), [{ label: GL.keep, main: true, focus: true }, { label: GL.quitGo, run: end }], null); return; }
+      askDialog(GL.stopTC, gf(left === 1 ? GL.stopQ1 : GL.stopQ, { n: left, p: gnum(g.sec) }), [{ label: GL.keep, main: true, focus: true }, { label: GL.stop, run: end }], null);
     }
-    function gCEnd(k, q, g, card) {
-      var L = q.lv.length, ok = gCount(g.res, "o"), b = el("div", "gcb gend"), n = Math.max(1, g.ln);
-      b.appendChild(el("p", "gkick", gf(g.pl ? GL.planted : GL.reached, { n: g.pl ? g.lv + 1 : n })));
-      var h3 = el("h3", "gendt", gf(GL.take, { p: gnum(g.pts) })); h3.tabIndex = -1; b.appendChild(h3);
-      var p = el("p"); p.appendChild(el("b", null, gf(ok === 1 ? GL.line1 : GL.line, { h: ok, t: L, p: Math.floor(ok * 100 / L + 1e-9) })));
+    function gCHead(q, g) { return gf(g.pl ? GL.planted : GL.reached, { n: g.pl ? g.lv + 1 : Math.max(1, g.ln) }); }
+    function gCLine(q, g) { var L = q.lv.length, ok = gCount(g.res, "o"); return gf(ok === 1 ? GL.line1 : GL.line, { h: ok, t: L, p: Math.floor(ok * 100 / L + 1e-9) }); }
+    function gCEndSay(q, g) { return gCHead(q, g) + ". " + gf(GL.take, { p: gnum(g.pts) }) + ". " + gCLine(q, g); }
+    function gCEnd(k, q, g, tx) {
+      var L = q.lv.length;
+      tx.appendChild(el("p", "gkk", gCHead(q, g)));
+      var h0 = el("h3", "gendt"), h3 = el("span"), t = GL.take.split("{p}"), v = el("span", null), n = el("span", "gcount", gnum(g.pts)); h0.tabIndex = -1; h0.appendChild(el("span", "vh", gf(GL.take, { p: gnum(g.pts) }))); h3.setAttribute("aria-hidden", "true"); h0.appendChild(h3); h3.appendChild(document.createTextNode(t[0])); n.setAttribute("data-n", String(g.pts)); n.setAttribute("data-f", "1"); v.style.display = "inline-block"; v.appendChild(n); h3.appendChild(v); h3.appendChild(document.createTextNode(t[1] || "")); tx.appendChild(h0);
       var us = [[1, GL.l50], [2, GL.call], [4, GL.aud]].filter(function (x) { return g.used & x[0]; }).map(function (x) { return x[1]; });
-      if (q.l5 || q.lc || q.la) { p.appendChild(document.createTextNode(" " + (us.length ? gf(GL.usedL, { x: gjoin(us) }) : GL.noUsed))); }
-      b.appendChild(p);
-      var miss = []; q.lv.forEach(function (x, j) { if (g.res.charAt(j) === "x") { miss.push(j); } });
-      if (miss.length) {
-        var rv = el("div", "grev"); rv.appendChild(el("p", "grevt", GL.toRev)); var ul = el("ul");
-        miss.forEach(function (j) { var x = q.lv[j], li = el("li", null, GL.lvl + " " + (j + 1) + ". " + x.q + " "); if (typeof x.rv === "number" && gSecK(x.rv) >= 0) { li.appendChild(gBtn("glink", gf(GL.revTo, { s: x.rvn || "" }), function () { gToSec(x.rv); })); } ul.appendChild(li); });
-        rv.appendChild(ul); b.appendChild(rv);
-      }
-      if (q.gr === 1 && gres[k]) { b.appendChild(el("p", "gnote", gf(GL.kept, { h: gres[k][0], t: gres[k][1] }))); } else if (q.gr !== 1) { b.appendChild(el("p", "gnote", GL.practice)); }
-      var ans = el("div", "gans"); ans.id = "gans-" + k; ans.hidden = true;
-      var ol = el("ol");
-      q.lv.forEach(function (x, j) { if (j >= g.ln) { return; } var li = el("li"), c = g.res.charAt(j); li.appendChild(el("b", null, x.q)); li.appendChild(el("span", null, " " + GL.right + /*LZT{*/(C.lang === "fr" ? "\u00a0" : "") + /*}LZT*/": " + "ABCD".charAt(x.k) + ". " + x.o[x.k] + (c === "x" ? " · " + GL.yours.toLowerCase() + /*LZT{*/(C.lang === "fr" ? "\u00a0" : "") + /*}LZT*/": ✕" : c === "o" ? " ✓" : ""))); ol.appendChild(li); });
-      ans.appendChild(ol);
-      var acts = el("div", "gacts");
-      acts.appendChild(gBtn("gmain gagain", GL.again, function () { gst[k] = gNew(q); gst[k].ph = 1; gCRepaint(k, "h3"); announce(gf(GL.lvlSr, { n: 1, t: L, p: gnum(gPts(L)[0]) })); }));
-      var sa = gBtn("gsec", GL.seeA, function () { ans.hidden = !ans.hidden; sa.textContent = ans.hidden ? GL.seeA : GL.hideA; sa.setAttribute("aria-expanded", ans.hidden ? "false" : "true"); }); sa.setAttribute("aria-expanded", "false"); sa.setAttribute("aria-controls", ans.id);
-      if (g.ln > 0) { acts.appendChild(sa); }
-      if (idx < N - 1) { acts.appendChild(gBtn("gsec", GL.cont, function () { go(1); })); }
-      b.appendChild(acts); b.appendChild(ans);
-      card.appendChild(b);
+      tx.appendChild(el("p", "gin", gCLine(q, g) + (us.length ? " " + gf(GL.usedL, { x: gjoin(us) }) : "")));
+      if (g.sa && g.ln > 0) { tx.appendChild(gCAns(k, q, g)); }
+      tx.appendChild(el("p", "gno", q.gr === 1 && gres[k] ? gf(GL.kept, { h: gres[k][0], t: gres[k][1] }) : q.gr === 1 ? GL.counts : GL.nog));
+      var acts = el("div", "qactions"); acts.appendChild(gBtn("gre", GL.again, function () { gst[k] = gNew(q); gst[k].ph = 1; gCRepaint(k, ".gdef"); announce(gCLt(q, gst[k]) + gBar()); }));
+      if (g.ln > 0) { acts.appendChild(gSeeA(k, g)); } tx.appendChild(acts);
+    }
+    function gCAns(k, q, g) {
+      var d = el("div", "gans"), ol = el("ol", "glist"); d.id = "gans-" + k; d.style.marginBottom = "14px";
+      q.lv.forEach(function (x, j) { var c = g.res.charAt(j); if (c === ".") { return; } var li = el("li"); li.appendChild(el("b", null, (j + 1) + ". " + x.q)); li.appendChild(el("span", null, " " + gColon(GL.right, "ABCD".charAt(x.k) + ". " + x.o[x.k]) + " · " + (c === "o" ? GL.gotIt : GL.notIt))); if (c === "x" && typeof x.rv === "number" && gSecK(x.rv) >= 0) { li.appendChild(document.createTextNode(" ")); li.appendChild(gLink(x)); } ol.appendChild(li); });
+      d.appendChild(ol); return d;
     }
     function gSecK(sc) { for (var j = 0; j < N; j++) { if (S[j].sc === sc && S[j].type !== "game" && branchOk(j)) { return j; } } return -1; }
     function gToSec(sc) { var j = gSecK(sc); if (j >= 0) { show(j); } }
-    function gCRepaint(k, sel) { save(); renderGame(k); var f = sel ? qpanel.querySelector(sel) : null; gFocus(f || qpanel.querySelector("h3")); }
+    function gCRepaint(k, sel) { var f = gInside(); save(); renderGame(k); if (f) { gFocus((sel ? qpanel.querySelector(sel) : null) || qpanel.querySelector("h3")); } }
 /*LZS{*/
     var DZ = C.lang === "en" ? {
       kind: "Swipe", n: "{n} cards", n1: "1 card", pr: "Practice", ct: "Counts towards your score", go: "Start", fin: "Finish", hits: "{n} correct", hits1: "1 correct",
@@ -5494,7 +5557,8 @@
         toggle.disabled = !hasT;
         if (!hasT && !panel.hidden) { panel.hidden = true; toggle.setAttribute("aria-expanded", "false"); toggle.textContent = L.showText; }
       }
-      if (vOn) { vFoot(); vPills(); vGate(); }
+      if (vOn) { vFoot(); vPills(); vGate(); }   ///*LZG{*/
+      gNav();   ///*}LZG*/
     }
 
     var firstShow = true;
@@ -5510,7 +5574,8 @@
       lslide.style.width = Math.floor(w) + "px"; lslide.style.height = Math.floor(h) + "px";
       var big = aspect >= 1.2 && window.innerWidth > 640 && !document.body.classList.contains("a11y");
       qpanel.style.width = big ? Math.floor(w) + "px" : ""; qpanel.style.minHeight = big ? Math.floor(h) + "px" : "";
-      if (!lslide.hidden) { requestAnimationFrame(markScrollable); }
+      if (!lslide.hidden) { requestAnimationFrame(markScrollable); }/*LZG{*/
+      gFit();/*}LZG*/
     }
     window.addEventListener("resize", fit);
 
@@ -5976,8 +6041,18 @@
       var it = l.querySelectorAll(".igi");
       for (var i = 0; i < it.length; i++) { if (it[i].scrollHeight > it[i].clientHeight + 1) { l.classList.add("grow"); return; } }
     }
+    function fitSteps(c) {
+      var w = c.querySelector(".lstp"), tb = w.querySelector(".stb") || w.querySelector(".ssub"); if (getComputedStyle(c).overflowY === "visible") { return; }
+      function sobra() { return Math.max(c.scrollHeight - c.clientHeight, c.scrollWidth - c.clientWidth); }
+      function pon(g, f) { w.classList.toggle("cp", g > 0); w.classList.toggle("cp2", g > 1); if (f < 1) { w.style.setProperty("--st-fit", String(f)); } else { w.style.removeProperty("--st-fit"); } }
+      function cabe(g, f) { pon(g, f); return sobra() <= 0; }
+      if (cabe(0, 1) || cabe(1, 1) || cabe(1, 0.95) || cabe(2, 1) || cabe(2, 0.95)) { return; }
+      pon(2, 1); var px = tb ? parseFloat(getComputedStyle(tb).fontSize) || 14 : 14, min = Math.max(0.8, Math.min(1, 12 / px)), ult = 1;
+      for (var f = 0.9; f >= min - 0.001; f = Math.round((f - 0.05) * 100) / 100) { ult = f; if (cabe(2, f)) { return; } }
+      pon(2, ult); if (sobra() === 1) { c.classList.add("justa"); }
+    }
     function fitWhole(c) {
-      if (c.querySelector(".lstp") || overAmt(c) <= 0) { return; }
+      if (c.querySelector(".lstp")) { fitSteps(c); return; } if (overAmt(c) <= 0) { return; }
       var lo = 1, hi = 10, best = 10;
       function at(k) { c.style.setProperty("--lc-fit", String(Math.round((1 - 0.05 * k) * 100) / 100)); return overAmt(c) <= 0; }
       if (!at(hi)) { c.style.removeProperty("--lc-fit"); return; }
@@ -5991,7 +6066,9 @@
       c.style.removeProperty("--rt-fit"); c.style.removeProperty("--lc-fit"); c.classList.remove("rtfit");
       var tg = c.querySelector(".igl.tight"); if (tg) { tg.classList.remove("tight"); }
       if (!a11y) { compactPills(c); growTimeline(c); }
-      if (a11y || overAmt(c) <= 0) { return; }
+      var st = c.querySelector(".lstp"); if (st) { st.classList.remove("cp", "cp2"); st.style.removeProperty("--st-fit"); c.classList.remove("justa"); }
+      if (a11y) { return; }
+      if (overAmt(c) <= 0) { if (st) { fitSteps(c); } return; }
       if (!c.querySelector(".rts")) { fitWhole(c); return; }
       var lo = 1, hi = 10, best = 10;
       function at(k) { c.style.setProperty("--rt-fit", String(Math.round((1 - 0.05 * k) * 100) / 100)); return overAmt(c) <= 0; }
@@ -6600,6 +6677,7 @@
       if (ixRet() && S[k] && S[k].type === "itin") { freezePt(); ptBack = !!ptRes; ptBackSaid = false; k = IXF; if (VT) { vCache = {}; } }
       else if (k !== IXF) { ptBack = false; }
       if (VT && ixRet() && !ptRes && S[idx] && preBlock(idx)) { vCache = {}; }
+      var deV = !!VT && vOn;
       if (VT) { if (vBlock(k)) { paintTr(null); vShow(k); return; } vLeave(); }
       closeBubble(false); closeInfo(false);
       if (PRE && S[k] && S[k].type === "itin") { freezePt(); }
@@ -6639,7 +6717,8 @@
       } else {
         mediaLayer.innerHTML = "";
         wrap.hidden = true;
-        qpanel.hidden = false;
+        qpanel.hidden = false;/*LZG{*/
+        qpanel.style.backgroundImage = "";/*}LZG*/
         fit();
         if (sl.type === "question") { renderQuestion(k); } else if (sl.type === "decision") { renderDecision(k); } else if (sl.type === "qintro") { renderIntro(k); } else if (sl.type === "ptintro") { renderPtIntro(k); } else if (sl.type === "itin") { renderItin(k); } else if (sl.type === "index") { renderIndex(k); } else if (sl.type === "cover") { renderCover(k); }/*LZG{*/ else if (sl.type === "game") { renderGame(k); }/*}LZG*/ else { renderResult(k); }
         if (!firstShow) {
@@ -6658,6 +6737,7 @@
       if (!isDec(sl) || choice[k] != null) { viewed[k] = true; }
       checkDone();
       updateNav();
+      if (deV && !qpanel.hidden) { fit(); }
       paintProgress();
       save();
     }
@@ -7429,7 +7509,7 @@
     }
 
     prev.addEventListener("click", function () { go(-1); });
-    next.addEventListener("click", function () { if (navBlocked(idx) && announceBlock()) { return; } if (idx === lastOfPath()) { tryFinish(); } else { go(1); } });
+    next.addEventListener("click", function (/*LZG{*/ev/*}LZG*/) {/*LZG{*/ if (gNext(ev)) { return; }/*}LZG*/ if (navBlocked(idx) && announceBlock()) { return; } if (idx === lastOfPath()) { tryFinish(); } else { go(1); } });
     exitBtn.addEventListener("click", exitCourse);
     document.addEventListener("keydown", function (e) {
       if (e.altKey || e.ctrlKey || e.metaKey || closed || modal || e.defaultPrevented || vOn) { return; }
@@ -7943,9 +8023,9 @@
   ///*LZS{*//*}LZS*/
   var cutLZS = function (t) { return t.replace(/\/\*LZS\{\*\/[\s\S]*?\/\*\}LZS\*\//g, ""); };
   var PLAYER_JS_ALL_GT = PLAYER_JS_ALL;
-  if ((PLAYER_JS_ALL_GT.match(/\/\*LZG\{\*\//g) || []).length !== 22) { throw new Error("Lienzoo: reproductor con juegos mal marcado"); }
-  if ((PLAYER_JS_ALL_GT.match(/\/\*LZS\{\*\//g) || []).length !== 8) { throw new Error("Lienzoo: reproductor con Desliza mal marcado"); }
-  if ((PLAYER_JS_ALL_GT.match(/\/\*LZT\{\*\//g) || []).length !== 28) { throw new Error("Lienzoo: reproductor con textos pt/fr mal marcado"); }
+  if ((PLAYER_JS_ALL_GT.match(/\/\*LZG\{\*\//g) || []).length !== 27) { throw new Error("Lienzoo: reproductor con juegos mal marcado"); }
+  if ((PLAYER_JS_ALL_GT.match(/\/\*LZS\{\*\//g) || []).length !== 12) { throw new Error("Lienzoo: reproductor con Desliza mal marcado"); }
+  if ((PLAYER_JS_ALL_GT.match(/\/\*LZT\{\*\//g) || []).length !== 22) { throw new Error("Lienzoo: reproductor con textos pt/fr mal marcado"); }
   var PLAYER_JS_ALL_G = cutLZT(PLAYER_JS_ALL_GT), PLAYER_JS_ALL_T = cutLZG(PLAYER_JS_ALL_GT);
   PLAYER_JS_ALL = cutLZG(PLAYER_JS_ALL_G);
   if (/gIdx|\bgres\b|renderGame|LZG\{|\}LZG/.test(PLAYER_JS_ALL) || /gIdx|\bgres\b|renderGame|LZG\{|\}LZG/.test(PLAYER_JS_ALL_T)) { throw new Error("Lienzoo: reproductor sin juegos mal recortado"); }
@@ -8369,7 +8449,13 @@
   var COVER_D = ["full", "side", "theme", "center", "band", "card"], IX_D = ["grid", "list", "cards", "steps", "side"];
   var GLANG = "es";
   function normGame(s) {
-    var g = { type: "game", g: s.g === "c" ? "c" : s.g === "d" ? "d" : "r", title: str(s.title, 200).trim(), bg: s.bg === "t" ? "t" : "d" };
+    var g = { type: "game", g: s.g === "c" ? "c" : s.g === "d" ? "d" : "r", title: str(s.title, 200).trim() };
+    if (g.g === "d") { g.bg = s.bg === "t" ? "t" : "d"; }
+    else {
+      g.r = clampInt(s.radius, 0, 40, 12);
+      var fo = s.fondo && /^fondo-[0-9]{2}(-[0-9a-f]{6})?$/.test(String(s.fondo.key)) && (s.fondo.blob ? s.fondo.blob.type === "image/svg+xml" : true) ? file(s.fondo) : null, bi = fo ? null : file(s.bgImg);
+      if (fo) { fo.ext = "svg"; g.fondo = fo; } else if (bi) { g.bgImg = bi; if (s.veil && typeof s.veil === "object" && +s.veil.a > 0) { g.veil = [s.veil.dark ? 1 : 0, Math.round(Math.max(0, Math.min(0.9, +s.veil.a)) * 100) / 100]; } }
+    }
     if (s.gr === 1 && s.bo == null) { g.gr = 1; g.gp = clampInt(s.gp, 1, 100, 70); }
     var ok = function (x) { return x && typeof x === "object" && !Array.isArray(x); }, one = function (v, n) { return str(typeof v === "string" ? v : "", n).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").trim(); };
     if (g.g === "d") {
@@ -8407,6 +8493,7 @@
       var o = arr(x.o, 4).map(function (t) { return one(t, 200); }), q = { q: one(x.q, 500), o: o, k: clampInt(x.k, 0, 3, -1), d: clampInt(x.d, 0, 2, 1) };
       if (!q.q || o.length !== 4 || o.some(function (t) { return !t; }) || q.k < 0 || x.k !== q.k) { throw new Error("Concurso incompleto: cada nivel necesita la pregunta, cuatro respuestas con texto y la correcta."); }
       var e = one(x.e, 600); if (e) { q.e = e; }
+      var im2 = imgRef(x.img); if (im2) { q.img = im2; }
       var c = one(x.c, 400); if (c) { q.c = c; }
       if (typeof x.rv === "number" && x.rv === Math.floor(x.rv) && x.rv >= 0 && x.rv < 200) { q.rv = x.rv; q.rvn = one(x.rvn, 120); }
       return q;
@@ -8549,6 +8636,7 @@
   function numOn(c, bg, fg) { var g = 0; while (contrast(c, bg) < 4.5 && g++ < 30) { c = mixHex(c, fg, 0.12); } return contrast(c, bg) < 4.5 ? fg : c; }
   function textOnWhite(c) { var g = 0; while (contrast(c, "#fbf9f2") < 4.6 && g++ < 20) { c = darken(c, 0.85); } return c; }
   function usesEndQ(data) { return data.cm === "quiz" && (data.qe === 1 || data.qe === 2 || data.slides.some(function (s) { return s.type === "result" && (s.d === "image" || s.d === "minimal" || s.e2 === 1); })); }
+  function themed(s) { return s.type === "layout" || (s.type === "game" && s.g !== "d"); }
   function usesGames(data) { return data.slides.some(function (s) { return s.type === "game"; }); }
   function usesDz(data) { return data.slides.some(function (s) { return s.type === "game" && s.g === "d"; }); }
   function usesAnim(data) { return !!data.atr || data.slides.some(function (s) { return (s.cells || []).some(function (c) { return !!c.an; }); }); }
@@ -8656,6 +8744,8 @@
           if (s.items) { copy.items = s.items.map(function (o) { return o.img ? { text: o.text, img: pic(o.img) } : { text: o.text }; }); }
           if (s.pairs) { copy.pairs = s.pairs.map(function (o) { var x = { l: o.l, r: o.r }; if (o.li) { x.li = pic(o.li); } if (o.ri) { x.ri = pic(o.ri); } return x; }); }
         }
+        if (s.type === "game" && s.lv) { copy.lv = s.lv.map(function (x) { var y = {}; Object.keys(x).forEach(function (key) { y[key] = key === "img" ? pic(x.img) : x[key]; }); return y; }); }
+        if (s.type === "game" && (s.fondo || s.bgImg)) { ik++; copy.bgSrc = imgOf(s.fondo || s.bgImg, ik); if (s.fondo) { copy.fpre = 1; } delete copy.fondo; delete copy.bgImg; }
         if (s.type === "game" && s.it) { copy.it = s.it.map(function (x) { var y = {}; Object.keys(x).forEach(function (key) { y[key] = key === "img" ? pic(x.img) : x[key]; }); return y; }); }
         ["img", "fbOkImg", "fbKoImg", "passImg", "failImg"].forEach(function (key) { if (s[key]) { copy[key] = pic(s[key]); } });
         data.slides.push(copy);
@@ -8701,8 +8791,8 @@
         aspect: Number(o.aspect) > 0.2 && Number(o.aspect) < 5 ? Number(o.aspect) : 0,
         completion: mode && slides.some(gradedSlide) ? "quiz" : mode, shuffle: o.shuffle === true, showCorrect: o.showCorrect !== false,
         nav: o.nav === "seq" ? "seq" : "free", a11y: o.a11y !== false, menu: o.menu === true, keep: o.keep === "best" ? "best" : "last", secs: Array.isArray(o.sections) ? o.sections.slice(0, 200).map(function (x) { return str(x, 80); }) : [],
-        theme: slides.some(function (s) { return s.type === "layout"; }) ? cleanThemeOpt(o.theme, cleanUfonts(o.ufonts, o.theme)) : null, fonts: o.fonts || [],
-        uf: slides.some(function (s) { return s.type === "layout"; }) ? cleanUfonts(o.ufonts, o.theme) : [],
+        theme: slides.some(themed) ? cleanThemeOpt(o.theme, cleanUfonts(o.ufonts, o.theme)) : null, fonts: o.fonts || [],
+        uf: slides.some(themed) ? cleanUfonts(o.ufonts, o.theme) : [],
         icons: used, pre: pre, six: six, resume: o.resume === "go" ? "go" : "ask", vt: (o.flow === "vertical" || o.mobileVertical === true) && !o.single, vm: o.flow !== "vertical" && o.mobileVertical === true, vn: nsec,
         dur: Math.floor(Number(o.duration)) === Number(o.duration) && o.duration >= 1 && o.duration <= 600 ? Number(o.duration) : 0,
         ixd: IX_D.indexOf(o.ixDesign) >= 0 && o.ixDesign !== "grid" ? o.ixDesign : null, ixs: o.ixSeen !== false,
@@ -8814,7 +8904,7 @@
     var endq = usesEndQ(data);
     var games = usesGames(data);
     var dzOn = usesDz(data);
-    zip.file("player.css", lzClean(playerCss(opts.accent, opts.theme, "fonts/", opts.vt, opts.uf) + (anim ? ANIM_CSS : "") + (endq ? ENDQ_CSS : "") + (games ? GAME_CSS : "") + (dzOn ? DZ_CSS : "") + (vxOn ? VX_CSS : ""), true));
+    zip.file("player.css", lzClean(playerCss(opts.accent, opts.theme, "fonts/", opts.vt, opts.uf) + (anim ? ANIM_CSS : "") + (endq ? ENDQ_CSS : "") + (games ? gameVars(opts.theme, opts.accent, data) + GAME_CSS : "") + (dzOn ? DZ_CSS : "") + (vxOn ? VX_CSS : ""), true));
     zip.file("course.js", "/* Lienzoo · datos del curso */\nwindow.COURSE = " + safeJson(data) + ";\n");
     zip.file("player.js", playerJs(anim, endq, data.ix === 1, games, !!data.tx, dzOn));
     zip.file("scorm12.js", cleanMemo.s || (cleanMemo.s = lzClean(SCORM12_JS)));
@@ -8829,7 +8919,7 @@
       return { src: m.url, track: m.captions && m.captions.url, poster: m.poster && m.poster.url };
     }, function (f) { return f.url; }, function (kind, f) { return f.url; });
     var style = doc.createElement("style");
-    style.textContent = playerCss(p.opts.accent, p.opts.theme, options.fontBase || "lib/fonts/", p.opts.vt, p.opts.uf, true) + (usesAnim(data) && options.reduce !== true ? ANIM_CSS : "") + (usesEndQ(data) ? ENDQ_CSS : "") + (usesGames(data) ? GAME_CSS : "") + (usesDz(data) ? DZ_CSS : "") + (usesVx(data) ? VX_CSS : "");
+    style.textContent = playerCss(p.opts.accent, p.opts.theme, options.fontBase || "lib/fonts/", p.opts.vt, p.opts.uf, true) + (usesAnim(data) && options.reduce !== true ? ANIM_CSS : "") + (usesEndQ(data) ? ENDQ_CSS : "") + (usesGames(data) ? gameVars(p.opts.theme, p.opts.accent, data) + GAME_CSS : "") + (usesDz(data) ? DZ_CSS : "") + (usesVx(data) ? VX_CSS : "");
     if (p.opts.theme && win.FontFace && doc.fonts) { p.opts.uf.forEach(function (u) { if (u.buf) { try { var ff = new win.FontFace(u.fam, u.buf.slice(0), { weight: "1 1000", display: "swap" }); doc.fonts.add(ff); ff.load().catch(function () {}); } catch (e) {  } } }); }
     doc.head.appendChild(style);
     doc.documentElement.lang = HTML_LANG[okLang(p.opts.lang)];
@@ -8841,6 +8931,7 @@
       if (options.single.qn != null) { data.single.qn = clampInt(options.single.qn, 0, 999, 0); }
       if (options.single.pn != null) { data.single.pn = clampInt(options.single.pn, 0, 999, 0); } }
     if (options.start) { data.start = clampInt(options.start, 1, data.slides.length, 1); }
+    if (options.reduce === true && usesGames(data)) { data.still = 1; }
     win.COURSE = data;
     win.SCORM12 = scorm12Source.call(win);
     playerSource.call(win);
@@ -8859,6 +8950,8 @@
     htmlLang: function (l) { return HTML_LANG[okLang(l)]; },
     playerText: function (l) { l = okLang(l); return PTX[l] ? JSON.parse(JSON.stringify(PTX[l])) : null; },
     ixColors: function (bg, accent) { return ixObj(/^#[0-9a-f]{6}$/i.test(bg || "") ? bg.toLowerCase() : "#ffffff", validColor(accent).toLowerCase()); },
+    gameColors: function (theme) { var t = cleanThemeOpt(theme, []); return gameCols(t, t.primary); },
+    gameVeil: function (theme, fpre, veil) { return gameVeil(cleanThemeOpt(theme, []), fpre, veil); },
     RT: CRT,
     INFO_TYPES: INFO_TYPES.slice(),
     _clean: { lzClean: lzClean, playerJsRaw: playerJsRaw, scorm12: function () { return SCORM12_JS; }, css: function () { var v = ""; try { v = playerCss("#1a73c9", null, "fonts/", true); } catch (e) { v = ""; } return playerCss("#1a73c9", null, "fonts/", false) + ANIM_CSS + ENDQ_CSS + GAME_CSS + v; } }

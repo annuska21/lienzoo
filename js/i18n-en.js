@@ -5517,8 +5517,6 @@
     "Preguntas de fácil a difícil, con puntos y comodines.": "Questions from easy to hard, with points and lifelines.",
     "Juego · rosco de palabras": "Game · word wheel",
     "Juego · concurso por niveles": "Game · quiz show",
-    "Oscuro de Lienzoo": "Lienzoo dark",
-    "Color del tema (oscurecido)": "Theme colour (darkened)",
     "+ Añadir letra": "+ Add letter",
     "Copiar preguntas del curso": "Copy questions from the course",
     "Pegar lista": "Paste list",
@@ -5543,12 +5541,12 @@
     "Fácil": "Easy",
     "Media": "Medium",
     "Difícil": "Hard",
-    "Meta segura": "Safe level",
-    "(meta segura)": "(safe level)",
+    "Puntos seguros": "Secured points",
+    "(puntos seguros)": "(secured points)",
     "Respuestas (marca la correcta)": "Answers (mark the correct one)",
-    "Llamada": "Phone a friend",
-    "opcional: quién y qué dice (sin texto, el comodín no sale en esta pregunta)": "optional: who it is and what they say (without text, the lifeline does not appear in this question)",
-    "(el comodín «Llamada» está apagado en los ajustes)": "(the «Phone a friend» lifeline is off in the settings)",
+    "Sale en el inicio del juego. La letra, los colores y el fondo son los del curso (pestaña Diseño).": "It appears on the game’s start screen. The fonts, colours and background are the course’s own (Design tab).",
+    "opcional: sin texto, el comodín no sale en esta pregunta": "optional: without text, the lifeline does not appear in this question",
+    "(el comodín «Pista» está apagado en los ajustes)": "(the “Hint” lifeline is off in the settings)",
     "Explicación": "Explanation",
     "se ve tras responder": "shown after answering",
     "Enlace para repasar": "Review link",
@@ -5561,11 +5559,11 @@
     "Aceptar una errata": "Accept one typo",
     "En palabras de 6 letras o más: una letra de más, de menos o cambiada. Nunca cuentan mayúsculas ni tildes, y la ñ vale como n.": "In words of 6 letters or more: one letter too many, too few or swapped. Capitals and accents never count, and ñ counts as n.",
     "Niveles": "Levels",
-    "Metas seguras": "Safe levels",
+    "Niveles con puntos seguros": "Levels with secured points",
     "Ninguna": "None",
     "Comodines": "Lifelines",
-    "50 %": "50/50",
-    "Público (votos simulados)": "Ask the audience (simulated votes)",
+    "Quitar dos": "Remove two",
+    "Público (votos simulados)": "Audience vote (simulated)",
     "Al fallar": "On a wrong answer",
     "Sigue jugando": "Keep playing",
     "Se acaba": "Game over",
@@ -5576,7 +5574,7 @@
     "Dentro de una respuesta de una decisión, el juego es siempre de práctica.": "Inside a decision answer, the game is always practice.",
     "Acertado si llega al (%)": "Correct if it reaches (%)",
     "Con cuestionario final, el juego cuenta como una pregunta más, acertada si el alumno llega a este %. Sin cuestionario, la nota es aciertos/total. Los puntos nunca van al LMS.": "With a final quiz, the game counts as one more question, correct if the learner reaches this %. Without a quiz, the score is correct/total. Points never go to the LMS.",
-    "Con cuestionario final, el juego cuenta como una pregunta más, acertada si el alumno llega a este %. Sin cuestionario, la nota es aciertos/total. Los puntos nunca van al LMS. Si cuenta: siempre «Sigue jugando» y sin «Plantarme».": "With a final quiz, the game counts as one more question, correct if the learner reaches this %. Without a quiz, the score is correct/total. Points never go to the LMS. If it counts: always «Keep playing» and no «Walk away».",
+    "Con cuestionario final, el juego cuenta como una pregunta más, acertada si el alumno llega a este %. Sin cuestionario, la nota es aciertos/total. Los puntos nunca van al LMS. Si cuenta: siempre «Sigue jugando» y sin «Me planto».": "With a final quiz, the game counts as one more question, correct if the learner reaches this %. Without a quiz, the score is correct/total. Points never go to the LMS. If it counts: always “Keep playing” and no “Walk away”.",
     "Práctica: no envía nada al LMS; cuenta como diapositiva vista.": "Practice: nothing is sent to the LMS; it counts as a viewed slide.",
     "Probar como alumno": "Try it as a learner",
     "Ir a la letra": "Go to the letter",
@@ -5601,7 +5599,7 @@
     "Letras": "Letters",
     "Preguntas": "Questions",
     "Una línea por letra: «Respuesta: definición». La letra se pone sola. Para elegirla: «B | Brillo | Ajuste de la pantalla». Para «Contiene»: «Z (contiene) | Cabeza | …». Lo que va tras un punto y coma se guarda como otra respuesta válida (Muñeca; muñecas: …). También vale pegar desde Excel.": "One line per letter: «Answer: definition». The letter is set automatically. To choose it: «B | Brightness | Screen setting». For «Contains»: «Z (contains) | Head | …». Anything after a semicolon is saved as another valid answer (Wrist; wrists: …). You can also paste from Excel.",
-    "Una línea por pregunta, con las columnas de la plantilla (nivel, dificultad, pregunta, opciones A a D, correcta, explicación y llamada), separadas por tabuladores (al copiar de Excel) o por punto y coma.": "One line per question, with the template columns (level, difficulty, question, options A to D, correct, explanation and phone a friend), separated by tabs (when copying from Excel) or by semicolons.",
+    "Una línea por pregunta, con las columnas de la plantilla (nivel, dificultad, pregunta, opciones A a D, correcta, explicación y pista), separadas por tabuladores (al copiar de Excel) o por punto y coma.": "One line per question, with the template columns (level, difficulty, question, options A to D, correct, explanation and hint), separated by tabs (when copying from Excel) or by semicolons.",
     "Preguntas de una respuesta": "One-answer questions",
     "Copiar": "Copy",
     "El curso no tiene preguntas de una respuesta con al menos dos opciones con texto.": "The course has no one-answer questions with at least two options with text.",
@@ -5640,6 +5638,9 @@
     [/^Respuesta de la letra (.)$/, "Answer for letter %1"],
     [/^Más opciones de la letra (.) \(otras respuestas, pista e imagen\)$/, "More options for letter %1 (other answers, hint and image)"],
     [/^Quitar la letra (.)$/, "Remove letter %1"],
+    [/^Imagen del nivel (\d+)$/, "Image for level %1"],
+    [/^Falta alguna imagen que no venía en el archivo, en la diapositiva (\S+)\. Vuelve a ponerla\.$/, "An image is missing on slide %1: it was not in the file. Add it again."],
+    [/^Faltan imágenes que no venían en el archivo\. Diapositivas: (.+)\. Vuelve a ponerlas\.$/, "Images are missing: they were not in the file. Slides: %1. Add them again."],
     [/^Imagen de la letra (.)$/, "Image for letter %1"],
     [/^Letra (.) añadida\.$/, "Letter %1 added."],
     [/^Letra (.) quitada\. Ctrl\+Z para deshacer\.$/, "Letter %1 removed. Ctrl+Z to undo."],
@@ -5691,8 +5692,8 @@
     [/^Descripción de la imagen \(del CSV\): «(.+)»\. Se usará como texto alternativo al elegir la imagen\.$/, "Image description (from the CSV): “%1”. It will be used as alt text when you choose the image."]
   );
   Object.assign(D.exact, {
-    "Ningún nivel tiene el texto de la llamada: el comodín no saldrá. Escríbelo en «▾» de cada nivel.": "No level has the phone a friend text: the lifeline will not appear. Write it in each level's «▾».",
-    "1 nivel no tiene el texto de la llamada: en él no sale este comodín.": "1 level has no phone a friend text: this lifeline does not appear in it."
+    "Ningún nivel tiene el texto de la pista: el comodín no saldrá. Escríbelo en «▾» de cada nivel.": "No level has the hint text: the lifeline will not appear. Write it in each level’s “▾”.",
+    "1 nivel no tiene el texto de la pista: en él no sale este comodín.": "1 level has no hint text: this lifeline does not appear in it."
   });
   Object.assign(D.exact, {
     "(vacía)": "(empty)",
@@ -5701,7 +5702,7 @@
     "Error:": "Error:",
     "Con aviso:": "With a warning:"
   });
-  D.patterns.push([/^(\d+) niveles no tienen el texto de la llamada: en ellos no sale este comodín\.$/, "%1 levels have no phone a friend text: this lifeline does not appear in them."]);
+  D.patterns.push([/^(\d+) niveles no tienen el texto de la pista: en ellos no sale este comodín\.$/, "%1 levels have no hint text: this lifeline does not appear in them."]);
   D.patterns.push(
     [/^Ya es la primera pregunta del cuestionario inicial\. Para sacarla, usa «Mover a…»\.$/, "It is already the first question of the initial quiz. To take it out, use «Move to…»."],
     [/^Ya es la última pregunta del cuestionario inicial\. Para sacarla, usa «Mover a…»\.$/, "It is already the last question of the initial quiz. To take it out, use «Move to…»."],
@@ -6295,6 +6296,14 @@
     "Crea con tu IA": "Create with your AI",
     "Crea con tu IA.": "Create with your AI.",
     "Lleva tu curso a ChatGPT, Claude o Gemini y trae preguntas, juegos y diseño, sin clave de API. Lienzoo revisa la respuesta, tus textos no cambian sin que lo veas y todo se puede deshacer.": "Take your course to ChatGPT, Claude or Gemini and bring back questions, games and design, with no API key. Lienzoo checks the reply, your texts never change without you seeing it, and everything can be undone."
+  });
+  Object.assign(D.exact, {
+    "Una diapositiva": "Slide",
+    "La portada con el diseño elegido": "The cover with the design you chose",
+    "La portada tiene su propio fondo.": "The cover has its own background.",
+    "El del curso no se ve en ella.": "The course background does not show on it.",
+    "Usar el del curso": "Use the course background",
+    "La portada usa ahora el fondo del curso.": "The cover now uses the course background."
   });
   D.q = ["\u201c", "\u201d", "\u2018", "\u2019"];
   D.help = { base: "/en/help/", slugs: { "primeros-pasos": "getting-started", "importar-pdf": "import-pdf", "importar-powerpoint": "import-powerpoint", "elementos": "elements", "exportar": "export", "subir-a-lms": "upload-to-lms", "privacidad": "privacy", "configuracion": "settings", "maquetas": "layouts", "diseno": "design", "problemas-frecuentes": "troubleshooting", "que-hace-la-herramienta": "what-the-tool-does", "curso-en-varios-idiomas": "course-in-several-languages" },

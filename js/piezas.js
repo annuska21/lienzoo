@@ -200,6 +200,9 @@
     var d = Pz.coverD(s), url = imgUrl(s.img), withImg = !!url && d !== "theme" && d !== "center";
     var v = h("div", { class: "pzv cv cv-" + d + (withImg ? " cv-img" : " cv-noimg") + (s.hide ? " pz-dim" : ""), role: "img", "aria-label": "Vista previa de la portada, diseño «" + nameOf(Pz.COVER_D, d) + "»" + (s.hide ? " (desactivada)" : "") });
     themeVars(v, p);
+    var th = p.theme || {}, ix = CS.ixColors && th.bg ? CS.ixColors(th.bg, th.primary || p.accent || "#a8eb58") : null;
+    if (th.fontBody) { v.style.setProperty("--f-body", CS.fontStack(th.fontBody)); v.style.setProperty("--f-head", CS.fontStack(th.fontHead || th.fontBody)); }
+    if (ix && ix.bg) { v.style.setProperty("--ix-bg", ix.bg); v.style.setProperty("--ix-acc", ix.acc); v.style.setProperty("--ix-sub", ix.sub || "#3f3e39"); }
     if (withImg) { var im = h("img", { class: "cvpic", alt: "", src: url }); if (s.img.fit === "contain") { im.classList.add("contain"); } var fo = s.img.focus || {}; im.style.objectPosition = Math.round((fo.x == null ? 0.5 : fo.x) * 100) + "% " + Math.round((fo.y == null ? 0.5 : fo.y) * 100) + "%"; var zz = CS.cellZoom(s.img); if (zz > 1) { im.style.transformOrigin = im.style.objectPosition; im.style.transform = "scale(" + zz + ")"; }  v.appendChild(h("span", { class: "cvmedia" }, [im])); }
     var kk = [String(s.kick || "").trim(), Pz.durText(p)].filter(Boolean).join(" · ");
     v.appendChild(h("span", { class: "cvbody", "aria-hidden": "true" }, [kk ? h("span", { class: "cvkick", translate: "no", text: kk }) : null,

@@ -765,11 +765,11 @@
     clearTimeout(designTimer);
     designTimer = setTimeout(function () { CS.loadThemeFonts(p.theme).then(function () { if (E.project === p) { E.renderThumbs(true); } }); }, 120);
   }
-  function softBg(t) { return CS.mix(t.primary, "#ffffff", 0.92); }
+  var softBg = CS.softBg;
   function bgKind(t) {
     if (t.fondo && (t.fondo.asset || t.fondo.preset)) { return "ill"; }
     if (t.bg === "#ffffff") { return "flat"; }
-    if (t.bg === softBg(t)) { return "soft"; }
+    if (CS.isSoftBg(t)) { return "soft"; }
     return "otro";
   }
   function paintDesignPreview() {
@@ -786,8 +786,12 @@
   }
   var asiTimer = null, asiSample = null;
   function asiSlide(p) {
+    var ca = CS.Estructura && CS.Estructura.coverAt ? CS.Estructura.coverAt(p) : -1, cv = ca >= 0 ? p.slides[ca] : null;
+    if (cv && cv.hide !== true && (cv.type === "cover" || ((cv.type === "layout" || cv.type === "content") && !CS.isImported(cv)))) { return cv; }
     var s = p.slides.filter(function (x) { return x.type === "layout" && !CS.isImported(x) && (x.cells || []).some(Boolean); })[0];
-    if (s) { return s; }
+    return s || muestra(p);
+  }
+  function muestra(p) {
     if (!asiSample) {
       asiSample = CS.newLayoutSlide("1");
       var c0 = CS.newCellElement("text", p.lang); c0.eyebrow = "Módulo 1"; c0.title = "Bienvenida al curso"; c0.body = "Así se ve tu diapositiva con el diseño que eliges."; c0.size = "m"; c0.align = "left"; c0.valign = "middle";
@@ -795,20 +799,47 @@
     }
     return asiSample;
   }
+  window.addEventListener("resize", function () { if (App.view === "design" && document.querySelector("#view-design .dz-asi .pzv")) { paintAsi(); } });
+  if ($("dz-asi-l1")) { $("dz-asi-l1").textContent = { es: "Portada", en: "Cover", fr: "Couverture", pt: "Capa" }[CS.uiLang()] || "Portada"; }
+  function asiAviso(s, p) {
+    var sec = document.querySelector("#view-design .dz-asi"), old = $("dz-asi-av"); if (!sec) { return; }
+    var b = s.bg || {}, propio = s !== asiSample && s === p.slides[0] && CS.Piezas.coverOn(p) && (s.type === "layout" ? CS.bgOf(s, p.theme).mode === "own" : s.type === "content" && b.mode !== "course" && b.mode !== "none");
+    if (!propio) { if (old) { old.remove(); } return; } if (old) { return; }
+    sec.insertBefore(h("div", { class: "dz-asi-av", id: "dz-asi-av" }, [h("p", { role: "status" }, [h("b", { text: "La portada tiene su propio fondo." }), " ", h("span", { text: "El del curso no se ve en ella." })]),
+      h("button", { type: "button", class: "btn ghost", id: "dz-asi-usa", text: "Usar el del curso", onclick: function () {
+        var q = E.project, x = q.slides[0]; CS.History.commit(); if (x.type === "content") { x.bg.asset = null; } x.bg.mode = "course";
+        E.touch(); CS.History.commit(); E.renderThumbs(true); $("dz-asi-av").remove(); paintAsi(); var t = $("dz-asi-h"); t.tabIndex = -1; t.focus(); E.announce("La portada usa ahora el fondo del curso.");
+      } })]), $("dz-asi-2"));
+  }
+  var PIEZA = { card: 1, steps: 1, quiz: 1, infographic: 1, decision: 1, hotspots: 1 };
+  function asiOtra(p, cv) {
+    var l = p.slides.filter(function (x) { return x !== cv && x.type === "layout" && x.hide !== true && typeof x.br !== "number" && !CS.isImported(x) && CS.bgOf(x, p.theme).mode === "course" && (x.cells || []).some(Boolean); });
+    return l.filter(function (x) { return x.cells.some(function (c) { return c && PIEZA[c.kind]; }); })[0] || l[0] || muestra(p);
+  }
+  function pintaAsi(cv, s, p) {
+    var key = CS.uid("asi-");
+    return Promise.all([CS.loadThemeFonts(p.theme), CS.ensureImages(s, key)]).then(function () {
+      try {
+        if (E.project !== p) { return; }
+        var box = cv.parentNode, old = box.querySelector(".pzv"), es = s.type === "cover" && CS.Piezas; if (old) { old.remove(); } cv.hidden = !!es;
+        if (es) {
+          var v = CS.Piezas.coverPreview(s, p), an = 800; v.style.width = an + "px"; v.style.transform = "scale(" + (box.clientWidth / an) + ")"; box.appendChild(v); box.style.height = Math.round(box.clientWidth * 9 / 16) + "px"; return;
+        }
+        box.style.height = "";
+        var w = Math.max(200, cv.clientWidth || 360), r2 = Math.min(2, window.devicePixelRatio || 1), sc = w * r2 / p.size.w;
+        cv.width = Math.round(p.size.w * sc); cv.height = Math.round(p.size.h * sc);
+        CS.Render.drawSlide(cv.getContext("2d"), s, p, sc, {});
+      } finally { CS.unpin(key); }
+    }).catch(function () {  });
+  }
   function paintAsi() {
     clearTimeout(asiTimer);
     asiTimer = setTimeout(function () {
       var cv = $("dz-asi-cv"), p = E.project;
       if (!cv || !p || App.view !== "design") { return; }
-      var s = asiSlide(p), key = CS.uid("asi-");
-      Promise.all([CS.loadThemeFonts(p.theme), CS.ensureImages(s, key)]).then(function () {
-        try {
-          if (E.project !== p) { return; }
-          var w = Math.max(200, cv.clientWidth || 360), r2 = Math.min(2, window.devicePixelRatio || 1), sc = w * r2 / p.size.w;
-          cv.width = Math.round(p.size.w * sc); cv.height = Math.round(p.size.h * sc);
-          CS.Render.drawSlide(cv.getContext("2d"), s, p, sc, {});
-        } finally { CS.unpin(key); }
-      }).catch(function () {  });
+      var s = asiSlide(p), dos = s === p.slides[0] && CS.Piezas.coverOn(p); asiAviso(s, p);
+      $("dz-asi-l1").hidden = !dos; $("dz-asi-2").hidden = !dos; cv.setAttribute("aria-label", dos ? "La portada con el diseño elegido" : "Diapositiva de muestra con el diseño elegido");
+      pintaAsi(cv, s, p).then(function () { if (dos && E.project === p) { return pintaAsi($("dz-asi-cv2"), asiOtra(p, s), p); } });
     }, 80);
   }
   var lastEdited = "text";
@@ -1004,7 +1035,7 @@
         var t = E.project.theme;
         if (it.v === "otro") {
           t.fondo = null;
-          if (bgKind(t) !== "otro") { t.bg = CS.mix(t.secondary, "#ffffff", 0.82); if (t.bg === "#ffffff" || t.bg === softBg(t)) { t.bg = "#f4f1ea"; } }
+          if (bgKind(t) !== "otro") { t.bg = CS.mix(t.secondary, "#ffffff", 0.82); if (t.bg === "#ffffff" || CS.isSoftBg(t)) { t.bg = "#f4f1ea"; } }
           if (CS.contrast(t.text, t.bg) < 4.5) { t.text = CS.nearestReadable(t.text, t.bg, 4.5); }
         } else if (it.v === "ill") { if (!(t.fondo && (t.fondo.asset || t.fondo.preset))) { t.fondo = { preset: "02" }; } }
         else { t.fondo = null; t.bg = it.v === "soft" ? softBg(t) : "#ffffff"; if (CS.contrast(t.text, t.bg) < 4.5) { t.text = CS.nearestReadable(t.text, t.bg, 4.5); } }
@@ -1328,7 +1359,7 @@
     for (var i = 0; i < p.slides.length; i++) {
       var s = p.slides[i];
       onStep(i / p.slides.length, "Preparando la diapositiva " + (i + 1) + " de " + p.slides.length + "…");
-      if (s.type === "content" || s.type === "layout") { await needFondo(s, p, i); }
+      if (s.type === "content" || s.type === "layout" || (s.type === "game" && s.game !== "desliza")) { await needFondo(s.type === "game" ? null : s, p, i); }
       if (s.type === "content") {
         var c;
         await CS.ensureImages(s, "exportar");
@@ -1582,7 +1613,7 @@
       pretest: CS.Pretest.on(p) ? { pct: CS.Pretest.pct(p), noSkip: (p.sections || []).map(function (x, k) { return x.noSkip ? k : -1; }).filter(function (k) { return k >= 0; }), icons: (p.sections || []).map(function (x) { return x.icon || null; }), after: !!p.ptAfterCover && !!p.slides[0] && p.slides[0].type !== "ptintro", showOk: p.ptShowOk === true } : null };
   }
   async function themeFonts(p) {
-    if (!p.slides.some(function (s) { return s.type === "layout"; })) { return []; }
+    if (!p.slides.some(function (s) { return s.type === "layout" || (s.type === "game" && s.game !== "desliza"); })) { return []; }
     var out = [];
     var list = [p.theme.fontHead, p.theme.fontBody].map(CS.themeFont).filter(function (f) { return f && !f.user; });
     for (var i = 0; i < list.length; i++) {

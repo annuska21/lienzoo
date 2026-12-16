@@ -574,9 +574,16 @@
     if (secs.length) { project.sections = secs; }
     cleanLang = CS.cl(data.lang);
     var multiOpen = data.version >= 23 && CS.Idiomas && CS.Idiomas.openLangs(data, project.lang).length > 0, keepIds = !!(CS.Idiomas && CS.Idiomas.keepIds), seenIds = Object.create(null), copiedIds = typeof WeakSet !== "undefined" ? new WeakSet() : null;
+    var own = function (k) { return !!data.assets && Object.prototype.hasOwnProperty.call(data.assets, k); }, sinImg = [], sinId = Object.create(null);
+    var leFalta = function (o, n) { return !!o && typeof o === "object" && n < 12 && Object.keys(o).some(function (k) { var v = o[k]; return typeof v === "string" ? (k === "asset" || k === "poster") && !!v && !own(v) : leFalta(v, n + 1); }); };
+    (Array.isArray(data.langs) && data.trm && typeof data.trm === "object" ? data.langs : []).forEach(function (l) {
+      var M = typeof l === "string" && Object.prototype.hasOwnProperty.call(data.trm, l) ? data.trm[l] : null;
+      Object.keys(M && typeof M === "object" ? M : {}).forEach(function (k) { if (/\.asset$/.test(k) && M[k] && typeof M[k].r === "string" && !own(M[k].r)) { sinId[k.split(".")[0]] = true; } });
+    });
     slides.forEach(function (s) {
       var c = cleanSlide(s, W, H, assetMap, mediaMap, animOk, data.version);
       if (!c) { return; }
+      if (leFalta(s, 0) || s && typeof s.id === "string" && sinId[s.id]) { sinImg.push(c); }
       if (keepIds) { CS.Idiomas.keepIds(s, c, seenIds, copiedIds); }
       if (secs.length && s && typeof s.sec === "string" && secIds[s.sec]) { c.sec = s.sec; }
       if (c.type === "question" && (!v12b || !secIds[c.ev])) { delete c.ev; }
@@ -611,6 +618,8 @@
     var warnings = [];
     if (ufo.rejected) { warnings.push(ufo.rejected + (ufo.rejected === 1 ? " tipografía del proyecto faltaba, estaba dañada o no se podía usar y se ha quitado (los textos usan la del tema)." : " tipografías del proyecto faltaban, estaban dañadas o no se podían usar y se han quitado (los textos usan la del tema).")); }
     if (rejected) { warnings.push(rejected + (rejected === 1 ? " archivo del proyecto (imagen, vídeo, audio o documento) faltaba, estaba dañado, no era del tipo que dice o era demasiado grande y se ha quitado." : " archivos del proyecto (imágenes, vídeos, audios o documentos) faltaban, estaban dañados, no eran del tipo que dicen o eran demasiado grandes y se han quitado.")); }
+    var nums = project.slides.map(function (s, i) { return sinImg.indexOf(s) >= 0 ? CS.Branches ? CS.Branches.num(project, i) : i + 1 : null; }).filter(function (x, i, a) { return x != null && a.indexOf(x) === i; });
+    if (nums.length) { warnings.push(nums.length === 1 ? "Falta alguna imagen que no venía en el archivo, en la diapositiva " + nums[0] + ". Vuelve a ponerla." : "Faltan imágenes que no venían en el archivo. Diapositivas: " + nums.slice(0, 30).join(", ") + (nums.length > 30 ? "…" : "") + ". Vuelve a ponerlas."); }
     if (bst.converted) { warnings.push(bst.converted + (bst.converted === 1 ? " pregunta dentro de las respuestas de una decisión se ha convertido en pregunta de repaso (ahí no cuenta para la nota)." : " preguntas dentro de las respuestas de una decisión se han convertido en preguntas de repaso (ahí no cuentan para la nota).")); }
     if (overLimit) { warnings.push(overLimit + (overLimit === 1 ? " vídeo se ha quitado porque el curso pasaba de " : " vídeos se han quitado porque el curso pasaba de ") + CS.LIMITS.COURSE_VIDEO_MB + (overLimit === 1 ? " MB de vídeo. Puedes enlazarlo desde YouTube o Vimeo." : " MB de vídeo. Puedes enlazarlos desde YouTube o Vimeo.")); }
     if (data.cardDesign !== 2) {

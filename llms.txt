@@ -2,7 +2,7 @@
 
 > Lienzoo (lienzoo.app) is a free web tool that turns a PDF or a PowerPoint (.pptx) into an interactive SCORM 1.2 course. The course is built in the browser: no sign-up, no installation, and the file is not uploaded to any server. Interface and full help centre in Spanish, English, Brazilian Portuguese and French. One project can hold the course in several of those languages (same structure, texts per language, one SCORM per language), translated by hand or with the user's own AI (ChatGPT, Claude, Gemini) through a downloadable file; Lienzoo has no AI inside. Lienzoo is an independent, open-source project made by curiosea (https://curiosea.org/, hola@curiosea.org). Source code (AGPL): https://github.com/annuska21/lienzoo
 
-Current version: 1.3.0.
+Current version: 1.3.2.
 
 ## What it does
 

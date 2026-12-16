@@ -125,7 +125,7 @@
       g.onFail = s.onFail === "end" ? "end" : "continue"; g.quit = s.quit !== false; g.l50 = s.l50 !== false; g.call = s.call !== false; g.aud = s.aud === true;
       g.qs = (Array.isArray(s.qs) ? s.qs : []).slice(0, g.levels).filter(function (x) { return x && typeof x === "object"; }).map(function (x) {
         var o = (Array.isArray(x.o) ? x.o : []).slice(0, 4).map(function (t) { return cut(t, MAXT.o); }); while (o.length < 4) { o.push(""); }
-        var q = newQ(Math.round(CS.num(x.d, 0, 2, 1)), cut(x.q, MAXT.q), o, Math.round(CS.num(x.k, 0, 3, 0)), cut(x.e, MAXT.e)); q.c = cut(x.c, MAXT.c);
+        var q = newQ(Math.round(CS.num(x.d, 0, 2, 1)), cut(x.q, MAXT.q), o, Math.round(CS.num(x.k, 0, 3, 0)), cut(x.e, MAXT.e)); q.c = cut(x.c, MAXT.c); var qr = CS.Img.clean(x.img, pq); if (qr) { q.img = qr; }
         if (typeof x.rv === "string" && /^[a-z0-9-]{1,40}$/i.test(x.rv)) { q.rv = x.rv; }
         return q;
       });
@@ -162,7 +162,9 @@
   };
 
   J.forEngine = function (s, p, F) {
-    var o = { type: "game", g: s.game === "concurso" ? "c" : "r", title: String(s.title || "").trim(), bg: s.bg === "theme" ? "t" : "d" };
+    var o = { type: "game", g: s.game === "concurso" ? "c" : "r", title: String(s.title || "").trim() };
+    var th = p.theme || CS.DEFAULT_THEME, fb = CS.bgOf(null, th), fr = fb.preset ? CS.fondoReady(fb.preset, fb.th) : null;
+    o.radius = th.radius; o.bgImg = F.img(fb.asset); o.veil = fb.asset ? fb.veil : null; o.fondo = fr ? F.file(fr.blob, { ext: "svg", key: "fondo-" + fb.preset }) : null;
     if (s.grade === "count" && s.br == null) { o.gr = 1; o.gp = Math.round(CS.num(s.pct, 1, 100, 70)); }
     if (o.g === "r") {
       o.tr = s.tries; if (s.typo) { o.ty = 1; }
@@ -177,6 +179,7 @@
       var secs = p.sections || [];
       o.lv = s.qs.map(function (q) {
         var x = { q: q.q.trim(), o: q.o.map(function (t) { return t.trim(); }), k: q.k, d: q.d };
+        var r = CS.Img.forEngine(q.img, F.img); if (r) { x.img = r; }
         if (q.e.trim()) { x.e = q.e.trim(); } if (s.call && q.c.trim()) { x.c = q.c.trim(); }
         var si = q.rv ? secs.findIndex(function (z) { return z.id === q.rv; }) : -1; if (si >= 0) { x.rv = si; x.rvn = String(secs[si].name || "").trim(); }
         return x;
@@ -196,31 +199,36 @@
   J.anyCount = function (p) { return !!p && (p.slides || []).some(J.counts); };
 
   J.draw = function (ctx, s, o) {
-    var W = o.W, H = o.H, fs = o.fs, font = function (w, px) { return w + " " + fs(px) + "px " + CS.fontStack("Manrope"); };
-    ctx.fillStyle = s.bg === "theme" ? o.dark || "#1F201F" : "#1F201F"; ctx.fillRect(0, 0, W, H);
-    ctx.textBaseline = "top"; ctx.textAlign = "left"; ctx.fillStyle = "#ffffff";
-    ctx.font = font("700", 15); ctx.fillText((s.game === "rosco" ? CS.ct("ROSCO DE PALABRAS", o.lang) : CS.ct("CONCURSO POR NIVELES", o.lang)), o.pad, o.pad * 0.8);
-    ctx.font = font("700", 30); (o.wrap(ctx, s.title || "…", W * 0.45) || []).slice(0, 3).forEach(function (l, i) { ctx.fillText(l, o.pad, o.pad * 0.8 + fs(30) + i * fs(38)); });
+    var W = o.W, H = o.H, p = P(), th = (p && p.theme) || CS.DEFAULT_THEME, S = window.CurioseaScorm, c = S.gameColors(th), fb = CS.bgOf(null, th), D = CS.LayoutDraw;
+    var hf = function (px) { return (th.fontHead === "DM Serif Display" ? "400 " : "700 ") + px + "px " + CS.fontStack(th.fontHead); }, bf = function (px) { return "400 " + px + "px " + CS.fontStack(th.fontBody); };
+    function disc(x, y, d, fill, line) { ctx.beginPath(); ctx.arc(x, y, d / 2, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); if (line) { ctx.strokeStyle = line; ctx.lineWidth = Math.max(0.75, d * 0.04); ctx.stroke(); } }
+    ctx.fillStyle = c.bg; ctx.fillRect(0, 0, W, H);
+    var fr = fb.preset ? CS.fondoReady(fb.preset, fb.th) : null, im = fr ? fr.img : fb.asset ? CS.image(fb.asset) : null;
+    if (fb.preset && !fr && CS.onFondoReady) { CS.loadFondo(fb.preset, fb.th).then(function (r) { if (r && r.img) { CS.onFondoReady(); } }); }
+    if (im) { var v = fb.asset && fb.veil && fb.veil.a > 0 ? [fb.veil.dark ? 1 : 0, fb.veil.a] : null; D.drawCover(ctx, im, 0, 0, W, H, "cover"); if (v) { ctx.fillStyle = (v[0] ? "rgba(20,20,20," : "rgba(255,255,255,") + v[1] + ")"; ctx.fillRect(0, 0, W, H); } ctx.globalAlpha = S.gameVeil(th, !!fr, v); ctx.fillStyle = c.bg; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+    var x0 = W * 0.05, fz = H * 0.066; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillStyle = c.tx; ctx.font = hf(fz);
+    var ls = (o.wrap(ctx, s.title || "…", W * 0.4) || []).slice(0, 3), y = H * 0.46 - (ls.length - 1) * fz * 0.6;
+    ls.forEach(function (l, i) { ctx.fillText(l, x0, y + i * fz * 1.15); }); y += (ls.length - 1) * fz * 1.15;
+    ctx.font = bf(H * 0.033); ctx.fillStyle = im ? c.tx : c.sub; ctx.fillText(s.game === "rosco" ? CS.ct("Rosco de palabras", o.lang) : CS.ct("Concurso por niveles", o.lang), x0, y + H * 0.065);
+    var bw = W * 0.095, bh = H * 0.068, by = y + H * 0.105, r = bh / 2; ctx.beginPath(); ctx.arc(x0 + r, by + r, r, Math.PI / 2, Math.PI * 1.5); ctx.arc(x0 + bw - r, by + r, r, -Math.PI / 2, Math.PI / 2); ctx.closePath(); ctx.fillStyle = th.primary; ctx.fill();
+    ctx.textBaseline = "middle"; ctx.textAlign = "center"; ctx.fillStyle = CS.onColor(th.primary); ctx.font = "600 " + H * 0.027 + "px " + CS.fontStack(th.fontBody); ctx.fillText(CS.ct("Empezar", o.lang), x0 + bw / 2, by + r + 1);
     if (s.game === "rosco") {
-      var A = ab(P()).split(""), has = {}, R = Math.min(W * 0.22, H * 0.4), cx = W * 0.72, cy = H * 0.5, d = R * 0.2;
+      var A = ab(p).split(""), has = {}, n = s.items.length, R = H * 0.33, cx = W * 0.745, cy = H * 0.5, d = R * 0.19;
       s.items.forEach(function (it) { has[it.l] = 1; });
-      ctx.fillStyle = "#2C2D2C"; ctx.beginPath(); ctx.arc(cx, cy, R * 0.6, 0, Math.PI * 2); ctx.fill();
-      ctx.textAlign = "center"; ctx.textBaseline = "middle";
       A.forEach(function (l, i) {
-        var a = -Math.PI / 2 + i * 2 * Math.PI / A.length, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
-        ctx.beginPath(); ctx.arc(x, y, d / 2, 0, Math.PI * 2);
-        if (has[l]) { ctx.fillStyle = i === 0 ? "#A8EB58" : "#3A3C3A"; ctx.fill(); } else { ctx.strokeStyle = "#3A3D3A"; ctx.lineWidth = 1; ctx.stroke(); }
-        ctx.fillStyle = has[l] ? (i === 0 ? "#191919" : "#ffffff") : "#7D827D"; ctx.font = "700 " + Math.max(6, d * 0.5) + "px " + CS.fontStack("Manrope"); ctx.fillText(l, x, y + 1);
+        var a = -Math.PI / 2 + i * 2 * Math.PI / A.length, x = cx + R * Math.cos(a), yy = cy + R * Math.sin(a);
+        disc(x, yy, d, has[l] ? c.sf : c.no, has[l] ? c.bd : null);
+        ctx.fillStyle = has[l] ? c.tx : c.nt; ctx.font = hf(d * 0.44); ctx.fillText(l, x, yy + d * 0.03);
       });
-      ctx.fillStyle = "#ffffff"; ctx.font = "700 " + R * 0.5 + "px " + CS.fontStack("Manrope"); ctx.fillText(s.items[0] ? s.items[0].l : "A", cx, cy + 2);
+      ctx.fillStyle = c.tx; ctx.font = hf(R * 0.5); ctx.fillText(String(n), cx, cy - R * 0.05); ctx.font = bf(R * 0.1); ctx.fillStyle = im ? c.tx : c.sub; ctx.fillText(CS.ct(n === 1 ? "letra" : "letras", o.lang), cx, cy + R * 0.32);
     } else {
-      var n = s.levels, bw = W * 0.36, x0 = W * 0.58, rh = Math.min(fs(26), (H - o.pad * 2) / n - 4), y0 = (H - n * (rh + 4)) / 2, sf = J.safeList(s);
-      for (var m = n; m >= 1; m--) {
-        var y = y0 + (n - m) * (rh + 4), w = bw * (0.62 + 0.38 * (m - 1) / Math.max(1, n - 1));
-        ctx.fillStyle = m === 1 ? "#A8EB58" : "#2A2C2A"; ctx.fillRect(x0 + bw - w, y, w, rh);
-        if (sf.indexOf(m) >= 0 || m === n) { ctx.strokeStyle = "#F8F8F8"; ctx.lineWidth = 1.5; ctx.strokeRect(x0 + bw - w, y, w, rh); }
-        ctx.fillStyle = m === 1 ? "#191919" : "#F8F8F8"; ctx.font = font("700", 12); ctx.textBaseline = "middle"; ctx.textAlign = "right";
-        ctx.fillText(String(J.PTS[n][m - 1]).replace(/\B(?=(\d{3})+(?!\d))/g, o.en ? "," : o.lang === "fr" ? "\u202f" : "."), x0 + bw - 6, y + rh / 2); ctx.textAlign = "left"; ctx.fillText(String(m), x0 + bw - w + 6, y + rh / 2);
+      var L = s.levels, st = Math.min(H * 0.08, H * 0.86 / L), dd = Math.min(H * 0.06, st * 0.76), px = W * 0.645, top = (H - L * st) / 2 + st / 2, sf = J.safeList(s);
+      ctx.strokeStyle = c.ln; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px, top); ctx.lineTo(px, top + (L - 1) * st); ctx.stroke();
+      for (var m = L; m >= 1; m--) {
+        var ym = top + (L - m) * st, sg = sf.indexOf(m) >= 0 || m === L; disc(px, ym, dd, c.sf, c.bd);
+        ctx.textAlign = "center"; ctx.fillStyle = c.tx; ctx.font = hf(dd * 0.44); ctx.fillText(String(m), px, ym + dd * 0.03);
+        ctx.textAlign = "left"; ctx.font = (sg ? "700 " : "400 ") + st * 0.36 + "px " + CS.fontStack(th.fontBody); ctx.fillText(String(J.PTS[L][m - 1]).replace(/\B(?=(\d{3})+(?!\d))/g, o.en ? "," : o.lang === "fr" ? "\u202f" : "."), px + dd, ym);
+        if (sg) { ctx.font = bf(st * 0.31); ctx.fillStyle = im ? c.tx : c.sub; ctx.fillText(CS.ct(m === L ? "final" : "puntos seguros", o.lang), px + dd + W * 0.095, ym); }
       }
     }
     ctx.textAlign = "left"; ctx.textBaseline = "top";
@@ -235,19 +243,20 @@
   var COLS = {
     rosco: { es: ["letra", "tipo", "definicion", "respuesta", "otras_validas", "pista", "descripcion_imagen"], en: ["letter", "type", "definition", "answer", "other_answers", "hint", "image_description"],
       pt: ["letra", "tipo", "definicao", "resposta", "outras_validas", "dica", "descricao_imagem"], fr: ["lettre", "type", "definition", "reponse", "autres_reponses", "indice", "description_image"] },
-    concurso: { es: ["nivel", "dificultad", "pregunta", "opcion_a", "opcion_b", "opcion_c", "opcion_d", "correcta", "explicacion", "llamada"], en: ["level", "difficulty", "question", "option_a", "option_b", "option_c", "option_d", "correct", "explanation", "phone_a_friend"],
-      pt: ["nivel", "dificuldade", "pergunta", "opcao_a", "opcao_b", "opcao_c", "opcao_d", "correta", "explicacao", "ligacao"], fr: ["niveau", "difficulte", "question", "option_a", "option_b", "option_c", "option_d", "correcte", "explication", "appel"] }
+    concurso: { es: ["nivel", "dificultad", "pregunta", "opcion_a", "opcion_b", "opcion_c", "opcion_d", "correcta", "explicacion", "pista"], en: ["level", "difficulty", "question", "option_a", "option_b", "option_c", "option_d", "correct", "explanation", "hint"],
+      pt: ["nivel", "dificuldade", "pergunta", "opcao_a", "opcao_b", "opcao_c", "opcao_d", "correta", "explicacao", "dica"], fr: ["niveau", "difficulte", "question", "option_a", "option_b", "option_c", "option_d", "correcte", "explication", "indice"] }
   };
   var CL = ["es", "en", "pt", "fr"];
-  function colIx(K, x) { for (var i = 0; i < CL.length; i++) { var c = COLS[K][CL[i]].indexOf(x); if (c >= 0) { return c; } } return -1; }
+  var VIEJAS = { llamada: 9, phone_a_friend: 9, ligacao: 9, appel: 9 };
+  function colIx(K, x) { if (K === "concurso" && VIEJAS.hasOwnProperty(x)) { return VIEJAS[x]; } for (var i = 0; i < CL.length; i++) { var c = COLS[K][CL[i]].indexOf(x); if (c >= 0) { return c; } } return -1; }
   var TP = { c: ["contiene", "contains", "contem", "contient"], s: ["empieza", "starts", "comeca", "commence"] };
   var DF = [["facil", "easy", "facile"], ["media", "medium", "moyenne"], ["dificil", "hard", "difficile"]];
   var TPL = {
     pt: { rosco: [["A", "começa", "O que se ajusta na cadeira para apoiar os pés no chão", "altura", "", "", ""], ["U", "contém", "Articulação que deve ficar reta ao digitar", "pulso", "pulsos", "Você gira quando dá tchau com a mão", "Mãos sobre um teclado"], ["Z", "contém", "Ela entra pela janela e pode refletir na tela", "luz", "", "", ""]],
-      concurso: [["1", "fácil", "O que é uma pausa ativa?", "Um descanso com movimento", "Um cochilo", "Um café", "Uma reunião", "A", "Mexer o corpo por alguns minutos", ""], ["6", "média", "De quanto em quanto tempo convém fazer uma pausa curta?", "A cada quatro horas", "Mais ou menos a cada hora", "Só no almoço", "Quando doer", "B", "Reduz o cansaço", "Marta: “Eu diria que é a B”"]],
+      concurso: [["1", "fácil", "O que é uma pausa ativa?", "Um descanso com movimento", "Um cochilo", "Um café", "Uma reunião", "A", "Mexer o corpo por alguns minutos", ""], ["6", "média", "De quanto em quanto tempo convém fazer uma pausa curta?", "A cada quatro horas", "Mais ou menos a cada hora", "Só no almoço", "Quando doer", "B", "Reduz o cansaço", "Pense em quanto tempo os olhos aguentam sem descansar"]],
       file: { rosco: "modelo-roda-de-palavras.csv", concurso: "modelo-quiz-por-niveis.csv" } },
     fr: { rosco: [["H", "commence", "Ce que l’on règle sur la chaise pour poser les pieds au sol", "hauteur", "", "", ""], ["P", "commence", "Articulation qui doit rester droite quand vous tapez", "poignet", "poignets", "Vous le tournez pour dire au revoir de la main", "Mains sur un clavier"], ["X", "contient", "Mouvement du bras ou du genou qui plie l’articulation", "flexion", "", "", ""]],
-      concurso: [["1", "facile", "Qu’est-ce qu’une pause active\u00a0?", "Une pause avec du mouvement", "Une sieste", "Un café", "Une réunion", "A", "Bouger son corps quelques minutes", ""], ["6", "moyenne", "À quelle fréquence faire une courte pause\u00a0?", "Toutes les quatre heures", "Environ toutes les heures", "Seulement au déjeuner", "Quand on a mal", "B", "Elle réduit la fatigue", "Marta\u00a0: «\u00a0Je dirais la B\u00a0»"]],
+      concurso: [["1", "facile", "Qu’est-ce qu’une pause active\u00a0?", "Une pause avec du mouvement", "Une sieste", "Un café", "Une réunion", "A", "Bouger son corps quelques minutes", ""], ["6", "moyenne", "À quelle fréquence faire une courte pause\u00a0?", "Toutes les quatre heures", "Environ toutes les heures", "Seulement au déjeuner", "Quand on a mal", "B", "Elle réduit la fatigue", "Pensez au temps que vos yeux tiennent sans repos"]],
       file: { rosco: "modele-roue-des-mots.csv", concurso: "modele-defi-par-niveaux.csv" } }
   };
   J.templateName = function (kind, lang) { var K = kind === "concurso" ? "concurso" : "rosco", L = lk(lang); return TPL[L] ? TPL[L].file[K] : L === "en" ? (K === "rosco" ? "word-wheel" : "quiz-show") + "-template.csv" : "plantilla-" + K + ".csv"; };
@@ -263,7 +272,7 @@
       rows.push(en ? ["Y", "contains", "Part of the body that gets tired from screens", "eyes", "", "", ""] : ["Z", "contiene", "Parte del cuerpo que giramos despacio", "cabeza", "", "", ""]);
     } else {
       rows.push(en ? ["1", "easy", "What is an active break?", "A break with movement", "A nap", "A coffee", "A meeting", "A", "Moving your body for a few minutes", ""] : ["1", "facil", "¿Qué es una pausa activa?", "Un descanso con movimiento", "Una siesta", "Un café", "Una reunión", "A", "Mover el cuerpo unos minutos", ""]);
-      rows.push(en ? ["6", "medium", "How often should you take a short break?", "Every four hours", "About once an hour", "Only at lunchtime", "When it hurts", "B", "It reduces fatigue", "Marta: «I would say B»"] : ["6", "media", "¿Cada cuánto conviene una pausa breve?", "Cada cuatro horas", "Más o menos cada hora", "Solo al comer", "Cuando duela", "B", "Reduce la fatiga", "Marta: «Diría que la B»"]);
+      rows.push(en ? ["6", "medium", "How often should you take a short break?", "Every four hours", "About once an hour", "Only at lunchtime", "When it hurts", "B", "It reduces fatigue", "Think how long your eyes can go without a rest"] : ["6", "media", "¿Cada cuánto conviene una pausa breve?", "Cada cuatro horas", "Más o menos cada hora", "Solo al comer", "Cuando duela", "B", "Reduce la fatiga", "Piensa en cuánto aguantan los ojos sin descansar"]);
     }
     return new Blob(["﻿" + rows.map(function (r) { return r.map(cell).join(";"); }).join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" });
   };
@@ -454,7 +463,7 @@
   }
   function pasteList(s, c) {
     var R = s.game === "rosco", ta = h("textarea", { id: "jg-paste", rows: "8", class: "jg-ta", spellcheck: "false", "aria-describedby": "jg-paste-h" });
-    var hint = h("p", { class: "hint", id: "jg-paste-h", text: R ? "Una línea por letra: «Respuesta: definición». La letra se pone sola. Para elegirla: «B | Brillo | Ajuste de la pantalla». Para «Contiene»: «Z (contiene) | Cabeza | …». Lo que va tras un punto y coma se guarda como otra respuesta válida (Muñeca; muñecas: …). También vale pegar desde Excel." : "Una línea por pregunta, con las columnas de la plantilla (nivel, dificultad, pregunta, opciones A a D, correcta, explicación y llamada), separadas por tabuladores (al copiar de Excel) o por punto y coma." });
+    var hint = h("p", { class: "hint", id: "jg-paste-h", text: R ? "Una línea por letra: «Respuesta: definición». La letra se pone sola. Para elegirla: «B | Brillo | Ajuste de la pantalla». Para «Contiene»: «Z (contiene) | Cabeza | …». Lo que va tras un punto y coma se guarda como otra respuesta válida (Muñeca; muñecas: …). También vale pegar desde Excel." : "Una línea por pregunta, con las columnas de la plantilla (nivel, dificultad, pregunta, opciones A a D, correcta, explicación y pista), separadas por tabuladores (al copiar de Excel) o por punto y coma." });
     win("Pegar lista", [h("div", { class: "field" }, [h("label", { for: "jg-paste", text: R ? "Letras" : "Preguntas" }), ta, hint])], [
       { label: "Cancelar", ghost: true, on: function () { dlg.close(); } },
       { label: "Revisar", on: function () {
@@ -507,9 +516,7 @@
     card.appendChild(top);
     var ti = h("input", { type: "text", id: "jg-title", maxlength: String(MAXT.title) }); ti.value = s.title || "";
     ti.addEventListener("input", function () { s.title = ti.value; c.touch(); c.paint(); });
-    var bg = h("select", { id: "jg-bg" }); [["dark", "Oscuro de Lienzoo"], ["theme", "Color del tema (oscurecido)"]].forEach(function (o) { var op = h("option", { value: o[0], text: o[1] }); if (s.bg === o[0]) { op.selected = true; } bg.appendChild(op); });
-    bg.addEventListener("change", function () { s.bg = bg.value === "theme" ? "theme" : "dark"; c.touch(); });
-    card.appendChild(h("div", { class: "jg-2" }, [h("div", { class: "field" }, [h("label", { for: "jg-title", text: "Título" }), ti]), h("div", { class: "field" }, [h("label", { for: "jg-bg", text: "Fondo" }), bg])]));
+    card.appendChild(h("div", { class: "field" }, [h("label", { for: "jg-title", text: "Título" }), ti, h("p", { class: "hint", text: "Sale en el inicio del juego. La letra, los colores y el fondo son los del curso (pestaña Diseño)." })]));
     var bar = h("div", { class: "jg-bar" });
     if (R) {
       var free = ab(p).split("").filter(function (l) { return !s.items.some(function (x) { return x.l === l; }); });
@@ -582,7 +589,7 @@
     s.qs.forEach(function (q, n) {
       var isOpen = !!open[q.id];
       var lv = h("td", { class: "jg-lv" }, [cl("Nivel"), h("b", { text: String(n + 1) })]);
-      if (sf.indexOf(n + 1) >= 0) { var sh = h("span", { class: "jg-shield", title: "Meta segura" }); sh.appendChild(ic(IC.shield)); lv.appendChild(sh); lv.appendChild(h("span", { class: "visually-hidden", text: " (meta segura)" })); }
+      if (sf.indexOf(n + 1) >= 0) { var sh = h("span", { class: "jg-shield", title: "Puntos seguros" }); sh.appendChild(ic(IC.shield)); lv.appendChild(sh); lv.appendChild(h("span", { class: "visually-hidden", text: " (puntos seguros)" })); }
       var dsel = h("select", { id: "jg-df-" + q.id, "aria-label": "Dificultad del nivel " + (n + 1) });
       [["0", "Fácil"], ["1", "Media"], ["2", "Difícil"]].forEach(function (o) { var op = h("option", { value: o[0], text: o[1] }); if (String(q.d) === o[0]) { op.selected = true; } dsel.appendChild(op); });
       dsel.addEventListener("change", function () { q.d = parseInt(dsel.value, 10) || 0; c.touch(); });
@@ -604,10 +611,12 @@
         var rv = h("select", { id: "jg-rv-" + q.id }); rv.appendChild(h("option", { value: "", text: "Ninguno" }));
         secs.forEach(function (z, i) { var op = h("option", { value: z.id, text: "Sección " + (i + 1) + " · " + CS.au(String(z.name || "").slice(0, 60)) }); if (q.rv === z.id) { op.selected = true; } rv.appendChild(op); });
         rv.addEventListener("change", function () { if (!rv.value) { delete q.rv; } else if (secs.some(function (z) { return z.id === rv.value; })) { q.rv = rv.value; } c.touch(); });
+        var sl = CS.Img.slots(s).filter(function (x) { return x.owner === q; })[0], pk = sl ? CS.ImagePicker.field(sl, c.pickerOpts(function () { c.paint(); })) : null;
         tb.appendChild(h("tr", { class: "on jg-more" }, [h("td"), h("td", { colspan: "4" }, [fs, h("div", { class: "jg-2" }, [
-          h("div", { class: "field" }, [h("label", { for: ca.id }, ["Llamada ", h("span", { class: "hint-in", text: s.call ? "opcional: quién y qué dice (sin texto, el comodín no sale en esta pregunta)" : "(el comodín «Llamada» está apagado en los ajustes)" })]), ca]),
+          h("div", { class: "field" }, [h("label", { for: ca.id }, ["Pista ", h("span", { class: "hint-in", text: s.call ? "opcional: sin texto, el comodín no sale en esta pregunta" : "(el comodín «Pista» está apagado en los ajustes)" })]), ca]),
           h("div", { class: "field" }, [h("label", { for: ex.id }, ["Explicación ", h("span", { class: "hint-in", text: "se ve tras responder" })]), ex]),
-          h("div", { class: "field" }, [h("label", { for: rv.id, text: "Enlace para repasar" }), rv, secs.length ? null : h("p", { class: "hint", text: "Sin secciones en el curso: crea secciones para enlazarlas." })])])])]));
+          h("div", { class: "field" }, [h("label", { for: rv.id, text: "Enlace para repasar" }), rv, secs.length ? null : h("p", { class: "hint", text: "Sin secciones en el curso: crea secciones para enlazarlas." })])]),
+          pk ? h("div", { class: "jg-pick" }, [pk]) : null])]));
       }
     });
     function move(n, d) { var m = n + d; if (m < 0 || m >= s.qs.length) { return; } CS.History.commit(); var t = s.qs[n]; s.qs[n] = s.qs[m]; s.qs[m] = t; c.touch(); CS.History.commit(); c.rerender((d < 0 ? "jg-up-" : "jg-dn-") + t.id); c.announce("Pregunta movida al nivel " + (m + 1) + "."); }
@@ -643,11 +652,11 @@
       kids.push(seg("jg-lv", "Niveles", J.LEVELS.map(function (n) { return [String(n), String(n)]; }), String(s.levels), function (v) { setLevels(s, parseInt(v, 10), c); }));
       var sfs = h("select", { id: "jg-safe" }); J.SAFE[s.levels].forEach(function (v) { var o = h("option", { value: v, text: v ? v.split(",").join(v.split(",").length > 2 ? ", " : " y ").replace(/, (\d+)$/, " y $1") : "Ninguna" }); if (s.safe === v) { o.selected = true; } sfs.appendChild(o); });
       sfs.addEventListener("change", function () { if (J.SAFE[s.levels].indexOf(sfs.value) >= 0) { s.safe = sfs.value; again("jg-safe"); c.rerender(null, true); } });
-      kids.push(h("div", { class: "field" }, [h("label", { for: "jg-safe", text: "Metas seguras" }), sfs]));
+      kids.push(h("div", { class: "field" }, [h("label", { for: "jg-safe", text: "Niveles con puntos seguros" }), sfs]));
       var ll = h("fieldset", { class: "jg-ll" }, [h("legend", { text: "Comodines" })]);
-      ll.appendChild(chk("jg-l50", "50 %", s.l50, function (v) { s.l50 = v; c.touch(); }));
+      ll.appendChild(chk("jg-l50", "Quitar dos", s.l50, function (v) { s.l50 = v; c.touch(); }));
       var noCall = s.qs.filter(function (q) { return !String(q.c || "").trim(); }).length;
-      ll.appendChild(chk("jg-call", "Llamada", s.call, function (v) { s.call = v; c.touch(); c.rerender(null, true); c.reprops("jg-call"); }, s.call && noCall ? (noCall === s.levels ? "Ningún nivel tiene el texto de la llamada: el comodín no saldrá. Escríbelo en «▾» de cada nivel." : noCall === 1 ? "1 nivel no tiene el texto de la llamada: en él no sale este comodín." : noCall + " niveles no tienen el texto de la llamada: en ellos no sale este comodín.") : null));
+      ll.appendChild(chk("jg-call", "Pista", s.call, function (v) { s.call = v; c.touch(); c.rerender(null, true); c.reprops("jg-call"); }, s.call && noCall ? (noCall === s.levels ? "Ningún nivel tiene el texto de la pista: el comodín no saldrá. Escríbelo en «▾» de cada nivel." : noCall === 1 ? "1 nivel no tiene el texto de la pista: en él no sale este comodín." : noCall + " niveles no tienen el texto de la pista: en ellos no sale este comodín.") : null));
       ll.appendChild(chk("jg-aud", "Público (votos simulados)", s.aud, function (v) { s.aud = v; c.touch(); }));
       kids.push(ll);
       var cnt = s.grade === "count";
@@ -660,7 +669,7 @@
       var pc = h("input", { type: "number", id: "jg-pct", min: "1", max: "100", step: "1", class: "x-num", "aria-describedby": "jg-pct-h" }); pc.value = String(s.pct);
       pc.addEventListener("change", function () { var v = parseInt(pc.value, 10); s.pct = isFinite(v) ? Math.max(1, Math.min(100, v)) : 70; pc.value = String(s.pct); c.touch(); });
       kids.push(h("div", { class: "field" }, [h("label", { for: "jg-pct", text: "Acertado si llega al (%)" }), pc,
-        h("p", { class: "hint", id: "jg-pct-h", text: "Con cuestionario final, el juego cuenta como una pregunta más, acertada si el alumno llega a este %. Sin cuestionario, la nota es aciertos/total. Los puntos nunca van al LMS." + (R ? "" : " Si cuenta: siempre «Sigue jugando» y sin «Plantarme».") })]));
+        h("p", { class: "hint", id: "jg-pct-h", text: "Con cuestionario final, el juego cuenta como una pregunta más, acertada si el alumno llega a este %. Sin cuestionario, la nota es aciertos/total. Los puntos nunca van al LMS." + (R ? "" : " Si cuenta: siempre «Sigue jugando» y sin «Me planto».") })]));
     } else { kids.push(h("p", { class: "hint", text: "Práctica: no envía nada al LMS; cuenta como diapositiva vista." })); }
     kids.push(h("button", { type: "button", class: "btn ghost sm jg-try", id: "jg-try", text: "Probar como alumno", onclick: function () { CS.App.preview("one"); } }));
     if (R) { kids.push(miniRing(s)); }
