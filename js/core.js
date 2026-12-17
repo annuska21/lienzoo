@@ -279,6 +279,7 @@
     if (fp && fp.asset) { ids.push(fp.asset); }
     ((slide && slide.elements) || []).concat((slide && slide.cells) || []).forEach(function (e) { ids = ids.concat(CS.elementAssets ? CS.elementAssets(e, which === "pdf" ? "pdf" : true) : []); });
     if (slide && CS.Img && slide.type !== "layout") { ids = ids.concat(CS.Img.assetsOf(slide, which === "pdf" ? "pdf" : "canvas")); }
+    if (CS.Tpl && CS.Editor && CS.Editor.project) { ids = ids.concat(CS.Tpl.assets(CS.Editor.project, slide)); }
     return ids;
   };
   CS.ensureImages = function (slide, key, which) {
@@ -489,6 +490,7 @@
       (s.elements || []).concat(s.cells || []).forEach(function (e) { CS.elementAssets(e).forEach(function (id) { used.add(id); }); });
       if (CS.Img) { CS.Img.assetsOf(s, "all").forEach(function (id) { used.add(id); }); }
     });
+    if (CS.Tpl) { CS.Tpl.allAssets(project).forEach(function (id) { used.add(id); }); }
     if (project.trm && CS.Idiomas) { CS.Idiomas.layerResources(project).assets.forEach(function (id) { used.add(id); }); }
     return used;
   };

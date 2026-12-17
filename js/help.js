@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   var CS = window.CS, App = CS.App, E = CS.Editor;
-  var VER = "1.3.4";
+  var VER = "1.3.5";
   var $ = function (id) { return document.getElementById(id); };
   function limpiaTexto(t) {
     return String(t == null ? "" : t).replace(/[\u0000-\u001f\u007f]+/g, " ")

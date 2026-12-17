@@ -415,16 +415,16 @@
     });
     return out;
   }
-  function drawCard(ctx, slide, project, s) {
+  function drawCard(ctx, slide, project, s, plain) {
     var W = project.size.w * s, H = project.size.h * s;
     var accent = CS.color(project.accent, "#1a73c9");
     var L = (window.CurioseaScorm && CurioseaScorm.labels[CS.cl(project.lang)]) || { question: "Pregunta" };
-    ctx.fillStyle = "#f4f5f7"; ctx.fillRect(0, 0, W, H);
+    if (!plain) { ctx.fillStyle = "#f4f5f7"; ctx.fillRect(0, 0, W, H); }
     var pad = W * 0.07, cw = W - pad * 2;
     ctx.fillStyle = "#ffffff";
     ctx.beginPath();
     if (ctx.roundRect) { ctx.roundRect(pad * 0.6, pad * 0.6, W - pad * 1.2, H - pad * 1.2, 18 * s); } else { ctx.rect(pad * 0.6, pad * 0.6, W - pad * 1.2, H - pad * 1.2); }
-    ctx.fill();
+    if (!plain) { ctx.fill(); }
     var y = pad * 1.3;
     ctx.textBaseline = "top";
     var k = Math.min(project.size.w / 960, project.size.h / 540);
@@ -618,6 +618,20 @@
     }
   }
 
+  function tplCard(ctx, slide, project, s) {
+    var T = CS.Tpl, W = project.size.w * s, H = project.size.h * s, full = slide.type === "cover" || (slide.type === "result" && slide.d === "image");
+    if (full) { drawCard(ctx, slide, project, s); T.draw(ctx, project, slide, s); return; }
+    var fb = CS.bgOf({ type: "layout", bg: { mode: "course" }, tpl: true }, project.theme), z = T.zone(project), sd = T.sides(project, slide);
+    ctx.fillStyle = fb.color; ctx.fillRect(0, 0, W, H); var im = fb.asset ? CS.image(fb.asset) : null; if (im) { CS.LayoutDraw.drawCover(ctx, im, 0, 0, W, H, "cover"); }
+    if (!sd) { z = { x: 0, y: 0, w: project.size.w, h: project.size.h }; }
+    var jg = slide.type === "game", llena = T.llena(project), fondo = !jg && !llena && (T.ownBg(project.tpl) || T.otro(fb.color, "#ffffff"));
+    if (fondo) { ctx.fillStyle = "#ffffff"; ctx.beginPath(); CS.LayoutDraw.rr(ctx, z.x * s, z.y * s, z.w * s, z.h * s, 12 * s); ctx.fill(); }
+    if (jg && !T.ownBg(project.tpl)) { CS.Juegos.draw(ctx, { type: "game", game: slide.game, title: " ", items: [], qs: [], cards: [], sides: [], solo: true }, { W: W, H: H }); }
+    T.draw(ctx, project, slide, s);
+    var k = Math.min(1, Math.max(z.w / project.size.w, z.h / project.size.h)), p2 = Object.create(project); p2.size = { w: z.w / k, h: z.h / k };
+    ctx.save(); ctx.translate(z.x * s, z.y * s); ctx.beginPath(); ctx.rect(0, 0, z.w * s, z.h * s); ctx.clip(); if (jg && (!T.ownBg(project.tpl) || llena)) { slide = Object.assign({}, slide, { sinFondo: true }); } drawCard(ctx, slide, p2, s * k, true); ctx.restore();
+  }
+
   R.drawVideoBox = drawVideo;
 
   R.drawSlide = function (ctx, slide, project, s, opts) {
@@ -628,8 +642,9 @@
     if (slide.type === "content" && slide.bg && slide.bg.mode === "none" && project.theme) { R.rtBg = CS.color(project.theme.bg, "#ffffff"); }
     ctx.save();
     if (!opts.keep) { ctx.clearRect(0, 0, W, H); }
+    if (opts.onlyEls) { R.drawOrder(slide.elements || []).forEach(function (el) { R.drawElement(ctx, el, s, {}); }); ctx.restore(); return; }
     if (slide.type === "layout") { var over = R.drawLayoutSlide(ctx, slide, project, s, opts); ctx.restore(); return over; }
-    if (slide.type !== "content") { drawCard(ctx, slide, project, s); ctx.restore(); return; }
+    if (slide.type !== "content") { if (CS.Tpl && CS.Tpl.shown(project, slide)) { tplCard(ctx, slide, project, s); } else { drawCard(ctx, slide, project, s); } ctx.restore(); return; }
     if (!opts.noFrame && CS.framed(slide, project)) { drawFramed(ctx, slide, project, s, opts, W, H); ctx.restore(); return; }
     var cf = slide.bg && slide.bg.mode === "course" && CS.bgOf ? CS.bgOf(slide, project.theme) : null;
     if (cf) {
@@ -652,6 +667,7 @@
         ctx.drawImage(bmp, dx, dy, dw, dh);
       }
     }
+    if (CS.Tpl && !opts.noTpl && CS.Tpl.shown(project, slide)) { CS.Tpl.draw(ctx, project, slide, s); }
     R.drawOrder(slide.elements || []).forEach(function (el) {
       if (opts.skip && opts.skip.has(el.id)) { return; }
       R.drawElement(ctx, el, s, { hideText: opts.hideText && opts.hideText.has(el.id), pdfNote: opts.pdfNote });

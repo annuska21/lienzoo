@@ -22,8 +22,9 @@
     if (p.quizIntro && typeof p.quizIntro === "object") { P(p.quizIntro, "_c.quizIntro", "title", 200, -1); P(p.quizIntro, "_c.quizIntro", "text", 2000, -1); }
     if (p.ptIntro && typeof p.ptIntro === "object") { P(p.ptIntro, "_c.ptIntro", "title", 200, -1); P(p.ptIntro, "_c.ptIntro", "text", 2000, -1); }
     (Array.isArray(p.sections) ? p.sections : []).forEach(function (x) { if (x && typeof x.id === "string") { P(x, "_s." + x.id, "name", 80, -1); } });
-    (p.slides || []).forEach(function (s, si) {
+    (p.slides || []).concat(p.tpl ? [p.tpl] : []).forEach(function (s, si) {
       if (!s || typeof s.id !== "string") { return; }
+      if (s === p.tpl) { si = -1; }
       var k = s.id;
       P(s, k, "name", 300, si);
       switch (s.type) {
@@ -136,8 +137,9 @@
     function V(o, k, si, cls) { if (!o) { return; } if (o.source === "embed" && typeof o.page === "string" && o.page) { M(k + ".embed", "incrustado", o, "page", si); } if (typeof o.media === "string" && o.media) { M(k + ".media", cls, o, "media", si); } if (typeof o.captions === "string" && o.captions) { M(k + ".captions", "subtitulos", o, "captions", si); } A(o, k, "poster", si); }
     function img(o, k, f, si) { if (o && o[f] && typeof o[f] === "object") { A(o[f], k + "." + f, "asset", si); } }
     function arr(a, k, fn) { segs(a).forEach(function (sg, i) { if (sg) { fn(a[i], k + "." + sg); } }); }
-    (p.slides || []).forEach(function (s, si) {
+    (p.slides || []).concat(p.tpl ? [p.tpl] : []).forEach(function (s, si) {
       if (!s || typeof s.id !== "string") { return; }
+      if (s === p.tpl) { si = -1; }
       var k = s.id;
       if (s.bg && typeof s.bg === "object") { A(s.bg, k + ".bg", "asset", si); }
       if (s.type === "content") {

@@ -88,7 +88,7 @@
     return ch.length ? ch[0].id : null;
   }
   function restoreFocus(f, prev, entry) {
-    var s = E.project.slides[E.cur];
+    var s = E.slideNow();
     var has = function (id) { return !!id && els(s).some(function (e) { return e.id === id; }); };
     var keep = f.sel && E.cur === f.slide && has(f.sel), want = keep ? f.sel : affected(prev, s, entry && entry.sel);
     if (!keep && !want && entry && has(entry.sel)) { want = entry.sel; }

@@ -5,7 +5,7 @@
   var bar = $("toolbar"), kindEl = $("ctx-kind"), items = $("ctx-items"), ins = $("insert-tools"), endBox = $("ctx-end"), optBtn = $("btn-opts"), addBox = $("ctx-add");
   $("add-el").addEventListener("click", function (ev) { if (CS.Anadir) { CS.Anadir.openElements(null, ev.currentTarget); } });
   function LE() { return CS.LayoutEditor; }
-  function slide() { return E.project && E.project.slides[E.cur]; }
+  function slide() { return E.slideNow(); }
   var NS = "http://www.w3.org/2000/svg";
   function icon(d) {
     var s = document.createElementNS(NS, "svg");
@@ -112,7 +112,7 @@
         if (d !== "theme" && d !== "center") { out.push(btn("pz-img", ["Cambiar imagen"], { tip: "Imagen de la portada", on: function () { Pz.changeImage(); } })); }
         else { out.push(h("span", { class: "ctx-note", text: "Diseño sin imagen" })); }
       } else {
-        out.push(btn("pz-design", ["Usar una plantilla"], { tip: "Pon delante una portada con uno de los 6 diseños (esta se queda como diapositiva normal)", on: function () { Pz.setCoverDesign("full"); } }));
+        out.push(btn("pz-design", ["Elegir un diseño"], { tip: "Pon delante una portada con uno de los 6 diseños (esta se queda como diapositiva normal)", on: function () { Pz.setCoverDesign("full"); } }));
       }
       return true;
     }
@@ -174,10 +174,11 @@
     } else if (s.type === "content") {
       out.push(btn("bg", ["Fondo"], { tip: "Fondo de esta diapositiva", controls: "props", on: function (b) { openAt(b, "pf-fondo"); } }));
     }
-    if (CS.Piezas && CS.Piezas.pieceOf(E.project, E.cur) === "cover") { out.push(sep()); pieceItems(c, out); }
+    if (!E.tplOn && CS.Piezas && CS.Piezas.pieceOf(E.project, E.cur) === "cover") { out.push(sep()); pieceItems(c, out); }
   }
 
   function fmt(c, cmd) {
+    if (cmd === "link" && E.tplOn) { return; }
     var r = E.rtEditing;
     if (r && r.ctl && r.key === "title" && (cmd === "ul" || cmd === "link")) { E.finishEditing(false); r = null; }
     if (!(r && r.ctl)) {
@@ -199,6 +200,7 @@
       btn("fl", [icon(IC.ul)], { cls: "ctx-fmt", label: "Lista", tip: "Lista con viñetas", on: function () { fmt(c, "ul"); } }),
       btn("fk", [icon(IC.link)], { cls: "ctx-fmt", label: "Enlace", tip: "Enlace · Ctrl+K", on: function () { fmt(c, "link"); } })
     ];
+    if (E.tplOn) { f.pop(); }
     f.forEach(function (b) { out.push(b); });
   }
 
@@ -326,7 +328,8 @@
       }
       else if (k === "video" && c.where === "free") { out.push(btn("pos", ["Posición"], { tip: "Posición y tamaño exactos", controls: "props", on: function (b) { openAt(b, $("p-x")); } })); }
     }
-    if (c.where === "cell" && CS.Anim) { if (out.length) { out.push(sep()); } out.push(CS.Anim.button(c.el, btn)); }
+    if (E.tplOn) { CS.Tpl.barItems(c, out, btn, chk, sep); }
+    else if (c.where === "cell" && CS.Anim) { if (out.length) { out.push(sep()); } out.push(CS.Anim.button(c.el, btn)); }
     else if (CS.Anim) {
       CS.Anim.close(false);
       if (c.s.type === "content") { if (out.length) { out.push(sep()); } out.push(CS.Anim.trButton(btn)); }

@@ -373,6 +373,8 @@
         valign: anchor === "ctr" ? "middle" : anchor === "b" ? "bottom" : "top",
         wrap: bAttr("wrap") !== "none"
       };
+      for (var bi = bodyPrs.length - 1, aj = null; bi >= 0 && !aj; bi--) { aj = kid(bodyPrs[bi], "spAutoFit") || kid(bodyPrs[bi], "normAutofit") || kid(bodyPrs[bi], "noAutofit"); }
+      if (aj && aj.localName === "spAutoFit" && res.wrap && paras.length === 1 && !paras[0].bullet && !paras[0].runs.some(function (r) { return /\n/.test(r.text); })) { res.una = true; }
       var na = bKid("normAutofit");
       if (na) {
         var fsc = intAttr(na, "fontScale", 100000) / 100000;
@@ -381,6 +383,17 @@
       return res;
     }
 
+    var una = [], medir = document.createElement("canvas").getContext("2d");
+    function ensanchar() {
+      una.splice(0).forEach(function (e) {
+        var sz = 0; e.paras[0].runs.forEach(function (r) { sz = Math.max(sz, r.size); });
+        if (e.h - e.inset.t - e.inset.b > sz * 1.2 * (e.paras[0].lnSpc || 1) * 1.6 || CS.Render.layoutText(medir, e, 1).lines.length < 2) { return; }
+        e.wrap = false; var tw = CS.Render.layoutText(medir, e, 1).lines[0].w * 1.02 + 1; delete e.wrap;
+        var nw = Math.min(W, tw + (e.paras[0].indent || 0) + e.inset.l + e.inset.r), d = nw - e.w, al = e.paras[0].align; if (d <= 0) { return; }
+        var c = al === "center" ? 0 : al === "right" ? -d / 2 : d / 2, a = (e.rot || 0) * Math.PI / 180, cx0 = e.x + e.w / 2 + c * Math.cos(a), cy0 = e.y + e.h / 2 + c * Math.sin(a);
+        e.w = nw; e.x = cx0 - nw / 2; e.y = cy0 - e.h / 2; if (!e.rot) { e.x = Math.max(0, Math.min(e.x, W - nw)); }
+      });
+    }
     function textElement(base, t) {
       var dom = null, best = -1;
       t.paras.forEach(function (p) { p.runs.forEach(function (r) { if (r.text.trim().length > best) { best = r.text.trim().length; dom = { r: r, p: p }; } }); });
@@ -388,6 +401,7 @@
       base.inset = t.inset;
       base.wrap = t.wrap;
       if (t.fontScale) { base.fontScale = t.fontScale; }
+      if (t.una) { una.push(base); }
       base.text = CS.plainText(base);
       base.style = CS.textStyle({ font: dom.r.font, size: dom.r.size, color: dom.r.color, bold: dom.r.bold, italic: dom.r.italic, align: dom.p.align, valign: t.valign });
       return base;
@@ -662,6 +676,7 @@
     }
 
     var ident = function (b) { return b; };
+    var crudo = [];
     var warnings = [];
     await CS.loadFonts([]);
     for (var si = 0; si < slidePaths.length; si++) {
@@ -691,7 +706,7 @@
       chartsDrawn = 0; chartsSkipped = 0; chartTexts = [];
       await walkTree(path(sdoc, "cSld/spTree"), { path: sp }, master, layoutPh, masterPh, ident, own, false);
 
-      await CS.loadFonts(Object.keys(fontsUsed));
+      await CS.loadFonts(Object.keys(fontsUsed)); ensanchar();
       var slide = CS.newContentSlide(bg.color);
       if (mode === "design") {
         var tmp = { type: "content", bg: { color: bg.color, asset: bg.asset || null }, elements: (bg.grad ? [gradRect(bg.grad)] : []).concat(decor, own.filter(function (e) { return e.kind !== "video"; })) };
@@ -714,7 +729,7 @@
         } else {
           slide.bg = { color: bg.color, asset: bg.asset || null };
         }
-        slide.elements = own;
+        slide.elements = own; crudo.push({ s: slide, base: { color: bg.color, asset: bg.asset || null }, grad: bg.grad || null, decor: decor });
         slide.imp = false;
         if (CS.A11y && slide.bg.asset) { CS.A11y.applyDetected(slide, "t"); }
       }
@@ -731,7 +746,8 @@
       return enc.blob ? await CS.addAsset(enc.blob, null, { trusted: true }) : null;
     }
 
-    var used = CS.usedAssets(project);
+    var plantilla = null; if (mode !== "design" && CS.Tpl && CS.Tpl.Import) { plantilla = await CS.Tpl.Import.buscar(crudo, project); if (plantilla) { plantilla.aplanar = flatten; plantilla.gradRect = gradRect; } }
+    var used = CS.usedAssets(project); if (plantilla) { CS.Tpl.Import.recursos(plantilla).forEach(function (id) { used.add(id); }); }
     Array.from(CS.assets.keys()).forEach(function (id) { if (!used.has(id)) { CS.removeAsset(id); } });
     var usedM = CS.usedMedia(project);
     Array.from(CS.media.keys()).forEach(function (id) { if (!usedM.has(id)) { CS.media.delete(id); } });
@@ -750,6 +766,6 @@
     if (warnCounts.badlink) { warnings.push(warnCounts.badlink + (warnCounts.badlink === 1 ? " vídeo en línea de un servicio distinto de YouTube o Vimeo se ha dejado como imagen." : " vídeos en línea de un servicio distinto de YouTube o Vimeo se han dejado como imagen.")); }
     if (warnCounts.badtextlink) { warnings.push(warnCounts.badtextlink + (warnCounts.badtextlink === 1 ? " enlace de texto con una dirección no segura (no http/https) se ha quitado." : " enlaces de texto con una dirección no segura (no http/https) se han quitado.")); }
     if (warnCounts.geom) { warnings.push("Algunas formas especiales se han aproximado a rectángulos."); }
-    return { project: project, warnings: warnings, fonts: Object.keys(fontsUsed) };
+    return { project: project, warnings: warnings, fonts: Object.keys(fontsUsed), plantilla: plantilla };
   };
 })();

@@ -114,6 +114,7 @@
   A.missing = function (p) {
     var out = [];
     if (!A.on(p)) { return out; }
+    if (CS.Tpl) { out = out.concat(CS.Tpl.missing(p)); }
     (p.slides || []).forEach(function (s, i) {
       var pn = "Página " + (CS.Branches && CS.Branches.num ? CS.Branches.num(p, i) : String(i + 1)), own = typeof s.name === "string" ? s.name.trim() : "";
       var sn = own || A.isPage(s) ? nm(own || String(s.alt || "").split(/\n/).map(function (x) { return x.trim(); }).filter(Boolean)[0], "") : String(CS.slideNameUI ? CS.slideNameUI(s, i) : "").trim().slice(0, 60);

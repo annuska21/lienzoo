@@ -212,7 +212,7 @@
     var W = o.W, H = o.H, p = P(), th = (p && p.theme) || CS.DEFAULT_THEME, S = window.CurioseaScorm, c = S.gameColors(th);
     var hf = function (px) { return (th.fontHead === "DM Serif Display" ? "400 " : "700 ") + px + "px " + CS.fontStack(th.fontHead); }, bf = function (px) { return "400 " + px + "px " + CS.fontStack(th.fontBody); };
     function disc(x, y, d, fill, line) { ctx.beginPath(); ctx.arc(x, y, d / 2, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); if (line) { ctx.strokeStyle = line; ctx.lineWidth = Math.max(0.75, d * 0.04); ctx.stroke(); } }
-    var im = drawBg(ctx, th, W, H);
+    var im = s.sinFondo ? false : drawBg(ctx, th, W, H); if (s.solo) { return; }
     var x0 = W * 0.05, fz = H * 0.066; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillStyle = c.tx; ctx.font = hf(fz);
     var ls = (o.wrap(ctx, s.title || "…", W * 0.4) || []).slice(0, 3), y = H * 0.46 - (ls.length - 1) * fz * 0.6;
     ls.forEach(function (l, i) { ctx.fillText(l, x0, y + i * fz * 1.15); }); y += (ls.length - 1) * fz * 1.15;

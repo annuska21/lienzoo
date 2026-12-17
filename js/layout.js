@@ -387,6 +387,7 @@
     var b = (slide && slide.bg) || {}, mode = b.mode === "own" || b.mode === "none" ? b.mode : (b.mode === "course" ? "course" : (b.color || b.asset ? "own" : "course"));
     if (slide && slide.type === "content" && b.mode !== "course") { return { mode: "own", color: b.color || "#ffffff", asset: b.asset || null, veil: null, preset: null, th: theme }; }
     if (mode === "none") { return { mode: mode, color: theme.bg, asset: null, veil: null, preset: null, th: theme }; }
+    var tb = mode === "course" && CS.Tpl ? CS.Tpl.bg(CS.Editor && CS.Editor.project, slide) : null; if (tb) { return { mode: "tpl", color: tb.color, asset: tb.asset, veil: null, preset: null, th: theme }; }
     var src = mode === "own" ? b : (theme.fondo || {});
     var preset = !src.asset && CS.fondo(src.preset) ? src.preset : null;
     var color = (mode === "own" && b.color) || theme.bg;
@@ -428,8 +429,8 @@
     if (sa < ia - 0.01) { var iw = H * ia, ox = (iw - W) / 2; ax = f.av / 100 * iw - ox; zl = f.z.l / 100 * iw - ox; }
     rects.forEach(function (r) { if (r.x < zl - 1 && r.x < ax && r.x + r.w > ax) { r.w = Math.max(0.15 * W, ax - r.x); } });
   }
-  CS.cellRects = function (slide, project) {
-    var W = project.size.w, H = project.size.h, theme = project.theme, m = CS.slideMargin(slide, theme), sm = CS.slideMg(slide, W, H, m);
+  CS.cellRects = function (slide, project, sinTpl) {
+    var W = project.size.w, H = project.size.h, theme = project.theme, m = CS.slideMargin(slide, theme), sm = CS.slideMg(slide, W, H, m); if (CS.Tpl && !sinTpl) { sm = CS.Tpl.margins(project, slide, sm); }
     var aw = Math.max(16, W - sm.l - sm.r), ah = Math.max(16, H - sm.t - sm.b);
     var rects = CS.layout(slide.layout).cells.map(function (c) {
       return { x: sm.l + c[0] * (aw + m), y: sm.t + c[1] * (ah + m), w: Math.max(8, c[2] * (aw + m) - m), h: Math.max(8, c[3] * (ah + m) - m) };
@@ -992,7 +993,7 @@
   }
   function drawDecision(ctx, el, box, inner0, o, k, th, lg, PH) {
     var inner = { x: box.x + 9 * k, y: box.y + 9 * k, w: Math.max(4, box.w - 18 * k), h: Math.max(4, box.h - 18 * k) };
-    var ix = CS.ixColors(th.bg, th.primary), n = Math.max(2, Math.min(4, el.options.length)), wide = CS.decWide(box.w / k, n) && !o.a11y;
+    var ix = CS.ixColors(o.ixBg || th.bg, th.primary), n = Math.max(2, Math.min(4, el.options.length)), wide = CS.decWide(box.w / k, n) && !o.a11y;
     var hf = fontCss(th.fontHead === "DM Serif Display" ? 400 : 700, (wide ? 22.7 : 26) * k, th.fontHead), bf = fontCss(400, 12.7 * k, th.fontBody);
     var qs = (wide ? 22.7 : 26) * k, ss = (wide ? 12.2 : 13) * k, qlh = qs * 1.14, x = inner.x, w = inner.w;
     var prompt = el.prompt || (PH ? (CS.ct("Escribe la pregunta o la situación", lg)) : "");
@@ -1111,7 +1112,7 @@
   function drawSteps(ctx, el, box, o, k, th, lg, PH) {
     var items = (el.items || []).slice(0, CS.STEPS_MAX), n = items.length;
     if (!n) { return false; }
-    var g = CS.stepsCols(box.w / k, n), mode = g.mode, cols = g.cols, ix = CS.ixColors(th.bg, th.primary), pdf = !!o.pdf;
+    var g = CS.stepsCols(box.w / k, n), mode = g.mode, cols = g.cols, ix = CS.ixColors(o.ixBg || th.bg, th.primary), pdf = !!o.pdf;
     var hw = th.fontHead === "DM Serif Display" ? 400 : 700, P0 = 8.8 * k;
     var x0 = box.x + P0, W = Math.max(8, box.w - P0 * 2), H = box.h - P0 * 2;
     var openIdx = -1, sub = !pdf && o.ph && CS.InteractiveEditor && CS.Editor && CS.Editor.sel === el.id ? CS.InteractiveEditor.sub : null;
@@ -1303,6 +1304,7 @@
       var v = fb.veil;
       if (v && v.a > 0) { ctx.fillStyle = v.dark ? "rgba(20,20,20," + v.a + ")" : "rgba(255,255,255," + v.a + ")"; ctx.fillRect(0, 0, W, H); }
     }
+    if (CS.Tpl && !opts.noTpl && CS.Tpl.shown(project, slide)) { CS.Tpl.draw(ctx, project, slide, s); }
     bg = CS.effectiveBg(slide, th);
     var rects = CS.cellRects(slide, project), rad = CS.slideRadius(slide, th), over = [], fitted = [];
     rects.forEach(function (r, i) {
@@ -1319,7 +1321,7 @@
       var cardNo = el.kind === "card" ? slide.cells.slice(0, i + 1).filter(function (x) { return x && x.kind === "card"; }).length : 0;
       var decBr = null;
       if (el.kind === "decision" && opts.pdf && CS.Branches) { var di = project.slides.indexOf(slide), gg = di >= 0 ? CS.Branches.groups(project).filter(function (g) { return g.d === di; })[0] : null; if (gg) { decBr = gg.br.map(function (b) { return b.a < 0 ? 0 : b.z - b.a + 1; }); } }
-      var oo = { hueco: !!(opts.emptyCells || opts.thumbEmpty), step: el.kind === "text" && el.box === "label" ? CS.bandStep(project, slide, el) : 0, k: k, theme: th, slideBg: bg, radius: rad, pdf: !!opts.pdf, lang: project.lang, face: opts.faces && opts.faces[el.id], ph: !!opts.emptyCells, ins: ins, cardNo: cardNo,
+      var oo = { hueco: !!(opts.emptyCells || opts.thumbEmpty), step: el.kind === "text" && el.box === "label" ? CS.bandStep(project, slide, el) : 0, k: k, theme: th, slideBg: bg, ixBg: fb.mode === "tpl" ? bg : null, radius: rad, pdf: !!opts.pdf, lang: project.lang, face: opts.faces && opts.faces[el.id], ph: !!opts.emptyCells, ins: ins, cardNo: cardNo,
         links: opts.links || null, editing: opts.editing || null, rectOut: opts.rectOut || null, decBr: decBr, decHover: opts.decHover };
       var f = 1, kf = 1;
       var fk = JSON.stringify(el) + "|" + Math.round(box.w) + "x" + Math.round(box.h) + "|" + k + "|" + th.fontHead + "|" + th.fontBody + "|" + rad + "|" + (slide.size || "") + "|" + (oo.face || "") + "|" + (oo.pdf ? 1 : 0) + "|" + (CS.InteractiveEditor && CS.Editor && CS.Editor.sel === el.id ? CS.InteractiveEditor.sub : "");

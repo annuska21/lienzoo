@@ -643,7 +643,7 @@
   };
 
   RE.inplace = function (o) {
-    var ed = new Editor({ rt: o.rt, max: o.max, size: true, link: !o.single, lists: !o.single, single: !!o.single, inField: false, label: o.label || "Texto", theme: o.theme, base: o.base,
+    var ed = new Editor({ rt: o.rt, max: o.max, size: true, link: !o.single && o.link !== false, lists: !o.single, single: !!o.single, inField: false, label: o.label || "Texto", theme: o.theme, base: o.base,
       onChange: o.onChange, onDone: o.onDone, onEscape: o.onEscape, onHistory: o.onHistory, plain: o.plain, floatBar: !!o.floatBar });
     ed.wrap.classList.add("inplace"); ed.ed.classList.add("inline-edit");
     if (o.noBar && !o.floatBar) { ed.tb.el.classList.add("rtb-off"); }

@@ -174,9 +174,11 @@
       }
       CS.track(kind === "pdf" ? "pdf_cargado" : kind === "pptx" ? "pptx_cargado" : "proyecto_abierto", { paginas: project.slides.length });
       openEditor(project);
+      var pregunta = function () { if (res.plantilla && E.project === project) { CS.Tpl.Import.preguntar(res.plantilla); } };
       if (res.warnings && res.warnings.length) {
         App.message("Importación terminada con avisos", [h("ul", null, res.warnings.map(function (w) { return h("li", { text: w }); }))], [{ label: "Entendido" }]);
-      }
+        dlg.addEventListener("close", pregunta, { once: true });
+      } else { pregunta(); }
     } catch (e) {
       if (e && e.vacio) { showEmpty(e.friendly); } else { showFileError((e && e.friendly) || "No se ha podido abrir el archivo. Prueba con otro."); }
       pick.hidden = false;
@@ -332,7 +334,7 @@
     if (!CS.Banco) { $("imgfile").click(); return; }
     var tgt = el, rl = imgRole, af = imgAfter;
     CS.Banco.open({ opener: document.activeElement, buscar: tgt && !rl && !tgt.asset ? tgt.busca : null, bank: rl !== "bg", needAlt: rl !== "bg" && rl !== "poster",
-      cell: tgt && tgt.kind && E.project ? { slide: E.project.slides[E.cur], el: tgt } : null,
+      cell: tgt && tgt.kind && E.project ? { slide: E.slideNow(), el: tgt } : null,
       pickFile: function () { imgTarget = tgt; imgRole = rl; imgAfter = af; $("imgfile").click(); },
       onFile: function (f) { imgTarget = tgt; imgRole = rl; imgAfter = af; placeFile(f); },
       onPick: function (res) { return placeRes(tgt, rl, af, res); },
@@ -1207,6 +1209,7 @@
       if (s.type === "layout") { ids = ids.concat(CS.layoutAssets(s, p.theme)); }
       ids = ids.concat(CS.Img.assetsOf(s, "all"));
     });
+    if (CS.Tpl && p.tpl && p.tpl.bg && p.tpl.bg.asset) { ids.push(p.tpl.bg.asset); }
     return ids.filter(function (id, i) { return ids.indexOf(id) === i; });
   }
   function estimateBytes(p) {
@@ -1357,6 +1360,7 @@
     var out = [];
     var clean = asUrl ? null : await CS.Img.cleanCopies(packageAssets(p));
     var F = files(asUrl, urls, clean);
+    var tp = CS.Tpl ? await CS.Tpl.forEngine(p, F) : null, fondos = {};
     var frameFile = null;
     for (var i = 0; i < p.slides.length; i++) {
       var s = p.slides[i];
@@ -1365,10 +1369,12 @@
       if (s.type === "content") {
         var c;
         await CS.ensureImages(s, "exportar");
-        try { c = CS.Render.toCanvas(s, p, width, { noFrame: true }); } finally { CS.unpin("exportar"); }
-        var enc = await CS.Render.encode(c);
+        var capa = !!tp && CS.Tpl.on(p, s);
+        try { c = CS.Render.toCanvas(s, p, width, { noFrame: true, onlyEls: capa }); } finally { CS.unpin("exportar"); }
+        var enc = capa ? await CS.Tpl.encodeAlpha(c) : await CS.Render.encode(c);
         c.width = c.height = 0;
         var bks = CS.A11y.pageBlocks(s), item = { ext: enc.ext, text: window.CurioseaScorm.pageText.write(bks), blocks: bks };
+        if (capa) { await fondoDe(s, item); }
         if (CS.framed(s, p)) {
           if (!frameFile) {
             var fs0 = CS.frameBgSlide(), fc;
@@ -1437,6 +1443,7 @@
       }
       var last = out[out.length - 1];
       if (last) {
+        if (tp) { CS.Tpl.mark(p, s, last, tp); }
         last.name = CS.slideName(s, i);
         var si = (p.sections || []).findIndex(function (x) { return x.id === s.sec; });
         if (si >= 0) { last.secIdx = si; }
@@ -1449,7 +1456,18 @@
       }
       await new Promise(function (r) { setTimeout(r, 0); });
     }
+    if (tp) { out.tpl = tp; }
     return out;
+    async function fondoDe(s, item) {
+      var b = s.bg || {}, fb = b.mode === "course" ? CS.bgOf(s, p.theme) : null, llana = fb ? !fb.asset && !fb.preset : !b.asset;
+      item.bc = fb ? fb.color : b.mode === "none" ? CS.color(p.theme.bg, "#ffffff") : CS.color(b.color, "#ffffff"); if (llana) { return; }
+      var key = fb ? JSON.stringify([fb.color, fb.asset, fb.preset, fb.veil]) : JSON.stringify(b);
+      if (!fondos[key]) {
+        var f0 = { id: s.id, type: "content", bg: b, elements: [], tpl: s.tpl }, fc; await CS.ensureImages(f0, "fondo"); try { fc = CS.Render.toCanvas(f0, p, width, { noFrame: true, noTpl: true }); } finally { CS.unpin("fondo"); }
+        var fe = await CS.Render.encode(fc); fc.width = fc.height = 0; fondos[key] = { blob: fe.blob, ext: fe.ext, key: "tplfondo-" + Object.keys(fondos).length };
+      }
+      item.bi = F.file(fondos[key].blob, { ext: fondos[key].ext, key: fondos[key].key });
+    }
   }
   function files(asUrl, urls, clean) {
     function file(blob, extra) {
@@ -1465,11 +1483,14 @@
     var file = F.file, img = F.img;
     var th = p.theme, bg = CS.effectiveBg(s, th), rects = CS.cellRects(s, p);
     var fb = CS.bgOf(s, th), fr = fb.preset ? CS.fondoReady(fb.preset, fb.th) : null;
-    var item = { type: "layout", radius: CS.slideRadius(s, th), bg: fb.mode === "own" ? s.bg.color || null : null, bgImg: img(fb.asset), veil: fb.asset ? fb.veil : null,
+    var item = { type: "layout", radius: CS.slideRadius(s, th), bg: fb.mode === "tpl" ? fb.color : fb.mode === "own" ? s.bg.color || null : null, bgImg: img(fb.asset), veil: fb.asset ? fb.veil : null,
       fondo: fr ? file(fr.blob, { ext: fb.ill ? "webp" : "svg", key: "fondo-" + fb.preset + (fb.th !== th ? "-" + fb.color.slice(1) : "") }) : null, cells: [] };
+    if (fb.mode === "tpl") { item.tb1 = 1; }
     if (fr && fb.ill) { item.fil = { m: fb.ill.m, f: fb.ill.f, r: fb.ill.ir, c: fb.ill.zc, z: [fb.ill.z.l / 100, fb.ill.z.r / 100, fb.ill.z.t / 100, fb.ill.z.b / 100] }; }
+    var sinT = CS.Tpl && CS.Tpl.sides(p, s) ? CS.cellRects(s, p, true) : null;
     rects.forEach(function (r, i) {
       var e = s.cells[i], c = { x: r.x / p.size.w, y: r.y / p.size.h, w: r.w / p.size.w, h: r.h / p.size.h };
+      if (sinT) { c.f = [sinT[i].x / p.size.w, sinT[i].y / p.size.h, sinT[i].w / p.size.w, sinT[i].h / p.size.h]; }
       if (e) {
         var el = JSON.parse(JSON.stringify(e)), col = CS.cellColors(e, th, bg); delete el.busca; if (el.front) { delete el.front.busca; }
         if (!(CS.A11y && CS.A11y.on(p)) && !e.bank) { delete el.dec; }
@@ -1596,7 +1617,7 @@
     return out;
   }
   function engineOptions(p, slides, fonts) {
-    return { credits: CS.Banco ? CS.Banco.credits(p).map(function (x) { return x.c.s === "banco" ? { key: x.id, s: "banco", id: x.c.id, l: x.c.l, o: x.c.o, a: x.c.a, u: x.c.u } : { key: x.id, a: x.c.a, u: x.c.u }; }) : [],
+    return { tpl: slides.tpl || undefined, credits: CS.Banco ? CS.Banco.credits(p).map(function (x) { return x.c.s === "banco" ? { key: x.id, s: "banco", id: x.c.id, l: x.c.l, o: x.c.o, a: x.c.a, u: x.c.u } : { key: x.id, a: x.c.a, u: x.c.u }; }) : [],
       icons: usedIcons(p), aspect: p.size.w / p.size.h, title: p.title, lang: p.lang, idLang: p.scormLang || undefined,
       accent: p.theme ? p.theme.primary : p.accent, credit: p.credit, passScore: p.passScore, attempts: p.attempts,
       nav: p.nav, a11y: p.a11y !== false, menu: p.menu !== false, keep: p.keep === "best" ? "best" : "last", theme: p.theme, fonts: fonts || [], slides: slides,
@@ -1700,6 +1721,7 @@
   sampleGate = function (go) { if (sampleGate0(function () { if (!vxGate(go)) { go(); } })) { return true; } return vxGate(go); };
   App.sampleGate = sampleGate; App.vxGate = vxGate;
   function goToMissing(m) {
+    if (m.tpl) { App.goToMissing(m); return; }
     App.showView("edit", true);
     var s = E.project.slides[m.slide];
     if (m.item && m.item.slot) { goToSlot(m.slide, m.item.slot); return; }

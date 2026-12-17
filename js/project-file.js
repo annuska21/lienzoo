@@ -2,7 +2,7 @@
   "use strict";
   var CS = window.CS;
 
-  CS.PROJECT_VERSION = 23;
+  CS.PROJECT_VERSION = 24;
   CS.usesV5 = function (project) {
     var tf = project.theme && project.theme.fondo;
     return project.slides.some(function (s) { return s.type === "decision"; }) || !!(tf && (tf.asset || tf.preset)) || project.slides.some(function (s) { return (s.type === "content" && s.bg && s.bg.mode === "course") || s.type === "layout" && s.bg && (s.bg.mode === "none" || !!s.bg.preset || (s.bg.mode === "course" && !!(s.bg.color || s.bg.asset))); });
@@ -92,6 +92,7 @@
     if (!(data.sections && data.sections.length)) { delete data.sections; }
     data.media = mediaManifest;
     if (CS.Idiomas && CS.Idiomas.toSave(project, data, manifest, mediaManifest)) { data.version = Math.max(data.version, 23); }
+    if (CS.Tpl && CS.Tpl.has(project)) { data.version = Math.max(data.version, 24); } else { delete data.tpl; data.slides.forEach(function (s) { delete s.tpl; delete s.tno; }); }
     data.savedAt = new Date().toISOString();
     return { files: files, data: data, json: JSON.stringify(data).replace(CS.ISO_MARKS, "") };
   };
@@ -478,7 +479,7 @@
     if (data && data.format === "curiosea-editor" && typeof data.version === "number" && Math.floor(data.version) === data.version && data.version > CS.PROJECT_VERSION) {
       throw friendly("Este proyecto se hizo con una versión más nueva de la herramienta. Recarga la página (Ctrl+F5) para usar la última versión y vuelve a abrirlo.");
     }
-    if (!data || data.format !== "curiosea-editor" || [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23].indexOf(data.version) < 0) { throw friendly("Este archivo no es un proyecto de Lienzoo (o es de una versión no compatible)."); }
+    if (!data || data.format !== "curiosea-editor" || [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24].indexOf(data.version) < 0) { throw friendly("Este archivo no es un proyecto de Lienzoo (o es de una versión no compatible)."); }
     var size = data.size || {};
     var W = CS.LIMITS.W, H = CS.num(Math.round(size.h * W / (size.w || W)), 200, 2400, 540);
     var project = CS.newProject({ w: W, h: H });
@@ -600,6 +601,7 @@
       if (s && s.hide === true && (c.type === "content" || c.type === "layout" || c.type === "cover" || c.type === "result" || (c.type === "index" && c.fixed))) { c.hide = true; }
       if (s && s.cover === true && (c.type === "content" || c.type === "layout") && !project.slides.length) { c.cover = true; }
       if (data.version >= 20 && s && s.fin === true && (c.type === "content" || c.type === "layout") && !c.cover && !project.slides.some(function (x) { return x.fin === true; })) { c.fin = true; }
+      if (data.version >= 24 && CS.Tpl) { CS.Tpl.cleanMark(s, c); }
       if (s && typeof s.name === "string" && s.name.trim()) { c.name = CS.str(s.name, 300).replace(/\u0000/g, "").trim(); }
       if (s && typeof s.br === "number" && s.br >= 0 && s.br <= 3 && s.br === Math.floor(s.br) && !CS.isDec(c) && c.type !== "result") { c.br = s.br; }
       if (c.type === "result") { if (!result) { result = c; } return; }
@@ -610,15 +612,16 @@
     if (result) { project.slides.push(result); }
     if (keepIds && copiedIds && CS.Idiomas.stableIds) { CS.Idiomas.stableIds(project, copiedIds); }
     if (data.version < 20 && result && project.completion === "quiz") { delete result.d; delete result.hide; }
+    if (data.version >= 24 && CS.Tpl) { var tpl = CS.Tpl.clean(data.tpl, project, function (x) { return cleanSlide(x, W, H, assetMap, mediaMap, animOk, data.version); }); if (tpl) { project.tpl = tpl; } else { project.slides.forEach(function (s) { delete s.tpl; delete s.tno; }); } }
     if (multiOpen) { CS.Idiomas.open(data, project, function (x) { return pick(assetMap, x); }, function (x) { return pick(mediaMap, x); }); }
     if (!project.slides.length) { project.slides.push(CS.newContentSlide()); }
     if (!v12) { project.slides.forEach(function (s) { if (s.type === "question") { s.graded = false; } (s.cells || []).forEach(function (c) { if (c && c.kind === "quiz") { c.graded = false; } }); }); }
     var bst = CS.Branches ? CS.Branches.norm(project) : { converted: 0, added: 0 };
     if (project.slides.length > CS.LIMITS.PAGES + 50) { throw friendly("El proyecto tiene demasiadas diapositivas."); }
     var trT = ufo.trText || function (v) { return typeof v === "string" && /^lzf-/i.test(v) ? "Manrope" : v; };
-    project.slides.forEach(function (s) { (s.elements || []).forEach(function (e) { if (!e) { return; } if (e.style) { e.style.font = trT(e.style.font); } (e.paras || []).forEach(function (q) { (q.runs || []).forEach(function (r) { if (r) { r.font = trT(r.font); } }); }); }); });
+    project.slides.concat(project.tpl ? [project.tpl] : []).forEach(function (s) { (s.elements || []).forEach(function (e) { if (!e) { return; } if (e.style) { e.style.font = trT(e.style.font); } (e.paras || []).forEach(function (q) { (q.runs || []).forEach(function (r) { if (r) { r.font = trT(r.font); } }); }); }); });
     var fonts = {};
-    project.slides.forEach(function (s) { (s.elements || []).forEach(function (e) { if (e.style) { fonts[e.style.font] = 1; } (e.paras || []).forEach(function (p) { p.runs.forEach(function (r) { fonts[r.font] = 1; }); }); }); });
+    project.slides.concat(project.tpl ? [project.tpl] : []).forEach(function (s) { (s.elements || []).forEach(function (e) { if (e.style) { fonts[e.style.font] = 1; } (e.paras || []).forEach(function (p) { p.runs.forEach(function (r) { fonts[r.font] = 1; }); }); }); });
     await CS.loadFonts(Object.keys(fonts).concat([project.theme.fontHead, project.theme.fontBody]));
     onProgress(1, "Proyecto abierto.");
     var warnings = [];
