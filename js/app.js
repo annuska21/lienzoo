@@ -1128,6 +1128,8 @@
     (CS.A11y ? CS.A11y.missing(p) : []).forEach(function (m) {
       list.push({ t: String(m.label).split(" · ")[0] + " · " + (AV_KIND[m.kind] || AV_KIND.img), go: function () { goToMissing(m); } });
     });
+    (CS.A11y && !pdf ? CS.A11y.noCaptions(p) : []).forEach(function (m) { list.push({ t: E.place(m.slide) + " · Vídeo sin subtítulos", go: function () { goToMissing(m); } }); });
+    if (CS.A11y && CS.A11y.on(p) && !pdf) { p.slides.forEach(function (s, i) { if (CS.A11y.tableDoubt(s)) { list.push({ t: E.place(i) + " · Parece tener una tabla: revisa su texto", go: function () { goToMissing({ slide: i, kind: "tbl" }); } }); } }); }
     (CS.Galeria && CS.Galeria.samples ? CS.Galeria.samples(p) : []).forEach(function (k) {
       var kinds = String(CS.Galeria.sampleKinds(k) || "");
       list.push({ t: E.place(k.slide) + " · " + (kinds ? kinds.charAt(0).toUpperCase() + kinds.slice(1) : "Contenido de ejemplo"), go: function () { App.showView("edit", true); E.go(k.slide); } });
@@ -1359,14 +1361,14 @@
     for (var i = 0; i < p.slides.length; i++) {
       var s = p.slides[i];
       onStep(i / p.slides.length, "Preparando la diapositiva " + (i + 1) + " de " + p.slides.length + "…");
-      if (s.type === "content" || s.type === "layout" || (s.type === "game" && s.game !== "desliza")) { await needFondo(s.type === "game" ? null : s, p, i); }
+      if (s.type === "content" || s.type === "layout" || s.type === "game") { await needFondo(s.type === "game" ? null : s, p, i); }
       if (s.type === "content") {
         var c;
         await CS.ensureImages(s, "exportar");
         try { c = CS.Render.toCanvas(s, p, width, { noFrame: true }); } finally { CS.unpin("exportar"); }
         var enc = await CS.Render.encode(c);
         c.width = c.height = 0;
-        var item = { ext: enc.ext, text: CS.slideText(s) };
+        var bks = CS.A11y.pageBlocks(s), item = { ext: enc.ext, text: window.CurioseaScorm.pageText.write(bks), blocks: bks };
         if (CS.framed(s, p)) {
           if (!frameFile) {
             var fs0 = CS.frameBgSlide(), fc;
@@ -1613,7 +1615,7 @@
       pretest: CS.Pretest.on(p) ? { pct: CS.Pretest.pct(p), noSkip: (p.sections || []).map(function (x, k) { return x.noSkip ? k : -1; }).filter(function (k) { return k >= 0; }), icons: (p.sections || []).map(function (x) { return x.icon || null; }), after: !!p.ptAfterCover && !!p.slides[0] && p.slides[0].type !== "ptintro", showOk: p.ptShowOk === true } : null };
   }
   async function themeFonts(p) {
-    if (!p.slides.some(function (s) { return s.type === "layout" || (s.type === "game" && s.game !== "desliza"); })) { return []; }
+    if (!p.slides.some(function (s) { return s.type === "layout" || s.type === "game"; })) { return []; }
     var out = [];
     var list = [p.theme.fontHead, p.theme.fontBody].map(CS.themeFont).filter(function (f) { return f && !f.user; });
     for (var i = 0; i < list.length; i++) {
@@ -1710,10 +1712,10 @@
       setTimeout(function () { var t = $(fid) || document.querySelector("#props-body textarea:not([disabled])"); if (t) { t.focus(); t.scrollIntoView({ block: "center" }); } }, 0);
       return;
     }
-    if (m.kind === "video" && m.item && m.item.el && E.select) { E.select(m.item.el); setTimeout(function () { var t = $("p-vtr"); if (t) { t.focus(); t.scrollIntoView({ block: "center" }); } }, 0); return; }
+    if ((m.kind === "video" || m.kind === "cc") && m.item && m.item.el && E.select) { E.select(m.item.el); setTimeout(function () { var t = $("p-vtr"); if (t) { t.focus(); t.scrollIntoView({ block: "center" }); } }, 0); return; }
     if (E.select) { E.select(null); }
     setTimeout(function () {
-      var id = m.kind === "page" ? "p-desc" : m.kind === "img" ? "p-ialt-" + CS.A11y.images(s).findIndex(function (x) { return x.obj === m.item.obj; }) : "p-vtr";
+      var id = m.kind === "page" ? "p-desc" : m.kind === "tbl" ? "p-alt" : m.kind === "img" ? "p-ialt-" + CS.A11y.images(s).findIndex(function (x) { return x.obj === m.item.obj; }) : "p-vtr";
       var t = $(id); if (t) { t.focus(); t.scrollIntoView({ block: "center" }); }
     }, 0);
   }

@@ -161,10 +161,13 @@
     return s.items.filter(function (it) { return it.a.trim() && !letterOk(it); }).map(function (it) { return { it: it, text: "Revisa la letra " + it.l + ": la respuesta «" + it.a.trim() + "» " + (it.c ? "no contiene la " + it.l + "." : "no empieza por " + it.l + ". ¿Querías «Contiene»?") }; });
   };
 
-  J.forEngine = function (s, p, F) {
-    var o = { type: "game", g: s.game === "concurso" ? "c" : "r", title: String(s.title || "").trim() };
+  function design(o, p, F) {
     var th = p.theme || CS.DEFAULT_THEME, fb = CS.bgOf(null, th), fr = fb.preset ? CS.fondoReady(fb.preset, fb.th) : null;
     o.radius = th.radius; o.bgImg = F.img(fb.asset); o.veil = fb.asset ? fb.veil : null; o.fondo = fr ? F.file(fr.blob, { ext: "svg", key: "fondo-" + fb.preset }) : null;
+  }
+  J.forEngine = function (s, p, F) {
+    var o = { type: "game", g: s.game === "concurso" ? "c" : "r", title: String(s.title || "").trim() };
+    design(o, p, F);
     if (s.grade === "count" && s.br == null) { o.gr = 1; o.gp = Math.round(CS.num(s.pct, 1, 100, 70)); }
     if (o.g === "r") {
       o.tr = s.tries; if (s.typo) { o.ty = 1; }
@@ -198,21 +201,33 @@
   J.counts = function (s) { return J.is(s) && s.grade === "count" && s.br == null; };
   J.anyCount = function (p) { return !!p && (p.slides || []).some(J.counts); };
 
-  J.draw = function (ctx, s, o) {
-    var W = o.W, H = o.H, p = P(), th = (p && p.theme) || CS.DEFAULT_THEME, S = window.CurioseaScorm, c = S.gameColors(th), fb = CS.bgOf(null, th), D = CS.LayoutDraw;
-    var hf = function (px) { return (th.fontHead === "DM Serif Display" ? "400 " : "700 ") + px + "px " + CS.fontStack(th.fontHead); }, bf = function (px) { return "400 " + px + "px " + CS.fontStack(th.fontBody); };
-    function disc(x, y, d, fill, line) { ctx.beginPath(); ctx.arc(x, y, d / 2, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); if (line) { ctx.strokeStyle = line; ctx.lineWidth = Math.max(0.75, d * 0.04); ctx.stroke(); } }
-    ctx.fillStyle = c.bg; ctx.fillRect(0, 0, W, H);
+  function drawBg(ctx, th, W, H) {
+    var S = window.CurioseaScorm, c = S.gameColors(th), fb = CS.bgOf(null, th), D = CS.LayoutDraw; ctx.fillStyle = c.bg; ctx.fillRect(0, 0, W, H);
     var fr = fb.preset ? CS.fondoReady(fb.preset, fb.th) : null, im = fr ? fr.img : fb.asset ? CS.image(fb.asset) : null;
     if (fb.preset && !fr && CS.onFondoReady) { CS.loadFondo(fb.preset, fb.th).then(function (r) { if (r && r.img) { CS.onFondoReady(); } }); }
     if (im) { var v = fb.asset && fb.veil && fb.veil.a > 0 ? [fb.veil.dark ? 1 : 0, fb.veil.a] : null; D.drawCover(ctx, im, 0, 0, W, H, "cover"); if (v) { ctx.fillStyle = (v[0] ? "rgba(20,20,20," : "rgba(255,255,255,") + v[1] + ")"; ctx.fillRect(0, 0, W, H); } ctx.globalAlpha = S.gameVeil(th, !!fr, v); ctx.fillStyle = c.bg; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+    return !!im;
+  }
+  J.draw = function (ctx, s, o) {
+    var W = o.W, H = o.H, p = P(), th = (p && p.theme) || CS.DEFAULT_THEME, S = window.CurioseaScorm, c = S.gameColors(th);
+    var hf = function (px) { return (th.fontHead === "DM Serif Display" ? "400 " : "700 ") + px + "px " + CS.fontStack(th.fontHead); }, bf = function (px) { return "400 " + px + "px " + CS.fontStack(th.fontBody); };
+    function disc(x, y, d, fill, line) { ctx.beginPath(); ctx.arc(x, y, d / 2, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); if (line) { ctx.strokeStyle = line; ctx.lineWidth = Math.max(0.75, d * 0.04); ctx.stroke(); } }
+    var im = drawBg(ctx, th, W, H);
     var x0 = W * 0.05, fz = H * 0.066; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillStyle = c.tx; ctx.font = hf(fz);
     var ls = (o.wrap(ctx, s.title || "…", W * 0.4) || []).slice(0, 3), y = H * 0.46 - (ls.length - 1) * fz * 0.6;
     ls.forEach(function (l, i) { ctx.fillText(l, x0, y + i * fz * 1.15); }); y += (ls.length - 1) * fz * 1.15;
-    ctx.font = bf(H * 0.033); ctx.fillStyle = im ? c.tx : c.sub; ctx.fillText(s.game === "rosco" ? CS.ct("Rosco de palabras", o.lang) : CS.ct("Concurso por niveles", o.lang), x0, y + H * 0.065);
+    ctx.font = bf(H * 0.033); ctx.fillStyle = im ? c.tx : c.sub; ctx.fillText(CS.ct(J.NAMES[s.game], o.lang), x0, y + H * 0.065);
     var bw = W * 0.095, bh = H * 0.068, by = y + H * 0.105, r = bh / 2; ctx.beginPath(); ctx.arc(x0 + r, by + r, r, Math.PI / 2, Math.PI * 1.5); ctx.arc(x0 + bw - r, by + r, r, -Math.PI / 2, Math.PI / 2); ctx.closePath(); ctx.fillStyle = th.primary; ctx.fill();
     ctx.textBaseline = "middle"; ctx.textAlign = "center"; ctx.fillStyle = CS.onColor(th.primary); ctx.font = "600 " + H * 0.027 + "px " + CS.fontStack(th.fontBody); ctx.fillText(CS.ct("Empezar", o.lang), x0 + bw / 2, by + r + 1);
-    if (s.game === "rosco") {
+    if (s.game === "desliza") {
+      var nc = s.cards.length, cw = H * 0.42, ch = H * 0.41, dx = W * 0.725 - cw / 2, dy = H * 0.23, rad = Math.min(th.radius * 1.5, 28) * H / 664;
+      var box = function (x, y, w, hh) { ctx.beginPath(); ctx.moveTo(x + rad, y); ctx.arcTo(x + w, y, x + w, y + hh, rad); ctx.arcTo(x + w, y + hh, x, y + hh, rad); ctx.arcTo(x, y + hh, x, y, rad); ctx.arcTo(x, y, x + w, y, rad); ctx.closePath(); ctx.fillStyle = c.sf; ctx.fill(); ctx.strokeStyle = c.ln; ctx.lineWidth = Math.max(0.75, H * 0.0025); ctx.stroke(); };
+      for (var b = Math.min(3, Math.max(0, nc - 1)); b >= 0; b--) { box(dx + b * H * 0.018, dy + b * H * 0.0135, cw - b * H * 0.036, ch); }
+      ctx.fillStyle = c.tx; ctx.font = hf(H * 0.125); ctx.fillText(String(nc), dx + cw / 2, dy + ch * 0.43); ctx.font = bf(H * 0.03); ctx.fillStyle = c.sub; ctx.fillText(CS.ct(nc === 1 ? "tarjeta" : "tarjetas", o.lang), dx + cw / 2, dy + ch * 0.72);
+      ctx.fillStyle = c.tx; ctx.font = "600 " + H * 0.03 + "px " + CS.fontStack(th.fontBody);
+      var m0 = "←  " + s.sides[0].n, m1 = s.sides[1].n + "  →", w0 = ctx.measureText(m0).width, w1 = ctx.measureText(m1).width, gp = W * 0.045, xx = dx + cw / 2 - (w0 + w1 + gp) / 2, yy2 = dy + ch + H * 0.12;
+      ctx.textAlign = "left"; ctx.fillText(m0, xx, yy2); ctx.fillText(m1, xx + w0 + gp, yy2); ctx.fillStyle = c.ln; ctx.fillRect(xx + w0 + gp / 2 - 1, yy2 - H * 0.017, Math.max(1, H * 0.003), H * 0.034);
+    } else if (s.game === "rosco") {
       var A = ab(p).split(""), has = {}, n = s.items.length, R = H * 0.33, cx = W * 0.745, cy = H * 0.5, d = R * 0.19;
       s.items.forEach(function (it) { has[it.l] = 1; });
       A.forEach(function (l, i) {
@@ -695,8 +710,7 @@
     return box;
   }
   J.KINDS.push("desliza"); J.NAMES.desliza = "Desliza";
-  var DZ_PAL = [["#DCE7DA", "Salvia"], ["#F1E3D3", "Arena"], ["#DCE6EE", "Cielo"], ["#E6E0EE", "Lavanda"], ["#F2DFE0", "Rosa"], ["#F2ECCF", "Trigo"]];
-  var DZ_DARK = { "#DCE7DA": "#C5D8C1", "#F1E3D3": "#E8CFB4", "#DCE6EE": "#C3D5E3", "#E6E0EE": "#D3C9E2", "#F2DFE0": "#E8C7C9", "#F2ECCF": "#E6DBA9" };
+  var DZ_C = ["#DCE7DA", "#F1E3D3", "#DCE6EE", "#E6E0EE", "#F2DFE0", "#F2ECCF"];
   var DZ_TPL = { tf: { es: ["Verdadero", "Falso"], en: ["True", "False"], pt: ["Verdadeiro", "Falso"], fr: ["Vrai", "Faux"] }, yn: { es: ["Sí", "No"], en: ["Yes", "No"], pt: ["Sim", "Não"], fr: ["Oui", "Non"] } };
   var DZ_MAX = 20, DZ_MIN = 4, DZ_T = 300, DZ_S = 24;
   var DZ_DEF = {
@@ -716,7 +730,7 @@
   function dzMake(lang) {
     var L = DZ_DEF[lk(lang)] ? lk(lang) : "es", d = DZ_DEF[L], nm = DZ_TPL.tf[L];
     var s = { id: CS.uid("s"), type: "game", game: "desliza", title: d[0], bg: "theme", grade: "practice", pct: 70, shuffle: true, tpl: "tf",
-      sides: [{ n: nm[0], c: DZ_PAL[0][0] }, { n: nm[1], c: DZ_PAL[1][0] }], cards: d[1].map(function (x) { return dzCard(x[0], x[1]); }) };
+      sides: [{ n: nm[0], c: DZ_C[0] }, { n: nm[1], c: DZ_C[1] }], cards: d[1].map(function (x) { return dzCard(x[0], x[1]); }) };
     s.ej = J.sig(s);
     return s;
   }
@@ -734,7 +748,7 @@
     var L = DZ_DEF[lk(lang)] ? lk(lang) : "es", g = { id: CS.uid("s"), type: "game", game: "desliza", title: cut(s.title, MAXT.title), bg: "theme", grade: s.grade === "count" ? "count" : "practice",
       pct: Math.round(CS.num(s.pct, 1, 100, 70)), shuffle: s.shuffle !== false, tpl: ["tf", "yn", "custom"].indexOf(s.tpl) >= 0 ? s.tpl : "custom" };
     var sd = Array.isArray(s.sides) ? s.sides : [];
-    g.sides = [0, 1].map(function (i) { var x = sd[i] && typeof sd[i] === "object" ? sd[i] : {}; return { n: cut(x.n, DZ_S) || DZ_TPL.tf[L][i], c: DZ_DARK[x.c] ? x.c : DZ_PAL[i][0] }; });
+    g.sides = [0, 1].map(function (i) { var x = sd[i] && typeof sd[i] === "object" ? sd[i] : {}; return { n: cut(x.n, DZ_S) || DZ_TPL.tf[L][i], c: DZ_C.indexOf(x.c) >= 0 ? x.c : DZ_C[i] }; });
     g.cards = (Array.isArray(s.cards) ? s.cards : []).filter(function (x) { return x && typeof x === "object"; }).slice(0, DZ_MAX).map(function (x) {
       var c = dzCard(cut(x.t, DZ_T), x.s === 1 ? 1 : 0), r = CS.Img.clean(x.img, pq); if (r) { c.img = r; } return c;
     });
@@ -763,7 +777,8 @@
   var engine0 = J.forEngine;
   J.forEngine = function (s, p, F) {
     if (!dzIs(s)) { return engine0(s, p, F); }
-    var o = { type: "game", g: "d", title: String(s.title || "").trim(), bg: "d", sn: s.sides.map(function (x) { return String(x.n || "").trim(); }), sc: s.sides.map(function (x) { return x.c; }) };
+    var o = { type: "game", g: "d", title: String(s.title || "").trim(), sn: s.sides.map(function (x) { return String(x.n || "").trim(); }) };
+    design(o, p, F);
     if (s.grade === "count" && s.br == null) { o.gr = 1; o.gp = Math.round(CS.num(s.pct, 1, 100, 70)); }
     if (s.shuffle) { o.sh = 1; }
     o.it = s.cards.map(function (c) { var x = { t: c.t.trim(), s: c.s === 1 ? 1 : 0 }; var r = CS.Img.forEngine(c.img, F.img); if (r) { x.img = r; } return x; });
@@ -774,29 +789,6 @@
     if (!dzIs(s)) { return text0(s); }
     return [s.title, s.sides[0].n + " / " + s.sides[1].n].concat(s.cards.map(function (c, i) { return (i + 1) + ". " + c.t + " (" + s.sides[c.s].n + ")"; })).join("\n");
   };
-  var draw0 = J.draw;
-  J.draw = function (ctx, s, o) {
-    if (!dzIs(s)) { draw0(ctx, s, o); return; }
-    var W = o.W, H = o.H, fs = o.fs, font = function (w, px) { return w + " " + fs(px) + "px " + CS.fontStack("Manrope"); };
-    ctx.fillStyle = s.sides[0].c; ctx.fillRect(0, 0, W / 2, H); ctx.fillStyle = s.sides[1].c; ctx.fillRect(W / 2, 0, W / 2, H);
-    function rr(x, y, w, hh, r, fill, stroke) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + hh, r); ctx.arcTo(x + w, y + hh, x, y + hh, r); ctx.arcTo(x, y + hh, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.5; ctx.stroke(); } }
-    var cw = W * 0.3, ch = H * 0.62, cx = (W - cw) / 2, cy = (H - ch) / 2 + H * 0.03;
-    rr(W / 2 - fs(40), cy - fs(26), fs(80), fs(30), fs(8), "#191919");
-    ctx.fillStyle = "#ffffff"; ctx.font = font("700", 13); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("1 / " + s.cards.length, W / 2, cy - fs(12));
-    rr(cx, cy, cw, ch, fs(20), "#ffffff");
-    ctx.fillStyle = "#191919"; ctx.font = font("700", 22); ctx.textBaseline = "top";
-    var lines = (o.wrap(ctx, (s.cards[0] && s.cards[0].t) || s.title || "…", cw - fs(36)) || []).slice(0, 5), lh = fs(29), y0 = cy + ch / 2 - lines.length * lh / 2;
-    lines.forEach(function (l, i) { ctx.fillText(l, W / 2, y0 + i * lh); });
-    [0, 1].forEach(function (i) {
-      ctx.font = font("600", 17); var nm = String(s.sides[i].n || ""), tw = ctx.measureText(nm).width, bw = tw + fs(70), bh = fs(50), bx = i ? W * 0.84 - bw / 2 : W * 0.16 - bw / 2, by = H / 2 - bh / 2 + H * 0.03;
-      rr(bx, by, bw, bh, bh / 2, "#ffffff", "#c9cbc4");
-      ctx.beginPath(); ctx.arc(i ? bx + bw - bh / 2 : bx + bh / 2, by + bh / 2, bh * 0.36, 0, Math.PI * 2); ctx.fillStyle = "#EEF2C9"; ctx.fill();
-      ctx.fillStyle = "#191919"; ctx.textBaseline = "middle"; ctx.fillText(i ? "→" : "←", i ? bx + bw - bh / 2 : bx + bh / 2, by + bh / 2);
-      ctx.fillText(nm, i ? bx + (bw - bh) / 2 + fs(6) : bx + bh + (bw - bh) / 2 - fs(6), by + bh / 2);
-    });
-    ctx.textAlign = "left"; ctx.textBaseline = "top";
-  };
-
   var dzSel = {}, dzTab = "cards", dzOpen = {}, dzUrls = {};
   function dzUrl(ref) {
     var a = ref && ref.asset, as = a && CS.assets.get(a);
@@ -807,18 +799,22 @@
   function dzCur(s) { var i = s.cards.findIndex(function (c) { return c.id === dzSel[s.id]; }); return i < 0 ? 0 : i; }
   function dzArr(d) { return ic(d === "l" ? "M19 12H5|M11 6l-6 6 6 6" : "M5 12h14|M13 6l6 6-6 6"); }
   function dzPill(s, i) {
-    var b = h("span", { class: "dzp-b" + (i ? " r" : "") }), ci = h("span", { class: "dzp-ci" }); ci.appendChild(dzArr(i ? "r" : "l"));
-    var nm = h("span", { class: "dzp-nm", text: s.sides[i].n || "…" });
-    if (i) { b.appendChild(nm); b.appendChild(ci); } else { b.appendChild(ci); b.appendChild(nm); }
+    var b = h("span", { class: "dzp-b" }), nm = h("span", { class: "dzp-nm", text: s.sides[i].n || "…" });
+    if (i) { b.appendChild(nm); b.appendChild(dzArr("r")); } else { b.appendChild(dzArr("l")); b.appendChild(nm); }
     return h("div", { class: "dzp-s" }, [b]);
   }
   function dzPreview(s) {
-    var i = dzCur(s), c = s.cards[i], box = h("div", { class: "dzp", id: "dsl-prev", role: "img", "aria-label": "Vista previa: tarjeta " + (s.cards.length ? i + 1 : 0) + " de " + s.cards.length + (c ? ". " + (c.t || "") + ". Lado correcto: " + (s.sides[c.s].n || "") : "") });
-    box.style.setProperty("--dzl", s.sides[0].c); box.style.setProperty("--dzr", s.sides[1].c);
-    var card = h("div", { class: "dzp-c" + (c && CS.Img.has(c.img) ? " pic" : "") }, [h("span", { class: "dzp-tb", text: (s.cards.length ? i + 1 : 0) + " / " + s.cards.length })]);
+    var i = dzCur(s), c = s.cards[i], n = s.cards.length, th = (P() && P().theme) || CS.DEFAULT_THEME, g = window.CurioseaScorm.gameColors(th), box = h("div", { class: "dzp", id: "dsl-prev", role: "img", "aria-label": "Vista previa: tarjeta " + (n ? i + 1 : 0) + " de " + n + (c ? ". " + (c.t || "") + ". Lado correcto: " + (s.sides[c.s].n || "") : "") });
+    ["sf", "tx", "sub", "bd", "ln", "bg"].forEach(function (k) { box.style.setProperty("--g-" + k, g[k]); });
+    box.style.setProperty("--gr", Math.min(th.radius * 1.5, 28) * 0.7 + "px"); box.style.fontFamily = CS.fontStack(th.fontBody);
+    var cv = h("canvas", { class: "dzp-bg", "aria-hidden": "true" }); cv.width = 960; cv.height = 540; if (drawBg(cv.getContext("2d"), th, 960, 540)) { box.style.setProperty("--g-sub", g.tx); } box.appendChild(cv);
+    var hf = CS.fontStack(th.fontHead), hw = th.fontHead === "DM Serif Display" ? "400" : "700";
+    var card = h("div", { class: "dzp-c" + (c && CS.Img.has(c.img) ? " pic" : "") });
     if (c && CS.Img.has(c.img)) { var u = dzUrl(c.img); if (u) { var im = h("img", { class: "dzp-im", alt: "", src: u }); im.style.objectFit = c.img.fit === "contain" ? "contain" : "cover"; im.style.objectPosition = Math.round((c.img.focus ? c.img.focus.x : 0.5) * 100) + "% " + Math.round((c.img.focus ? c.img.focus.y : 0.5) * 100) + "%"; card.appendChild(im); } }
-    card.appendChild(h("p", { class: "dzp-q", id: "dsl-prev-q", text: c ? c.t || "…" : "Añade una tarjeta en el panel." }));
+    var q = h("p", { class: "dzp-q", id: "dsl-prev-q", text: c ? c.t || "…" : "Añade una tarjeta en el panel." }); q.style.fontFamily = hf; q.style.fontWeight = hw; card.appendChild(q);
+    box.appendChild(h("p", { class: "dzp-n", text: CS.ct("Tarjeta {n} de {t}", P() && P().lang).replace("{n}", n ? i + 1 : 0).replace("{t}", n) }));
     box.appendChild(dzPill(s, 0)); box.appendChild(h("div", { class: "dzp-m" }, [card])); box.appendChild(dzPill(s, 1));
+    var bl = h("div", { class: "dzp-bs" }); s.cards.forEach(function (x, m) { var d = h("span", { class: m === i ? "act" : null, text: String(m + 1) }); d.style.fontFamily = hf; bl.appendChild(d); }); box.appendChild(bl);
     return box;
   }
   function dzRepaint(s) { var old = document.getElementById("dsl-prev"); if (old) { old.parentNode.replaceChild(dzPreview(s), old); } }
@@ -851,7 +847,7 @@
   function dzSettings(pn, s, c, again) {
     var ti = h("input", { type: "text", id: "dsl-title", maxlength: String(MAXT.title) }); ti.value = s.title || "";
     ti.addEventListener("input", function () { s.title = ti.value; c.touch(); c.paint(); });
-    pn.appendChild(h("div", { class: "field" }, [h("label", { for: "dsl-title", text: "Título del juego" }), ti, h("p", { class: "hint", text: "Sale en la tarjeta de inicio, con «Empezar»." })]));
+    pn.appendChild(h("div", { class: "field" }, [h("label", { for: "dsl-title", text: "Título del juego" }), ti, h("p", { class: "hint", text: "Sale en el inicio del juego. La letra, los colores y el fondo son los del curso (pestaña Diseño)." })]));
     pn.appendChild(c.nameField(s, "p-name"));
     pn.appendChild(h("p", { class: "flabel dsl-lb", text: "Orden" }));
     pn.appendChild(chk("dsl-shuffle", "Barajar las tarjetas", s.shuffle, function (v) { s.shuffle = v; c.touch(); }, "Cada vez que se juega, en otro orden."));
@@ -865,9 +861,6 @@
     } else { pn.appendChild(h("p", { class: "hint", text: "Práctica: no envía nada al LMS; cuenta como diapositiva vista." })); }
     var tryB = h("button", { type: "button", class: "btn ghost sm jg-try dsl-try", id: "jg-try", onclick: function () { CS.App.preview("one"); } }, [ic("M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z|M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"), h("span", { text: "Vista previa" })]);
     pn.appendChild(tryB);
-    var mini = h("div", { class: "dsl-mini", "aria-hidden": "true" }, [h("span"), h("span", { class: "c" }), h("span")]);
-    mini.style.setProperty("--dzl", s.sides[0].c); mini.style.setProperty("--dzr", s.sides[1].c);
-    pn.appendChild(mini);
   }
   function dzCards(pn, s, c, L, again) {
     pn.appendChild(seg("dsl-tpl", "Plantilla", [["tf", "Verdadero / Falso"], ["yn", "Sí / No"], ["custom", "A tu gusto"]], s.tpl, function (v) {
@@ -878,15 +871,11 @@
       var x = s.sides[i], lab = i ? "Lado derecho" : "Lado izquierdo";
       var ni = h("input", { type: "text", id: "dsl-sn-" + i, maxlength: String(DZ_S), "aria-describedby": "dsl-sides-h" }); ni.value = x.n;
       ni.addEventListener("input", function () { x.n = ni.value; if (s.tpl !== "custom") { s.tpl = "custom"; var r = document.getElementById("dsl-tpl-custom"); if (r) { r.checked = true; } } c.touch(); dzRepaint(s); c.paint(); });
-      var cs = h("select", { id: "dsl-sc-" + i, class: "dsl-col", "aria-label": "Color del " + lab.toLowerCase() });
-      DZ_PAL.forEach(function (o) { var op = h("option", { value: o[0], text: o[1] }); if (x.c === o[0]) { op.selected = true; } cs.appendChild(op); });
-      var sw = h("span", { class: "dsl-sw", "aria-hidden": "true" }); sw.style.background = x.c;
-      cs.addEventListener("change", function () { if (!DZ_DARK[cs.value]) { return; } x.c = cs.value; sw.style.background = x.c; c.touch(); dzRepaint(s); c.paint(); });
       var lb = h("label", { for: "dsl-sn-" + i, class: "dsl-sl" }); if (i) { lb.appendChild(document.createTextNode(lab + " ")); lb.appendChild(dzArr("r")); } else { lb.appendChild(dzArr("l")); lb.appendChild(document.createTextNode(" " + lab)); }
-      sides.appendChild(h("div", { class: "dsl-side" }, [lb, ni, h("div", { class: "dsl-cr" }, [sw, cs])]));
+      sides.appendChild(h("div", { class: "dsl-side" }, [lb, ni]));
     });
     pn.appendChild(sides);
-    pn.appendChild(h("p", { class: "hint", id: "dsl-sides-h", text: "Nombres cortos (hasta 24 caracteres). Los tonos tienen el contraste comprobado con el texto." }));
+    pn.appendChild(h("p", { class: "hint", id: "dsl-sides-h", text: "Nombres cortos (hasta 24 caracteres)." }));
     pn.appendChild(h("div", { class: "dsl-lh" }, [h("p", { class: "flabel", id: "dsl-cards-h", text: "Tarjetas · " + s.cards.length }), h("span", { class: "hint", text: "entre 4 y 20" })]));
     var ul = h("ul", { class: "dsl-cl", "aria-labelledby": "dsl-cards-h" });
     s.cards.forEach(function (cd, n) {

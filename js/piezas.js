@@ -324,7 +324,7 @@
     themeVars(v, p);
     if (img && d === "image") { v.appendChild(h("span", { class: "endv-bg" }, [h("img", { alt: "", src: img })])); }
     var st = ok ? (CS.ct("✓ Aprobado", lg)) : (CS.ct("✕ No aprobado todavía", lg));
-    var line = (CS.ct("Tu nota: ", lg)) + sc + " % · " + (CS.ct("necesitabas ", lg)) + ps + " %";
+    var line = (CS.ct("Tu nota: ", lg)) + sc + CS.pct(lg) + " · " + (CS.ct("necesitabas ", lg)) + ps + CS.pct(lg);
     var b = h("span", { class: "endv-b", "aria-hidden": "true" });
     if (d === "congrats" && p.eqv === 2) {
       b.appendChild(h("span", { class: "endq-ico " + (ok ? "ok" : "ko"), text: ok ? "✓" : "i" }));
@@ -336,7 +336,7 @@
     } else if (d === "congrats") {
       b.appendChild(h("span", { class: "endq-badge " + (ok ? "ok" : "ko"), text: ok ? (CS.ct("✓ Cuestionario superado", lg)) : (CS.ct("Cuestionario no superado", lg)) }));
       b.appendChild(h("span", { class: "endv-t", translate: "no", text: t }));
-      b.appendChild(h("span", { class: "endq-card" }, [h("span", { class: "endq-k", text: CS.ct("Tu nota", lg) }), h("span", { class: "endq-n", text: sc + " %" }), h("span", { class: "endv-m", text: (CS.ct("Nota mínima: ", lg)) + ps + " %" })]));
+      b.appendChild(h("span", { class: "endq-card" }, [h("span", { class: "endq-k", text: CS.ct("Tu nota", lg) }), h("span", { class: "endq-n", text: sc + CS.pct(lg) }), h("span", { class: "endv-m", text: (CS.ct("Nota mínima: ", lg)) + ps + CS.pct(lg) })]));
     } else {
       b.appendChild(h("span", { class: "endq-kick", text: d === "image" ? (CS.ct("Cuestionario final", lg)) : (CS.ct("Fin del curso", lg)) }));
       b.appendChild(h("span", { class: "endv-t", translate: "no", text: t }));
@@ -345,8 +345,8 @@
         ring.style.setProperty("--eqp", sc + "%");
         b.appendChild(h("span", { class: "endq-note" }, [ring, h("span", { class: "endq-tx" }, [h("b", { text: st }), h("span", { text: line })])]));
       } else {
-        b.appendChild(h("span", { class: "endq-figs " + (ok ? "ok" : "ko") }, [h("span", { class: "endq-fg you" }, [h("b", { text: sc + " %" }), h("span", { text: CS.ct("tu nota", lg) })]),
-          h("span", { class: "endq-fg" }, [h("b", { text: ps + " %" }), h("span", { text: CS.ct("para aprobar", lg) })]), h("span", { class: "endq-st", text: ok ? st : (CS.ct("✕ No aprobado", lg)) })]));
+        b.appendChild(h("span", { class: "endq-figs " + (ok ? "ok" : "ko") }, [h("span", { class: "endq-fg you" }, [h("b", { text: sc + CS.pct(lg) }), h("span", { text: CS.ct("tu nota", lg) })]),
+          h("span", { class: "endq-fg" }, [h("b", { text: ps + CS.pct(lg) }), h("span", { text: CS.ct("para aprobar", lg) })]), h("span", { class: "endq-st", text: ok ? st : (CS.ct("✕ No aprobado", lg)) })]));
       }
     }
     var go = h("span", { class: "endq-acts" });

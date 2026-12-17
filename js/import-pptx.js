@@ -349,6 +349,7 @@
         var para = { align: algn === "ctr" ? "center" : algn === "r" ? "right" : algn === "just" ? "justify" : "left", runs: runs };
         var marL = parseInt(pa("marL"), 10);
         if (!isNaN(marL) && marL > 0) { para.indent = marL * k; }
+        if (lvl > 0) { para.lv = CS.clamp(lvl, 0, 5); }
         var buAuto = pk("buAutoNum");
         var firstBu = chain.map(function (n) { return kid(n, "buNone") || kid(n, "buChar") || kid(n, "buAutoNum"); }).filter(Boolean)[0];
         if (hasText && firstBu && firstBu.localName !== "buNone") {
@@ -530,7 +531,7 @@
           if (!fill && !line && !text) { continue; }
           var el = place({ id: CS.uid("e"), kind: "shape", geom: geom.geom, radius: geom.radius, fill: fill, opacity: 1,
             stroke: line ? { color: line.color, alpha: line.alpha, width: line.width } : null, text: "", style: CS.textStyle(), inset: { l: 7, t: 3.6, r: 7, b: 3.6 } }, xf, T);
-          if (text) { textElement(el, text); }
+          if (text) { textElement(el, text); if (isTitle) { el.ti = true; } }
           if (descr && !text) { el.alt = descr; }
           out.push(el);
           continue;
@@ -599,7 +600,7 @@
           var tbl = kid(gd, "tbl");
           if (tbl && gxf) {
             var cols = kids(kid(tbl, "tblGrid"), "gridCol").map(function (c) { return intAttr(c, "w", 0); });
-            var yy = gxf.y;
+            var yy = gxf.y, tid = CS.uid("t"), hdr = /^(1|true)$/.test(attr(kid(tbl, "tblPr"), "firstRow") || "") ? 1 : 0;
             var rowsEl = kids(tbl, "tr"), rowH = rowsEl.map(function (tr) { return intAttr(tr, "h", 370840); });
             rowsEl.forEach(function (tr, ri) {
               var rh = rowH[ri], xx = gxf.x, ci = 0;
@@ -617,6 +618,7 @@
                     stroke: { color: "#bfbfbf", alpha: 1, width: Math.max(0.5, 12700 * k) }, text: "", style: CS.textStyle(), inset: { l: 7, t: 3.6, r: 7, b: 3.6 } },
                     { x: xx, y: yy, w: cw, h: ch || rh }, T);
                   if (ct) { textElement(cell, ct); }
+                  cell.tc = { t: tid, r: ri, c: ci }; if (rspan > 1) { cell.tc.rs = rspan; } if (span > 1) { cell.tc.cs = span; } if (hdr && ri === 0) { cell.tc.h = 1; }
                   out.push(cell);
                 }
                 xx += cw; ci += span;
@@ -691,18 +693,19 @@
 
       await CS.loadFonts(Object.keys(fontsUsed));
       var slide = CS.newContentSlide(bg.color);
-      var textAll = own.map(function (e) { return e.kind === "image" || chartIds.has(e.id) ? "" : CS.plainText(e).trim(); }).filter(Boolean).concat(chartTexts).join("\n");
       if (mode === "design") {
         var tmp = { type: "content", bg: { color: bg.color, asset: bg.asset || null }, elements: (bg.grad ? [gradRect(bg.grad)] : []).concat(decor, own.filter(function (e) { return e.kind !== "video"; })) };
         var flat = await flatten(tmp);
         slide.bg = { color: "#ffffff", asset: flat };
         slide.imp = true;
-        slide.alt = textAll.slice(0, 5000);
+        var PT = CurioseaScorm.pageText, tiE = own.filter(function (e) { return e.ti; })[0];
+        var bks = CS.A11y.titled(CS.A11y.elsBlocks(CS.A11y.readOrder({ elements: own.filter(function (e) { return e.kind !== "image" && e.kind !== "video" && !chartIds.has(e.id); }) })), tiE ? CS.plainText(tiE) : "");
+        slide.alt = (PT.write(bks) + (chartTexts.length ? "\n" + chartTexts.join("\n") : "")).trim().slice(0, 20000);
         var dt = CS.A11y ? CS.A11y.detectPptx(sdoc, { skipCharts: chartsSkipped && !chartsDrawn }) : null;
         if (CS.A11y) { CS.A11y.applyDetected(slide, dt); }
         var lk = [];
         own.forEach(function (e) { lk = lk.concat(CS.Render.linkRects(e)); });
-        if (lk.length) { slide.links = lk; }
+        if (lk.length) { slide.links = PT.anchor(bks, lk, chartTexts.length); }
         slide.elements = own.filter(function (e) { return e.kind === "video"; });
       } else {
         if (decor.length || bg.grad) {

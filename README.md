@@ -4,7 +4,7 @@
 
 Lienzoo es una herramienta web gratuita para convertir un PDF o un PowerPoint en un curso SCORM 1.2 accesible y responsivo, listo para subir a cualquier LMS (Moodle, Canvas, Blackboard, Cornerstone…). Se usa en el navegador: el archivo se procesa en tu ordenador y no se sube a ningún servidor.
 
-Versión publicada: **1.3.2** · Web: <https://lienzoo.app>
+Versión publicada: **1.3.4** · Web: <https://lienzoo.app>
 
 ## Qué hay en este repositorio
 

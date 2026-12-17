@@ -6,7 +6,7 @@
   A.DESC_MAX = 1000;
   A.on = function (p) { return !!p && p.a11yReq !== false; };
   A.isPage = function (s) { return !!s && s.type === "content" && !!(s.bg && s.bg.asset); };
-  A.pageMissing = function (s) { return A.isPage(s) && !s.textOnly && !String(s.desc || "").trim(); };
+  A.pageMissing = function (s) { return A.isPage(s) && !s.textOnly && A.junkAlt(s.desc); };
 
   function has(asset) { return !!asset && CS.assets.has(asset); }
   function nm(x, def) { var r = String(x || "").trim().slice(0, 60); return r ? CS.au(r) : def; }
@@ -49,7 +49,7 @@
     out.forEach(function (x) {
       x.get = function () { return String(x.obj[x.key] || ""); };
       x.isDec = function () { return x.obj[x.dk] === true; };
-      x.missing = function () { return !x.isDec() && !x.get().trim(); };
+      x.missing = function () { return !x.isDec() && A.junkAlt(x.get()); };
     });
     return out;
   };
@@ -123,6 +123,102 @@
     });
     return out;
   };
+
+  A.readOrder = function (s, all) {
+    var P = window.CurioseaScorm && CurioseaScorm.pageText, tabs = Object.create(null), its = [];
+    ((s && s.elements) || []).forEach(function (e, i) {
+      if (!e) { return; }
+      if (e.kind === "image") { if (!all && (e.dec === true || A.junkAlt(e.alt))) { return; } }
+      else if (e.kind !== "video" && !String(CS.plainText(e)).trim() && !(e.tc && e.tc.t)) { return; }
+      if (e.tc && e.tc.t && P) { var t = tabs[e.tc.t]; if (!t) { t = tabs[e.tc.t] = { x: e.x, y: e.y, w: e.w, h: e.h, i: i, cells: [] }; its.push(t); } var x2 = Math.max(t.x + t.w, e.x + e.w), y2 = Math.max(t.y + t.h, e.y + e.h); t.x = Math.min(t.x, e.x); t.y = Math.min(t.y, e.y); t.w = x2 - t.x; t.h = y2 - t.y; t.cells.push(e); return; }
+      its.push({ x: e.x, y: e.y, w: e.w, h: e.h, i: i, e: e });
+    });
+    its.sort(function (a, b) { return a.y - b.y || a.x - b.x || a.i - b.i; });
+    var out = [];
+    while (its.length) {
+      var f = its.shift(), row = [f], rest = [];
+      its.forEach(function (x) { var ov = Math.min(f.y + f.h, x.y + x.h) - Math.max(f.y, x.y); if (ov > Math.min(f.h, x.h) / 2 && x.y < f.y + f.h / 2) { row.push(x); } else { rest.push(x); } });
+      row.sort(function (a, b) { return a.x - b.x || a.y - b.y; }); out = out.concat(row); its = rest;
+    }
+    var im = function (x) { return !!x.e && x.e.kind === "image"; }; return out.filter(function (x) { return !im(x); }).concat(out.filter(im));
+  };
+  A.elBlocks = function (e) {
+    var P = CurioseaScorm.pageText, out = [], one = function (runs) { var r = runs.filter(function (x) { return x !== ""; }); return r.length === 1 && typeof r[0] === "string" ? r[0] : r; };
+    var li = function (lv, n, r) { var l = out[out.length - 1]; if (!l || l.k !== "l") { l = { k: "l", x: [] }; out.push(l); } l.x.push([lv, n, r]); };
+    if (e.paras && e.paras.length) {
+      var ind = []; e.paras.forEach(function (p) { if (p.bullet) { var v = Math.round(p.indent || 0); if (ind.indexOf(v) < 0) { ind.push(v); } } }); ind.sort(function (a, b) { return a - b; });
+      e.paras.forEach(function (p) {
+        var runs = []; p.runs.forEach(function (r) { var t = String(r.text || "").replace(/\s+/g, " "); if (t && r.link) { runs.push([t, r.link]); } else if (t) { if (typeof runs[runs.length - 1] === "string") { runs[runs.length - 1] += t; } else { runs.push(t); } } });
+        if (!P.text(runs).trim()) { return; }
+        if (p.bullet) { li(p.lv != null ? p.lv : Math.min(5, ind.indexOf(Math.round(p.indent || 0))), /^\d+[.)]$/.test(p.bullet) ? parseInt(p.bullet, 10) : 0, one(runs)); } else { out.push({ k: "p", x: one(runs) }); }
+      });
+      return out;
+    }
+    var rt = e.textRt && CurioseaScorm.RT ? CurioseaScorm.RT.get(e, "text", 10000) : null;
+    if (rt) {
+      var num = 0;
+      rt.forEach(function (b) {
+        var runs = b.r.map(function (r) { return r.href ? [r.t, r.href] : r.t; }); if (!P.text(runs).trim()) { num = 0; return; }
+        num = b.k === "ol" ? num + 1 : 0; if (b.k === "p") { out.push({ k: "p", x: one(runs) }); } else { li(0, num, one(runs)); }
+      });
+      return out;
+    }
+    out = P.parse(e.text); out.forEach(function (b) { if (b.k === "h") { b.k = "p"; } }); return out;
+  };
+  A.tableBlock = function (cells) {
+    var P = CurioseaScorm.pageText, x = [], h = 0;
+    cells.forEach(function (e) {
+      var tc = e.tc, v = [], bs = A.elBlocks(e);
+      bs.forEach(function (b, i) { if (i) { v.push(" "); } if (b.k === "l") { v.push(b.x.map(function (y) { return P.text(y[2]); }).join("; ")); } else { v = v.concat(Array.isArray(b.x) ? b.x : [b.x]); } });
+      if (tc.h) { h = 1; }
+      for (var r = tc.r; r < tc.r + (tc.rs || 1); r++) { for (var c = tc.c; c < tc.c + (tc.cs || 1); c++) { (x[r] = x[r] || [])[c] = v.length === 1 && typeof v[0] === "string" ? v[0] : v.length ? v : ""; } }
+    });
+    x = Array.from(x, function (r) { return Array.from(r || [], function (c) { return c == null ? "" : c; }); }).filter(function (r) { return r.length; });
+    return { k: "t", h: h, x: x };
+  };
+  A.elsBlocks = function (its) {
+    var out = [];
+    its.forEach(function (it) {
+      if (it.cells) { out.push(A.tableBlock(it.cells)); return; }
+      if (it.e.kind === "image") { out.push({ k: "i", x: String(it.e.alt).trim() }); return; }
+      if (it.e.kind === "video") { return; }
+      var bs = A.elBlocks(it.e); if (it.e.link) { var b0 = bs.filter(function (b) { return b.k === "p"; })[0]; if (b0 && typeof b0.x === "string") { b0.x = [[b0.x, it.e.link]]; } }
+      out = out.concat(bs);
+    });
+    return out;
+  };
+  A.titled = function (bs, title) {
+    var P = CurioseaScorm.pageText, t = String(title || "").replace(/\s+/g, " ").trim(), j = -1;
+    if (t) { bs.forEach(function (b, i) { if (j < 0 && b.k === "p" && P.text(b.x).trim() === t) { j = i; } }); }
+    if (j < 0 && bs[0] && bs[0].k === "p" && P.text(bs[0].x).trim().length <= 160) { j = 0; }
+    if (j >= 0 && typeof bs[j].x === "string") { var b1 = bs.splice(j, 1)[0]; b1.k = "h"; bs.unshift(b1); }
+    return bs;
+  };
+  A.pageBlocks = function (s) {
+    var P = CurioseaScorm.pageText, bs = P.links(P.parse(s.alt), s.links), els = A.elsBlocks(A.readOrder(s)), ti = (s.elements || []).filter(function (e) { return e && e.ti && e.kind === "shape"; })[0];
+    if (bs.length) { var have = P.write(bs); return bs.concat(els.filter(function (b) { return have.indexOf(P.write([b])) < 0; })); }
+    return A.titled(els, ti ? CS.plainText(ti) : "");
+  };
+  A.junkAlt = function (t) {
+    var x = String(t || "").replace(/\s+/g, " ").trim(); if (!x) { return true; }
+    if (/^[^\n]{1,200}\.(png|jpe?g|jfif|gif|webp|svg|bmp|tiff?|emf|wmf|heic|avif|ico)$/i.test(x)) { return true; }
+    if (/^(imagen|image|imagem|picture|figura|figure|foto|photo|fotografía|photographie|gráfico|graphic|gr[aá]fico|captura( de pantalla)?|screenshot|content placeholder|marcador de contenido|espaço reservado para conteúdo|espace réservé du contenu)[\s_#-]*\(?\d*\)?\.?$/i.test(x)) { return true; }
+    if (/^(img|dsc|dscn|pxl|screenshot|captura|whatsapp image|wa)[\s_-]*\d[\d\s_.:-]*(a las|at)?[\d\s_.:-]*$/i.test(x)) { return true; }
+    return false;
+  };
+  var AUTO = /\b(descripci[oó]n generada autom[aá]ticamente|automatically generated|alt[- ]?text generated|descriç[aã]o gerada automaticamente|description (g[eé]n[eé]r[eé]e) automatiquement|généré automatiquement)\b/i;
+  var junk0 = A.junkAlt; A.junkAlt = function (t) { return junk0(t) || AUTO.test(String(t)); };
+
+  A.noCaptions = function (p) {
+    var out = []; if (!A.on(p)) { return out; }
+    (p.slides || []).forEach(function (s, i) { A.videos(s).forEach(function (v) { if (v.obj.source !== "embed" && !v.obj.captions) { out.push({ slide: i, kind: "cc", item: v, label: v.label }); } }); });
+    return out;
+  };
+  A.looseNumbers = function (s) {
+    if (!s || !s.bg || !s.bg.asset || !String(s.desc || "").trim()) { return false; } var n = 0;
+    return String(s.alt || "").split("\n").some(function (l) { n = /^[\s\d.,%€$+–-]*\d[\s\d.,%€$+–-]*$/.test(l) ? n + l.trim().split(/\s+/).length : 0; return n >= 4; });
+  };
+  A.tableDoubt = function (s) { return !!s && s.tbl === true && !CurioseaScorm.pageText.parse(s.alt).some(function (b) { return b.k === "t"; }); };
 
   A.detectPdf = async function (page) {
     try {

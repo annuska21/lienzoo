@@ -100,7 +100,7 @@
   };
 
   Img.warnings = function (x) {
-    return Img.slots(x).filter(function (s) { var r = s.owner[s.key]; return r && r.asset && CS.assets.has(r.asset) && !s.req && !r.decorative && !String(r.alt || "").trim(); })
+    return Img.slots(x).filter(function (s) { var r = s.owner[s.key]; return r && r.asset && CS.assets.has(r.asset) && !s.req && !r.decorative && (CS.A11y ? CS.A11y.junkAlt(r.alt) : !String(r.alt || "").trim()); })
       .map(function (s) { return { text: s.label + " sin texto alternativo: escríbelo o marca «Imagen decorativa».", slot: s }; });
   };
 

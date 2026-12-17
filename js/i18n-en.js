@@ -6,11 +6,11 @@
     [/^Puedes quitar solo la sección \(sus (\d+) diapositivas pasan a la sección (siguiente|anterior)\) o quitarla con sus diapositivas\.$/, "You can remove only the section (its %1 slides move to the $2 section) or remove it together with its slides."],
     [/^1 pregunta del cuestionario inicial no tiene sección en «¿Dónde se usa\?» › «Sección»\.$/, "1 initial quiz question has no section in «Where is it used?» › «Section»."],
     [/^(\d+) preguntas del cuestionario inicial no tienen sección en «¿Dónde se usa\?» › «Sección»\.$/, "%1 initial quiz questions have no section in «Where is it used?» › «Section»."],
-    [/^Con 1 pregunta no se puede llegar a la nota mínima \((\d+) %\)\. Baja la nota mínima o añade preguntas\.$/, "With 1 question the passing score (%1 %) cannot be reached. Lower the passing score or add questions."],
-    [/^Con (\d+) preguntas no se puede llegar a la nota mínima \((\d+) %\)\. Baja la nota mínima o añade preguntas\.$/, "With %1 questions the passing score (%2 %) cannot be reached. Lower the passing score or add questions."],
-    [/^Para aprobar hay que acertar la pregunta \((\d+) %; la nota no se redondea hacia arriba\)\.$/, "To pass, the learner must answer the question correctly (%1 %; the score is not rounded up)."],
-    [/^Para aprobar hay que acertar las (\d+) preguntas \((\d+) %; la nota no se redondea hacia arriba\)\.$/, "To pass, the learner must answer all %1 questions correctly (%2 %; the score is not rounded up)."],
-    [/^Para aprobar hay que acertar (\d+) de (\d+) \((\d+) %; la nota no se redondea hacia arriba\)\.$/, "To pass, the learner must answer %1 of %2 questions correctly (%3 %; the score is not rounded up)."],
+    [/^Con 1 pregunta no se puede llegar a la nota mínima \((\d+) %\)\. Baja la nota mínima o añade preguntas\.$/, "With 1 question the passing score (%1%) cannot be reached. Lower the passing score or add questions."],
+    [/^Con (\d+) preguntas no se puede llegar a la nota mínima \((\d+) %\)\. Baja la nota mínima o añade preguntas\.$/, "With %1 questions the passing score (%2%) cannot be reached. Lower the passing score or add questions."],
+    [/^Para aprobar hay que acertar la pregunta \((\d+) %; la nota no se redondea hacia arriba\)\.$/, "To pass, the learner must answer the question correctly (%1%; the score is not rounded up)."],
+    [/^Para aprobar hay que acertar las (\d+) preguntas \((\d+) %; la nota no se redondea hacia arriba\)\.$/, "To pass, the learner must answer all %1 questions correctly (%2%; the score is not rounded up)."],
+    [/^Para aprobar hay que acertar (\d+) de (\d+) \((\d+) %; la nota no se redondea hacia arriba\)\.$/, "To pass, the learner must answer %1 of %2 questions correctly (%3%; the score is not rounded up)."],
     [/^Correcta: la opción ([A-Z0-9]+)\.$/, "Correct: option %1."],
     [/^Correctas: las opciones ([A-Z0-9, ]+) y ([A-Z0-9]+)\.$/, "Correct: options %1 and %2."],
     [/^Listo: 1 diapositiva\.$/, "Done: 1 slide."], [/^Listo: (\d+) diapositivas\.$/, "Done: %1 slides."],
@@ -421,7 +421,7 @@
 "Con 3 secciones o más, un índice detrás de la portada ayuda a ver el curso de un vistazo. Puedes cambiarlo en «Curso».": "With 3 sections or more, an index after the cover helps learners see the course at a glance. You can change it in «Course».",
 "Con este vídeo el curso pasaría de": "With this video the course would go over",
 "Con la navegación secuencial hay que responderla para avanzar.": "With sequential navigation it must be answered to move on.",
-"Con menos de un 60 % el alumno puede saltarse secciones que no domina. Se recomienda un 80 %.": "Below 60 %, learners can skip sections they do not master. 80 % is recommended.",
+"Con menos de un 60 % el alumno puede saltarse secciones que no domina. Se recomienda un 80 %.": "Below 60%, learners can skip sections they do not master. 80% is recommended.",
 "Con «+ Añadir» creas secciones, diapositivas con maqueta (celdas para texto, imagen, vídeo, tarjetas, pasos…), lienzos libres, preguntas y decisiones. En cada pregunta, «¿Dónde se usa?» dice si es de repaso o de evaluación.": "With «+ Add» you create sections, slides with layouts (cells for text, image, video, cards, steps…), free canvases, questions and decisions. On each question, «Where is it used?» says whether it is for practice or assessment.",
 "Curso": "Course",   
 "Configuración": "Settings",
@@ -506,7 +506,7 @@
 "Cómo se recorre el curso": "How the course is navigated",
 "Cómo solucionarlo": "How to fix it",
 "Cómo subirlo a Moodle u otro LMS": "How to upload it to Moodle or another LMS",
-"Cómo ve el alumno su avance en la barra de arriba. El lector de pantalla siempre lo anuncia («Progreso: 71 %»), también con «No mostrar».": "How learners see their progress in the top bar. The screen reader always announces it («Progress: 71 %»), also with «Do not show».",
+"Cómo ve el alumno su avance en la barra de arriba. El lector de pantalla siempre lo anuncia («Progreso: 71 %»), también con «No mostrar».": "How learners see their progress in the top bar. The screen reader always announces it («Progress: 71%»), also with «Do not show».",
 "Datos automáticos del cuestionario": "Automatic quiz details",
 "Datos automáticos del cuestionario inicial": "Automatic initial quiz details",
 "De fondo, con el texto encima": "As background, with the text on top",
@@ -541,7 +541,7 @@
 "Guardar copia antes": "Save a copy first",
 "Descartar": "Discard",
 "Descartar cambios": "Discard changes",
-"Describe gráficos, fotos y esquemas. El texto de la diapositiva ya se lee aparte.": "Describe charts, photos and diagrams. The slide text is already read separately.",
+"Describe gráficos, fotos y esquemas. No repitas el texto de la página: se lee entero, aparte, y tu descripción se añade detrás.": "Describe charts, photos and diagrams. Do not repeat the text of the page: it is read in full, separately, and your description is added after it.",
 "Describe la imagen": "Describe the image",
 "Describe la imagen para quien no la ve. Sin él no se puede exportar.": "Describe the image for people who cannot see it. Without it the course cannot be exported.",
 "Describe lo que aporta la imagen. Déjalo vacío si es decorativa.": "Describe what the image adds. Leave it empty if it is decorative.",
@@ -994,7 +994,7 @@
 "La imagen pesa más de": "The image is larger than",
 "La imagen tiene demasiados píxeles. El máximo es": "The image has too many pixels. The maximum is",
 "La mejor": "The best one",
-"La nota mínima es 0 %: el alumno aprobará siempre, acierte o no.": "The passing score is 0 %: the learner will always pass, right or wrong.",
+"La nota mínima es 0 %: el alumno aprobará siempre, acierte o no.": "The passing score is 0%: the learner will always pass, right or wrong.",
 "La nota mínima no puede quedar vacía: sigue en": "The passing score cannot be empty: it stays at",
 "La nueva maqueta tiene menos celdas: se eliminarán": "The new layout has fewer cells: this will delete",
 "La opción": "Option",
@@ -1043,7 +1043,16 @@
 "Llevas un rato sin descargar el proyecto.": "You have not downloaded the project for a while.",
 "Lo comprobamos con herramientas automáticas (axe) y recorriendo los cursos solo con teclado. Todavía no la han revisado personas usuarias de lectores de pantalla: lo haremos y lo contaremos aquí. No tiene ninguna certificación.": "We check it with automated tools (axe) and by going through the courses with the keyboard only. It has not yet been reviewed by screen reader users: we will do it and report it here. It has no certification.",
 "Lo de Lienzoo está comprobado en la herramienta. Las otras columnas describen lo habitual en cada tipo de herramienta y pueden variar.": "The Lienzoo column has been checked in the tool. The other columns describe what is usual for each type of tool and may vary.",
-"Lo lee el alumno con el botón «Ver texto» y los lectores de pantalla. Los textos que añadas se incluyen solos.": "Learners read it with the «Show text» button and screen readers. The texts you add are included automatically.",
+"Es el texto de la página: lo leen los lectores de pantalla, sale en «Ver texto» y, en el modo accesible, debajo de la imagen. La primera línea es el título. Los textos que añadas se incluyen solos.": "This is the text of the page: screen readers read it, it appears in «Show text» and, in accessible mode, below the image. The first line is the title. Any text you add is included automatically.",
+"Para una lista, empieza cada línea con «• » o «1. ». Para una tabla, escribe cada fila así: | Día | Persona | y, debajo de la primera, | --- | --- | si es el encabezado.": "For a list, start each line with «• » or «1. ». For a table, write each row like this: | Day | Person | and, below the first one, | --- | --- | if it is the header.",
+"Esta página parece tener una tabla. El PDF no guarda sus filas y columnas: revisa el texto y escríbela como tabla.": "This page seems to have a table. The PDF does not store its rows and columns: check the text and write it as a table.",
+"Tabla": "Table",
+"Orden en que se lee": "Reading order",
+"De arriba abajo y de izquierda a derecha; las imágenes, al final. Para cambiarlo, mueve los elementos en la diapositiva.": "From top to bottom and from left to right; images, at the end. To change it, move the elements on the slide.",
+"Las cifras del gráfico salen sueltas en el texto de la página. Si ya las cuentas aquí, bórralas de «Texto para lectores de pantalla».": "The figures of the chart appear loose in the text of the page. If you already give them here, delete them from «Text for screen readers».",
+"1 página parece tener una tabla. El PDF no guarda sus filas y columnas: revisa su texto en «Accesibilidad» para que se entienda con un lector de pantalla.": "1 page seems to have a table. The PDF does not store its rows and columns: check its text in «Accessibility» so that it makes sense with a screen reader.",
+"Vídeo sin subtítulos": "Video without subtitles",
+"Parece tener una tabla: revisa su texto": "It seems to have a table: check its text",
 "Lo que depende de ti": "What depends on you",
 "Lo que se ve, entre [corchetes].": "What is shown, in [square brackets].",
 "Los botones y mensajes que ve el alumno están en español («Siguiente», «Anterior»…). No cambia el texto que has escrito. Puedes cambiarlo después en «Curso» › «Idiomas del curso» › «Idioma original».": "The buttons and messages your learners see are in Spanish («Siguiente», «Anterior»…). This does not change the text you wrote. You can change it later in «Course» › «Course languages» › «Original language».",
@@ -1499,7 +1508,7 @@
 "Se mueve entera, con sus respuestas (": "It moves as a whole, with its answers (",
 "Se pintan con los colores del tema y cambian con él. Al curso solo va el fondo que uses.": "They are painted with the theme colours and change with it. Only the background you use goes into the course.",
 "Se quita en «Curso».": "It is removed in «Course».",
-"Se recomienda un 80 %. Se puede usar con o sin cuestionario final: sin él, el curso se completa al ver lo que no ha superado.": "80 % is recommended. It can be used with or without a final quiz: without it, the course is completed by viewing what was not passed.",
+"Se recomienda un 80 %. Se puede usar con o sin cuestionario final: sin él, el curso se completa al ver lo que no ha superado.": "80% is recommended. It can be used with or without a final quiz: without it, the course is completed by viewing what was not passed.",
 "Se recomiendan de 3 a 5 preguntas por sección. Las secciones sin preguntas en el cuestionario (la introducción, el cierre) y las marcadas «No se puede saltar» se ven siempre.": "3 to 5 questions per section are recommended. Sections without questions in the quiz (the introduction, the closing) and those marked «Cannot be skipped» are always shown.",
 "Se reproduce dentro del curso cuando el alumno lo abre en el LMS. Si el LMS bloquea los vídeos de otras webs, el alumno tiene el botón «Abrir el vídeo».": "It plays inside the course when the learner opens it in the LMS. If the LMS blocks videos from other websites, the learner has the «Open the video» button.",
 "Se sustituirán las opciones que has escrito por «Verdadero» y «Falso».": "The options you have written will be replaced by «True» and «False».",
@@ -4754,8 +4763,8 @@
     [/^(\d+) iconos · toman el color del tema$/, "%1 icons · in the theme colour"],
     [/^Gesto: (señalar|explicar|pensar|saludar|ok|dudar)\.$/, "Gesture: $1."],
     [/^Gesto: (señalar|explicar|pensar|saludar|ok|dudar) \(volteado\)\.$/, "Gesture: $1 (flipped)."],
-    [/^Arrástralo o usa las flechas \(Mayús \+ flecha: de 10 en 10\)\. Horizontal (\d+) %, vertical (\d+) %\.$/, "Drag it or use the arrow keys (Shift + arrow: in steps of 10). Horizontal %1 %, vertical %2 %."],
-    [/^Horizontal (\d+) %, vertical (\d+) %\.$/, "Horizontal %1 %, vertical %2 %."],
+    [/^Arrástralo o usa las flechas \(Mayús \+ flecha: de 10 en 10\)\. Horizontal (\d+) %, vertical (\d+) %\.$/, "Drag it or use the arrow keys (Shift + arrow: in steps of 10). Horizontal %1%, vertical %2%."],
+    [/^Horizontal (\d+) %, vertical (\d+) %\.$/, "Horizontal %1%, vertical %2%."],
     [/^Banco de Lienzoo o Pixabay: (.+)$/, "Lienzoo library or Pixabay: $1"]
   );
   Object.assign(D.exact, {
@@ -5487,8 +5496,8 @@
     "Diseño de la pantalla final: «Enhorabuena», el nuevo, con el círculo de la nota. Ctrl+Z para deshacer.": "End screen design: «Congratulations», the new one, with the score circle. Ctrl+Z to undo.",
     "Este curso usa la «Enhorabuena» de antes (sin el círculo de la nota ni «Volver a hacer el curso»), para que salga igual que cuando lo hiciste. Pulsa «Enhorabuena» en la barra para usar la nueva.": "This course uses the previous «Congratulations» (without the score circle or «Take the course again»), so it comes out the same as when you made it. Click «Congratulations» in the bar to use the new one."
   });
-  D.patterns.push([/^Vista previa de la pantalla final, diseño «(.+)», (aprobado|suspenso) \(nota de ejemplo: (\d+) %\)$/, "Preview of the end screen, design “$1”, $2 (sample score: %3 %)"],
-    [/^Vista previa de la pantalla final, diseño «(.+)», (aprobado|suspenso) \(nota de ejemplo: (\d+) %\) \(desactivada\)$/, "Preview of the end screen, design “$1”, $2 (sample score: %3 %) (off)"], [/^aprobado$/, "passed"], [/^suspenso$/, "not passed"]);
+  D.patterns.push([/^Vista previa de la pantalla final, diseño «(.+)», (aprobado|suspenso) \(nota de ejemplo: (\d+) %\)$/, "Preview of the end screen, design “$1”, $2 (sample score: %3%)"],
+    [/^Vista previa de la pantalla final, diseño «(.+)», (aprobado|suspenso) \(nota de ejemplo: (\d+) %\) \(desactivada\)$/, "Preview of the end screen, design “$1”, $2 (sample score: %3%) (off)"], [/^aprobado$/, "passed"], [/^suspenso$/, "not passed"]);
   Object.assign(D.exact, {
     "Sin copia en el navegador: la usa otra pestaña": "No copy in the browser: another tab is using it",
     "Este curso también está abierto en otra pestaña, con cambios sin guardar en tu equipo. Para no mezclar las dos versiones, esta pestaña no guarda copia en el navegador.": "This course is also open in another tab, with changes not saved on your device. So as not to mix the two versions, this tab does not save a copy in the browser.",
@@ -5987,7 +5996,9 @@
     [/^Maqueta cambiada\. El elemento entra en la celda (\d+)\.$/, "Layout changed. The element goes in cell %1."],
     [/^Maqueta cambiada: (.+)\. El elemento entra en la celda (\d+)\.$/, "Layout changed: $1. The element goes in cell %2."],
     [/^«Pregunta en la celda» entra en la celda (\d+); lo demás ocupa su propia diapositiva, detrás de esta\.$/, "«Question in the cell» goes in cell %1; the rest take up their own slide, after this one."],
-    [/^(.+) · (Sin descripción|Imagen sin descripción|Vídeo sin transcripción|Contenido de ejemplo)$/, "$1 · $2"]
+    [/^(.+) · (Sin descripción|Imagen sin descripción|Vídeo sin transcripción|Vídeo sin subtítulos|Parece tener una tabla: revisa su texto|Contenido de ejemplo)$/, "$1 · $2"],
+    [/^Imagen: (.+)$/, "Image: %1"],
+    [/^(\d+) páginas parecen tener una tabla. El PDF no guarda sus filas y columnas: revisa su texto en «Accesibilidad» para que se entienda con un lector de pantalla\.$/, "%1 pages seem to have a table. The PDF does not store their rows and columns: check their text in «Accessibility» so that it makes sense with a screen reader."]
   );
   D.frags.push(
     [" px: en esta celda puede verse borrosa. Para que se vea nítida, usa una de al menos ", " px: in this cell it may look blurry. To make it sharp, use one at least "]
@@ -6174,7 +6185,6 @@
     "Tarjetas": "Cards",
     "Opciones de Desliza": "Swipe options",
     "Título del juego": "Game title",
-    "Sale en la tarjeta de inicio, con «Empezar».": "Shown on the start card, with “Start”.",
     "Orden": "Order",
     "Barajar las tarjetas": "Shuffle the cards",
     "Cada vez que se juega, en otro orden.": "A different order each time it is played.",
@@ -6185,15 +6195,7 @@
     "A tu gusto": "Your own",
     "Lado izquierdo": "Left side",
     "Lado derecho": "Right side",
-    "Color del lado izquierdo": "Colour of the left side",
-    "Color del lado derecho": "Colour of the right side",
-    "Salvia": "Sage",
-    "Arena": "Sand",
-    "Cielo": "Sky",
-    "Lavanda": "Lavender",
-    "Rosa": "Pink",
-    "Trigo": "Wheat",
-    "Nombres cortos (hasta 24 caracteres). Los tonos tienen el contraste comprobado con el texto.": "Short names (up to 24 characters). The shades have their contrast with the text checked.",
+    "Nombres cortos (hasta 24 caracteres).": "Short names (up to 24 characters).",
     "entre 4 y 20": "between 4 and 20",
     "Frase": "Statement",
     "Imagen (opcional)": "Image (optional)",
@@ -6305,6 +6307,7 @@
     "Usar el del curso": "Use the course background",
     "La portada usa ahora el fondo del curso.": "The cover now uses the course background."
   });
+  D.pct = true;
   D.q = ["\u201c", "\u201d", "\u2018", "\u2019"];
   D.help = { base: "/en/help/", slugs: { "primeros-pasos": "getting-started", "importar-pdf": "import-pdf", "importar-powerpoint": "import-powerpoint", "elementos": "elements", "exportar": "export", "subir-a-lms": "upload-to-lms", "privacidad": "privacy", "configuracion": "settings", "maquetas": "layouts", "diseno": "design", "problemas-frecuentes": "troubleshooting", "que-hace-la-herramienta": "what-the-tool-does", "curso-en-varios-idiomas": "course-in-several-languages" },
     anchors: { "configuracion#recorrido": "how-navigated", "privacidad#asistente": "assistant" } };

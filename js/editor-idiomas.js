@@ -232,7 +232,8 @@
       var t = has(Ly, k) ? Ly[k] : null;
       want[k] = t && typeof t.t === "string" && t.t.trim() ? { t: t.t, rt: tipo === "rico" ? (t.rt || null) : null } : { t: "", rt: null };
     }, lang);
-    I._walk(q, function (k, tipo, o, f) { if (has(want, k)) { o[f] = want[k].t; if (tipo === "rico") { if (want[k].rt) { o[f + "Rt"] = want[k].rt; } else { delete o[f + "Rt"]; } } } }, lang);
+    I._walk(q, function (k, tipo, o, f) { if (has(want, k)) { if (f === "alt" && Array.isArray(o.links) && o.alt !== want[k].t) { o.links.forEach(function (l) { l.tr = 2; }); }
+      o[f] = want[k].t; if (tipo === "rico") { if (want[k].rt) { o[f + "Rt"] = want[k].rt; } else { delete o[f + "Rt"]; } } } }, lang);
     return q;
   };
   L.rebind = function () {

@@ -34,6 +34,7 @@
   applyModo();
   I.reducedMotion = function () { return animPref() === "reduce" || !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); };
 
+  var PCT = /(\d)[ \u00a0]%(?!\w)/g;
   function makeTr(D) {
     var exact = null, low = null, quoted = null, pats = [], frags = [], fragsQ = [], cache = new Map(), nounRe = null;
     if (D) {
@@ -64,11 +65,11 @@
     function tr(s) {
       if (!D || s == null) { return s; }
       var str = String(s);
-      if (!/[A-Za-zÁÉÍÓÚÑáéíóúñ¿¡]/.test(str)) { return str; }
+      if (!/[A-Za-zÁÉÍÓÚÑáéíóúñ¿¡]/.test(str)) { return D.pct ? str.replace(PCT, "$1%") : str; }
       var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(str), a = m[1], core = m[2], z = m[3];
       if (!core) { return str; }
       if (cache.has(core)) { return a + cache.get(core) + z; }
-      var out = one(core);
+      var out = one(core); if (D.pct && out !== core) { out = out.replace(PCT, "$1%"); }
       if (cache.size > 20000) { cache.clear(); }
       cache.set(core, out);
       return a + out + z;
@@ -210,7 +211,7 @@
   }
   function doText(n) {
     var v = n.nodeValue;
-    if (!v || !/[A-Za-zÁÉÍÓÚÑáéíóúñ¿¡]/.test(v)) { return; }
+    if (!v || !/[A-Za-zÁÉÍÓÚÑáéíóúñ¿¡]/.test(v) && !(D.pct && /\d[ \u00a0]%/.test(v))) { return; }
     var p = n.parentNode;
     if (!p || p.nodeType !== 1 || skipped(p)) { return; }
     var t = tr(v);

@@ -618,7 +618,7 @@
     announce(d === "front" ? "Traído al frente." : d === "back" ? "Enviado al fondo." : d > 0 ? "Traído hacia delante." : "Enviado hacia atrás.");
   }
   function duplicateEl(e) {
-    var c = JSON.parse(JSON.stringify(e)), m = CS.Idiomas.renewIds(c); c.x += 16; c.y += 16;
+    var c = JSON.parse(JSON.stringify(e)), m = CS.Idiomas.renewIds(c); delete c.tc; delete c.ti; c.x += 16; c.y += 16;
     var sl = slide(); if (sl && sl.type === "content") { CS.Idiomas.copyLayer(E.project, e.id, sl.id + ".elements." + c.id, m); }
     E.addElement(c);
   }
@@ -786,15 +786,26 @@
     return h("label", { class: "check", for: id }, [c, " Es decorativa"]);
   }
   E.decCheck = decCheck;
+  function orderList(s) {
+    var its = s.type === "content" ? CS.A11y.readOrder(s) : []; if (its.length < 2) { return []; }
+    var name = function (it) {
+      if (it.cells) { return "Tabla"; }
+      var t = it.e.kind === "image" ? it.e.alt : it.e.kind === "video" ? it.e.title : CS.plainText(it.e); t = String(t || "").replace(/\s+/g, " ").trim().slice(0, 60);
+      return (it.e.kind === "image" ? "Imagen: " : it.e.kind === "video" ? "Vídeo: " : "") + CS.au(t);
+    };
+    return [h("div", { class: "a11y-ord", role: "group", "aria-labelledby": "p-ord-l" }, [h("p", { class: "lbl", id: "p-ord-l", text: "Orden en que se lee" }), h("ol", { id: "p-ord" }, its.map(function (it) { return h("li", { text: name(it) }); })),
+      h("p", { class: "hint", text: "De arriba abajo y de izquierda a derecha; las imágenes, al final. Para cambiarlo, mueve los elementos en la diapositiva." })])];
+  }
   function a11ySection(s, altKids) {
     var A = CS.A11y, kids = [];
     if (A.isPage(s)) {
       var d = h("textarea", { id: "p-desc", rows: "4", maxlength: String(A.DESC_MAX), placeholder: "Ej.: Gráfico de barras con las ventas de 2026 por trimestre. El T4 es el más alto, casi el doble que el T1.", "aria-describedby": "p-desc-h" });
       d.value = s.desc || "";
-      d.addEventListener("input", function () { if (d.value.trim()) { s.desc = d.value.slice(0, A.DESC_MAX); } else { delete s.desc; } touch(); a11yRefresh(s); });
+      d.addEventListener("input", function () { if (d.value.trim()) { s.desc = d.value.slice(0, A.DESC_MAX); } else { delete s.desc; } touch(); cif.hidden = !A.looseNumbers(s); a11yRefresh(s); });
+      var cif = h("p", { class: "hint", id: "p-cif", hidden: A.looseNumbers(s) ? null : "", text: "Las cifras del gráfico salen sueltas en el texto de la página. Si ya las cuentas aquí, bórralas de «Texto para lectores de pantalla»." });
       var dw = h("div", { class: "a11y-desc", hidden: s.textOnly ? "" : null }, [
         field("Describe lo que se ve (obligatorio)", d, "p-desc"),
-        h("p", { class: "hint", id: "p-desc-h", text: "Describe gráficos, fotos y esquemas. El texto de la diapositiva ya se lee aparte." })
+        h("p", { class: "hint", id: "p-desc-h", text: "Describe gráficos, fotos y esquemas. No repitas el texto de la página: se lee entero, aparte, y tu descripción se añade detrás." }), cif
       ]);
       var to = h("input", { type: "checkbox", id: "p-textonly" });
       to.checked = !!s.textOnly;
@@ -813,7 +824,7 @@
       kids.push(fl, decCheck("p-idec-" + n, x, function (on) { inp.disabled = on; a11yRefresh(s); }, "p-ialt-" + n + "-l"));
     });
     CS.A11y.videos(s).forEach(function (v, n) { kids = kids.concat(trField(v.obj, "p-vtr-" + n)); });
-    kids = kids.concat(altKids);
+    kids = kids.concat(altKids, orderList(s));
     var miss = A.missing ? A.missing(E.project) : [], otras = miss.filter(function (m) { return m.slide !== E.cur; });
     if (otras.length && CS.App && CS.App.goToMissing) {
       var sig = otras.filter(function (m) { return m.slide > E.cur; })[0] || otras[0];
@@ -874,7 +885,7 @@
     var e = selEl();
     if (!e) {
       var bgc = colorInput(s.bg.color, function (v) { s.bg.color = v; });
-      var alt = h("textarea", { rows: "6", maxlength: "5000" });
+      var alt = h("textarea", { rows: "6", maxlength: "20000" });
       alt.value = s.alt || "";
       alt.addEventListener("input", function () { s.alt = alt.value; touch(); });
       var list = h("ul", { class: "ellist" });
@@ -894,8 +905,11 @@
       propsBody.appendChild(foldSection("Fondo", fk, "fondo", true));
       var altKids = [
         field("Texto para lectores de pantalla", alt, "p-alt"),
-        h("p", { class: "hint", text: "Lo lee el alumno con el botón «Ver texto» y los lectores de pantalla. Los textos que añadas se incluyen solos." })
-      ];
+        h("p", { class: "hint", text: "Es el texto de la página: lo leen los lectores de pantalla, sale en «Ver texto» y, en el modo accesible, debajo de la imagen. La primera línea es el título. Los textos que añadas se incluyen solos." }),
+        s.alt ? h("p", { class: "hint", text: "Para una lista, empieza cada línea con «• » o «1. ». Para una tabla, escribe cada fila así: | Día | Persona | y, debajo de la primera, | --- | --- | si es el encabezado." }) : null
+      ].filter(Boolean);
+      alt.addEventListener("input", function () { var w = $("p-tbl"); if (w) { w.hidden = !CS.A11y.tableDoubt(s); } });
+      if (CS.A11y && s.tbl) { altKids.unshift(h("p", { class: "hint warn-hint", id: "p-tbl", hidden: CS.A11y.tableDoubt(s) ? null : "", text: "Esta página parece tener una tabla. El PDF no guarda sus filas y columnas: revisa el texto y escríbela como tabla." })); }
       if (CS.A11y && CS.A11y.on(E.project)) { propsBody.appendChild(a11ySection(s, altKids)); }
       else { propsBody.appendChild(foldSection("Texto para lectores de pantalla", altKids, "alt", false)); }
       if (s.elements.length) { propsBody.appendChild(section("Elementos", [list])); }

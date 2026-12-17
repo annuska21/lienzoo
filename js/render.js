@@ -611,10 +611,10 @@
       ctx.fillStyle = accent; ctx.font = "700 " + fs(16) + "px " + CS.fontStack("Manrope");
       ctx.fillText(CS.ct("RESULTADO", project.lang), pad, y); y += fs(34);
       ctx.fillStyle = "#111827"; ctx.font = "700 " + fs(64) + "px " + CS.fontStack("Manrope");
-      ctx.fillText("— %", pad, y); y += fs(84);
+      ctx.fillText("—" + CS.pct(project.lang), pad, y); y += fs(84);
       ctx.font = "400 " + fs(22) + "px " + CS.fontStack("Manrope"); ctx.fillStyle = "#4b5563";
       var t = CS.ct("Nota mínima: ", project.lang);
-      ctx.fillText(t + project.passScore + " %", pad, y);
+      ctx.fillText(t + project.passScore + CS.pct(project.lang), pad, y);
     }
   }
 

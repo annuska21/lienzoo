@@ -28,7 +28,7 @@
       P(s, k, "name", 300, si);
       switch (s.type) {
         case "content":
-          P(s, k, "alt", 5000, si); P(s, k, "desc", 1000, si);
+          P(s, k, "alt", 20000, si); P(s, k, "desc", 1000, si);
           arr(s.links, k + ".links", function (l, kk) { P(l, kk, "text", 300, si); });
           arr(s.elements, k + ".elements", function (e, kk) {
             if (e.kind === "video") { P(e, kk, "title", 200, si); P(e, kk, "transcript", 20000, si); VX(e, kk, si); return; }
@@ -312,6 +312,7 @@
     q.scormLang = lang;
     if (lang === orig) { return q; }
     var L = layer(p, lang) || {}, Mm = mlayer(p, lang) || {};
+    q.slides.forEach(function (s) { if (s && Array.isArray(s.links) && typeof s.alt === "string") { window.CurioseaScorm.pageText.keep(s.alt, s.links); } });
     walk(q, function (k, tipo, o, f, max) {
       if (stateOf(L, k, o[f], tipo === "rico" ? o[f + "Rt"] : null, max) !== "listo") { return; }
       var e = L[k];

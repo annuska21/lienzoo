@@ -550,6 +550,7 @@
     if (arguments.length < 2) { var p0 = CS.Editor && CS.Editor.project; lang = p0 ? p0.lang : CS.uiLang(); }
     return CT ? CT.t(es, lang) : es;
   };
+  CS.pct = function (lang) { var l = CS.cl(lang); return l === "en" || l === "pt" ? "%" : " %"; };
   var DFLT = { course: "Curso sin título", secUntitled: "Sección sin título", secDefault: "Sección predeterminada" };
   CS.dflt = function (k, lang) { if (!lang) { lang = CS.Editor && CS.Editor.project ? CS.Editor.project.lang : CS.uiLang(); } return CS.ct(DFLT[k], lang); };
   CS.isDfltTitle = function (t) { return CS.COURSE_LANGS.some(function (l) { return t === CS.ct(DFLT.course, l); }); };

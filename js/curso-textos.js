@@ -48,6 +48,7 @@
     "la persona que hizo el curso confirmó en Lienzoo que su licencia permite usarlas en cursos y repartirlas dentro del paquete SCORM.": ["the author confirmed in Lienzoo that their licence allows using them in courses and distributing them inside the SCORM package.", "quem criou o curso confirmou no Lienzoo que a licença permite usá-las em cursos e distribuí-las dentro do pacote SCORM.", "l’auteur du cours a confirmé dans Lienzoo que leur licence permet de les utiliser dans des cours et de les distribuer dans le paquet SCORM."],
     "Rosco de palabras": ["Word wheel", "Roda de palavras", "Roue des mots"],
     "Concurso por niveles": ["Quiz show", "Quiz por níveis", "Défi par niveaux"],
+    "Desliza": ["Swipe", "Deslize", "Glisser"], "Tarjeta {n} de {t}": ["Card {n} of {t}", "Cartão {n} de {t}", "Carte {n} sur {t}"], "tarjeta": ["card", "cartão", "carte"], "tarjetas": ["cards", "cartões", "cartes"],
     "Empezar": ["Start", "Começar", "Commencer"],
     "letra": ["letter", "letra", "lettre"], "letras": ["letters", "letras", "lettres"],
     "final": ["final", "final", "final"], "puntos seguros": ["secured points", "pontos garantidos", "points assurés"],
