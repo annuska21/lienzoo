@@ -133,3 +133,15 @@ html.anim-reduce dialog.aw-dlg *{transition:none!important;animation:none!import
   .aw-mode{border-left:1px solid ButtonText}
   .aw-mode.first{forced-color-adjust:none;background:Highlight;color:HighlightText}
 }
+
+#dlg-gal .aw-cat{min-height:44px;font-size:.9375rem}
+.aw-sep{flex:none;height:1px;background:var(--lz-line);margin:8px 0}
+.aw-start-h{margin:2px 0 0;font-size:.875rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--lz-muted)}
+.aw-lasts{display:flex;flex-wrap:wrap;gap:8px}
+.aw-last{display:inline-flex;align-items:center;min-height:44px;max-width:100%;padding:0 16px;border:1px solid var(--lz-border);border-radius:999px;background:var(--lz-paper);color:var(--lz-ink);font:inherit;font-size:.9375rem;font-weight:600;cursor:pointer;text-align:left}
+.aw-last:hover{background:var(--aw-sel)}
+.aw-last:focus-visible{outline:var(--lz-focus);outline-offset:2px}
+.aw-rec .aw-desc{font-size:.875rem}
+@media (max-width:760px){ .aw-sep{width:1px;height:28px;margin:0 4px} }
+@media (forced-colors:active){ .aw-last{border:1px solid ButtonText} .aw-sep{background:CanvasText} }
+@media (min-width:1001px){ #dlg-gal .aw-rec{grid-template-columns:repeat(4,minmax(0,1fr))} }

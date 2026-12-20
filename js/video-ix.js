@@ -45,7 +45,8 @@
   }
   VX.forEngine = function (e) {
     if (!e || e.source !== "file" || !Array.isArray(e.vx)) { return null; }
-    var out = e.vx.filter(filled).slice().sort(function (a, b) { return a.t - b.t; }).map(function (p) {
+    var out = e.vx.filter(function (p) { return p.k === "c" || filled(p); }).slice().sort(
+      function (a, b) { return a.t - b.t; }).map(function (p) {
       if (p.k === "q") { return { id: p.id, t: p.t, k: "q", q: p.q.trim(), o: p.o.filter(function (o) { return String(o.x || "").trim(); }).map(function (o) { return { x: o.x.trim(), c: o.c ? 1 : 0 }; }), ok: String(p.ok || "").trim(), ko: String(p.ko || "").trim(), rw: p.rw === 0 ? 0 : 1 }; }
       var r = { id: p.id, t: p.t, k: p.k, ti: String(p.ti || "").trim() }; if (p.k === "i" && String(p.b || "").trim()) { r.b = p.b.trim(); } return r;
     });
@@ -53,10 +54,12 @@
   };
   VX.lines = function (e, lang) {
     var L = function (t) { return CS.ct(t, lang); };
+    var nc = 0;
     return (VX.forEngine(e) || []).map(function (p) {
+      if (p.k === "c") { nc++; }
       if (p.k === "q") { return fmt(p.t) + " · " + L("Pregunta") + ": " + p.q + " (" + p.o.map(function (o) { return o.x; }).join(" / ") + ")"; }
       if (p.k === "i") { return fmt(p.t) + " · " + L("Dato") + ": " + [p.ti, p.b].filter(Boolean).join(". "); }
-      return fmt(p.t) + " · " + L("Capítulo") + ": " + p.ti;
+      return fmt(p.t) + " · " + (p.ti ? L("Capítulo") + ": " + p.ti : p.t < 0.5 ? L("Inicio") : L("Capítulo") + " " + nc);
     });
   };
   VX.issues = function (e) {
@@ -137,7 +140,7 @@
       fk.addEventListener("input", function () { p.ko = fk.value; touch(); });
       box.appendChild(U.section(null, [U.field("Si acierta", fo, "vx-fok"), U.field("Si falla", fk, "vx-fko"),
         U.checkField("Si falla: «Volver a ver» o «Continuar»", p.rw !== 0, function (v) { p.rw = v ? 1 : 0; }, "vx-rw"),
-        h("p", { class: "hint", text: "«Volver a ver» lleva al alumno a la pausa anterior. No se le dice cuál es la correcta. Es de práctica: no cuenta para la nota." })]));
+        h("p", { class: "hint", text: "«Volver a ver» lleva al alumno a lo más cercano que haya antes: un capítulo, una pregunta o un dato. No se le dice cuál es la correcta. Es de práctica: no cuenta para la nota." })]));
     } else {
       var t1 = h("input", { type: "text", maxlength: "200" }); t1.value = p.ti || "";
       t1.addEventListener("input", function () { p.ti = t1.value; touch(); VX.paint(); });

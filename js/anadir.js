@@ -39,6 +39,7 @@
     question: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z|M8 12l3 3 5-6",
     cloze: "M4 8h5|M15 8h5|M4 16h16|M10 8h4",
     order: "M8 4v16|M4 8l4-4 4 4|M16 20V4|M12 16l4 4 4-4",
+    conversacion: "M3.5 5.5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v3.5a2 2 0 0 1-2 2H8.5l-3 2.5V11a2 2 0 0 1-2-2z|M17.5 9h1a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2v2.8L15.2 17h-3.7a2 2 0 0 1-1.9-1.4",
     rosco: "M12 2.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z|M18.7 5.3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z|M20 12a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0z|M17.2 18.2a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0z|M10.5 20a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0z|M3.8 17.2a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0z|M1 12a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0z|M3.8 6.8a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0z|M10 10h4v4h-4z",
     concurso: "M6 20h12|M8 16h8|M10 12h4|M12 4v4|M9.5 6.5L12 4l2.5 2.5",
     desliza: "M8 5h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z|M2 12h2|M20 12h2|M2.5 10.5L1 12l1.5 1.5|M21.5 10.5L23 12l-1.5 1.5",
@@ -65,6 +66,7 @@
       it("hotspots", "Zonas sensibles", "Hotspots", "Puntos en una imagen que se abren al pulsarlos.", "Points on a picture that open when clicked.", "c", "puntos imagen hotspots points"),
       it("infographic", "Infografía", "Infographic", "Paneles, pirámide, ciclo, línea de tiempo o camino.", "Panels, pyramid, cycle, timeline or path.", "c", "piramide ciclo linea tiempo camino paneles pyramid cycle timeline path"),
       it("steps", "Pasos", "Steps", "Un proceso paso a paso que se va abriendo.", "A step-by-step process that opens as you go.", "c", "proceso pasos process"),
+      it("conversacion", "Conversación", "Conversation", "Dos personas hablan en una foto y el alumno elige qué decir.", "Two people talk in a photo and the learner chooses what to say.", "s", "conversacion dialogo bocadillo personaje cliente escenario decision dialogue speech bubble scenario branching"),
       it("decision", "Decisión", "Decision", "Cada opción lleva a su respuesta.", "Each option leads to its own answer.", "c", "caso ramas escenario case branches scenario")
     ] },
     { id: "evaluacion", es: "Preguntas y ejercicios", en: "Questions and exercises", items: [
@@ -137,6 +139,39 @@
     return w;
   }
 
+  var START = [["texto-foto", "Una idea y su imagen."], ["seis-pasos", "Un proceso, paso a paso."], ["pregunta-blanco", "De repaso o con nota."], ["conversacion", "El alumno elige qué decir."],
+    ["tarjetas", "Pregunta delante, respuesta detrás."], ["juego-rosco", "Una definición por letra."], ["resumen", "Lo que hay que recordar."], ["video", "Tu vídeo, con subtítulos."]];
+  var LS_LAST = "lienzoo-ultimas-diapositivas", MAX_LAST = 4;
+  function lastIds() {
+    var v = null; try { v = JSON.parse(window.localStorage.getItem(LS_LAST) || "[]"); } catch (e) { v = null; }
+    return Array.isArray(v) ? v.filter(function (id, i) { return typeof id === "string" && v.indexOf(id) === i && !!G().find(id); }).slice(0, MAX_LAST) : [];
+  }
+  function remember(id) {
+    if (!G().find(id)) { return; }
+    var l = lastIds().filter(function (x) { return x !== id; }); l.unshift(id);
+    try { window.localStorage.setItem(LS_LAST, JSON.stringify(l.slice(0, MAX_LAST))); } catch (e) {  }
+  }
+  function startList() { return START.map(function (r) { var f = G().find(r[0]); return f ? Object.assign({}, f.x, { d: r[1], den: "" }) : null; }).filter(Boolean); }
+  function startPanel(w) {
+    var ids = lastIds();
+    if (ids.length) {
+      w.panel.appendChild(h("h3", { class: "aw-sub aw-start-h", id: "gal-last-h", text: "Tus últimas" }));
+      var row = h("div", { class: "aw-lasts", role: "group", "aria-labelledby": "gal-last-h" });
+      ids.forEach(function (id) {
+        var x = G().find(id).x, b = h("button", { type: "button", class: "aw-cell aw-last", "data-design": id, tabindex: "-1", text: x.es });
+        b.addEventListener("click", function () { pickDesign(w, x); });
+        b.addEventListener("keydown", function (e) { gridKey(w, e); });
+        b.addEventListener("focus", function () { rove(w, b); });
+        row.appendChild(b);
+      });
+      w.panel.appendChild(row);
+    }
+    w.panel.appendChild(h("h3", { class: "aw-sub aw-start-h", id: "gal-rec-h", text: "Recomendadas para empezar" }));
+    var g = designGrid(w, startList(), "empezar", "Recomendadas para empezar");
+    g.removeAttribute("aria-label"); g.setAttribute("aria-labelledby", "gal-rec-h"); g.classList.add("aw-rec");
+    w.panel.appendChild(g);
+  }
+
   function cats(w) {
     var out = [];
     if (w.o.el) {
@@ -145,7 +180,9 @@
       out.push({ head: "Elementos básicos", hic: IC.grid, id: "basic" });
       EL_CATS.forEach(function (c) { out.push({ id: c.id, es: c.es, kind: "el", cat: c, n: elItems(w, c).length }); });
     } else {
-      G().CATS.forEach(function (c) { out.push({ id: c.id, es: c.es, kind: "design", cat: c }); });
+      out.push({ id: "empezar", es: "Para empezar", kind: "start" });
+      G().CATS.forEach(function (c) { if (c.id !== "blanco") { out.push({ id: c.id, es: c.es, kind: "design", cat: c }); } });
+      G().CATS.forEach(function (c) { if (c.id === "blanco") { out.push({ sep: true, id: "sep" }); out.push({ id: c.id, es: c.es, kind: "design", cat: c }); } });
     }
     return out;
   }
@@ -158,6 +195,7 @@
     w.nav.textContent = "";
     var grp = null;
     cats(w).forEach(function (c) {
+      if (c.sep) { (grp || w.nav).appendChild(h("div", { class: "aw-sep", "aria-hidden": "true" })); return; }
       if (c.head) {
         var hid = w.o.pre + "-g-" + c.id;
         w.nav.appendChild(h("p", { class: "aw-head", id: hid }, [svg(c.hic, 18), h("span", { text: c.head })]));
@@ -208,8 +246,8 @@
     return h("p", { class: "aw-crumb" }, parts.length > 1 ? [h("span", { text: parts[0] }), document.createTextNode(" / "), h("span", { class: "aw-crumb-cur", text: parts[1] })] : [h("span", { class: "aw-crumb-cur", text: parts[0] })]);
   }
   function show(w, id, focus) {
-    var c = cats(w).filter(function (x) { return x.id === id && !x.head; })[0];
-    if (!c || c.n === 0) { c = cats(w).filter(function (x) { return !x.head && x.n !== 0; })[0]; }
+    var c = cats(w).filter(function (x) { return x.id === id && !x.head && !x.sep; })[0];
+    if (!c || c.n === 0) { c = cats(w).filter(function (x) { return !x.head && !x.sep && x.n !== 0; })[0]; }
     w.cur = c.id; w.o.last = c.id;
     if (w.q.value) { w.q.value = ""; }
     reset(w);
@@ -217,8 +255,9 @@
     var list0 = c.kind === "el" ? elItems(w, c.cat) : null;
     if (w.o.el) { notice(w, list0, c.kind === "design"); }
     var title = w.o.el ? [c.kind === "design" ? "Diapositivas prediseñadas" : "Elementos básicos", c.es] : [c.es];
-    w.panel.appendChild(crumb(title));
-    if (c.kind === "design") {
+    if (c.kind !== "start") { w.panel.appendChild(crumb(title)); }
+    if (c.kind === "start") { startPanel(w); }
+    else if (c.kind === "design") {
       if (w.o.el) { w.panel.appendChild(h("p", { class: "aw-note", text: "Se añade como diapositiva nueva, detrás de esta." })); }
       w.panel.appendChild(designGrid(w, c.cat.list(), c.cat.id, c.es));
     } else {
@@ -432,13 +471,15 @@
 
   function pickDesign(w, x) {
     if (!G().find(x.id)) { return; }
+    if (!w.o.el) { remember(x.id); }
     w.done = true; w.dlg.close();
     G().pick(x);
   }
   function insert(w, x, mode) {
-    if (!x || !(KINDS[x.id] || FREE[x.id] || SLIDE_Q[x.id] || SLIDE_G[x.id])) { return; }
+    if (!x || !(KINDS[x.id] || FREE[x.id] || SLIDE_Q[x.id] || SLIDE_G[x.id] || x.id === "conversacion")) { return; }
     if (mode != null && !(MODES[x.id] && MODES[x.id].indexOf(mode) >= 0)) { return; }
     var ed = E(), c = w.ctx || {}, lang = ed.project.lang;
+    if (x.id === "conversacion") { w.done = true; w.dlg.close(); CS.Conversa.nueva(document.activeElement, { replaceEmpty: c.cell != null }); return; }
     if (SLIDE_G[x.id]) {
       w.done = true; w.dlg.close();
       ed.addSlide("game", CS.Juegos.make(x.id, lang), { replaceEmpty: c.cell != null });
@@ -480,10 +521,10 @@
     buildNav(w);
     w.q.value = ""; w.status.textContent = "";
     if (!w.dlg.open) { w.dlg.showModal(); }
-    show(w, w.o.last, "open");
+    show(w, w.o.el ? w.o.last : "empezar", "open");
   }
-  var A = CS.Anadir = { EL_CATS: EL_CATS, norm: norm };
-  function slidesWin() { if (!W.slides) { W.slides = make({ dlg: "dlg-gal", q: "gal-q", nav: "gal-cats", panel: "gal-panel", status: "gal-status", close: "gal-close", pre: "gal", last: "blanco" }); } return W.slides; }
+  var A = CS.Anadir = { EL_CATS: EL_CATS, norm: norm, START: START, LS_LAST: LS_LAST };
+  function slidesWin() { if (!W.slides) { W.slides = make({ dlg: "dlg-gal", q: "gal-q", nav: "gal-cats", panel: "gal-panel", status: "gal-status", close: "gal-close", pre: "gal", last: "empezar" }); } return W.slides; }
   function elWin() { if (!W.el) { W.el = make({ dlg: "dlg-el", q: "ae-q", nav: "ae-cats", panel: "ae-panel", status: "ae-status", close: "ae-close", pre: "ae", el: true, last: "texto" }); } return W.el; }
   A.openSlides = function (from) { open(slidesWin(), null, from || $("btn-add")); };
   A.openElements = function (ctx, from) {

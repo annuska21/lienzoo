@@ -498,6 +498,7 @@
     var used = new Set();
     project.slides.forEach(function (s) {
       (s.elements || []).concat(s.cells || []).forEach(function (e) { if (e && e.media) { used.add(e.media); } if (e && e.captions) { used.add(e.captions); } });
+      if (CS.Conversa) { CS.Conversa.media(s).forEach(function (id) { used.add(id); }); }
     });
     CS.pointVideos(project).forEach(function (b) { if (b.media) { used.add(b.media); } if (b.captions) { used.add(b.captions); } });
     if (project.trm && CS.Idiomas) { CS.Idiomas.layerResources(project).media.forEach(function (id) { used.add(id); }); }
@@ -672,6 +673,7 @@
     else if (s.type === "cover") { dn = true; t = DN.cv; }
     else if (s.type === "decision") { t = s.prompt || (dn = true, DN.dec); }
     else if (s.type === "game") { t = s.title || ""; }
+    else if (s.type === "talk") { t = (s.sc && s.sc[0] && s.sc[0].n) || ""; }
     else if (s.type === "layout") {
       var cells = (s.cells || []).filter(Boolean), f = null, dc = CS.decOf(s);
       if (dc && String(dc.prompt || "").trim()) { f = dc.prompt; }
@@ -708,6 +710,7 @@
     if (slide.type === "result" || slide.type === "qintro" || slide.type === "ptintro" || slide.type === "itin" || slide.type === "index" || slide.type === "cover") { return ""; }
     if (slide.type === "decision") { return CS.decText(slide); }
     if (slide.type === "game") { return CS.Juegos ? CS.Juegos.text(slide) : ""; }
+    if (slide.type === "talk") { return CS.Conversa ? CS.Conversa.text(slide) : ""; }
     if (slide.type === "layout") { return CS.layoutText(slide); }
     var parts = [];
     if (slide.alt) { parts.push(slide.alt); }

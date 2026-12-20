@@ -54,7 +54,7 @@
     function changed(kind) { if (opts.onChange) { opts.onChange(kind); } }
     function say(t, isErr) { status.textContent = t || ""; status.classList.toggle("err", !!isErr); }
 
-    function setAsset(id, how) {
+    function setAsset(id, how, red) {
       var old = ref(), r = Img.make(id);
       if (old && old.asset === id) { return; }
       if (old) { r.fit = old.fit; }
@@ -64,7 +64,7 @@
       changed("image");
       render("alt");
       var w = Img.sizeWarning(r, slot);
-      say((how === "reuse" ? "Imagen del curso elegida." : "Imagen añadida.") + (r.alt ? "" : " Escribe su texto alternativo.") + (w ? " " + w : ""), false);
+      say((how === "reuse" ? "Imagen del curso elegida." : "Imagen añadida.") + (red ? " " + Img.REDUCED : "") + (r.alt ? "" : " Escribe su texto alternativo.") + (w ? " " + w : ""), false);
     }
     function alive() { var p = CS.Editor && CS.Editor.project; return !!p && p === proj && inProject(p); }
     function inProject(p) { return p.slides.some(function (s) { return s === slot.owner || Img.slots(s).some(function (x) { return x.owner === slot.owner; }); }) || !!opts.detached; }
@@ -72,8 +72,8 @@
     async function addFile(file) {
       if (!file) { return; }
       say("Preparando la imagen…");
-      try { var id = await Img.addUserImage(file); if (!alive()) { return; } setAsset(id, "file"); }
-      catch (e) { say(Img.errorText(e && e.code), true); }
+      try { Img.quiet = true; var id = await Img.addUserImage(file), red = Img.lastReduced; Img.quiet = false; if (!alive()) { return; } setAsset(id, "file", red); }
+      catch (e) { Img.quiet = false; say(Img.errorText(e && e.code), true); }
     }
     function remove() {
       delete slot.owner[slot.key];
@@ -95,11 +95,11 @@
       CS.Banco.open({ opener: btn, tab: "banco", buscar: slot.key === "img" && !ref() ? slot.owner.busca : null, bank: true, needAlt: true, pickFile: chooseFile, onFile: addFile,
         onPick: async function (res) {
           say("Preparando la imagen…");
-          try { var id = res.assetId || await Img.addUserImage(res.blob); if (!alive()) { return; }
+          try { Img.quiet = true; var id = res.assetId || await Img.addUserImage(res.blob), red = !res.assetId && Img.lastReduced; Img.quiet = false; if (!alive()) { return; }
             if (res.credit && CS.Editor && CS.Editor.project) { CS.Banco.setCredit(CS.Editor.project, id, res.credit); }
-            setAsset(id, "file");
+            setAsset(id, "file", red);
             var r = ref(); if (r && r.asset === id) { if (res.bank && res.bank.t === "i") { r.bank = JSON.parse(JSON.stringify(res.bank)); } if (res.alt) { r.alt = res.alt; } if (res.dec && !slot.noDec) { r.decorative = true; } changed("text"); render(res.alt || res.dec ? base + "-change" : "alt"); }
-          } catch (e) { say(Img.errorText(e && e.code), true); }
+          } catch (e) { Img.quiet = false; say(Img.errorText(e && e.code), true); }
         } });
     }
     box.addEventListener("dragover", function (e) { if (e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], "Files") >= 0) { e.preventDefault(); e.stopPropagation(); box.classList.add("over"); } });

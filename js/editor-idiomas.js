@@ -775,7 +775,7 @@
   var REGIONS = "#slides-col, #toolbar, #slidebar, #minibar, #props, #qeditor, #settings-form, #overlay .cell-add, #anim-pop";
   var OK_IDS = { "props-close": 1, "btn-opts": 1, "s-prev": 1, "s-next": 1, "set-title": 1, "set-cancel": 1, "btn-fold": 1, "col-resize": 1, "p-vchange": 1, "p-achange": 1, "p-fchange": 1, "p-apost": 1, "p-pickimg": 1, "lzi-add-b": 1, "lzi-new": 1, "set-lang": 1 };
   var OK_K = { pick: 1, alt: 1, enc: 1, pos: 1, flip: 1, "q-img": 1, "pz-img": 1, opts: 1, "lzi-more": 1, "lzi-back": 1 };
-  var OK_SEL = ".thumb, .sec-tog, .ctx-fmt, .rtb, .rtb *, .imgpick, .imgpick *, .ip-cell, .ordsel, .ig-hit, .hs-pin, .st-hit, .cell-sel, .pback, .psec-tog, summary, [role=tab], .lzi-langs, .lzi-langs *, .lzi-orig, .lzi-orig *, .lzi-own, .lzi-own *, [id$=-vtt], .linkbtn[id^=p-tr], .md-btns button[id$=change]";
+  var OK_SEL = ".thumb, .sec-tog, .ctx-fmt, .rtb, .rtb *, .imgpick, .imgpick *, .ip-cell, .ordsel, .ig-hit, .hs-pin, .st-hit, .cell-sel, .pback, .psec-tog, summary, [role=tab], .lzi-langs, .lzi-langs *, .lzi-orig, .lzi-orig *, .lzi-own, .lzi-own *, [id$=-vtt], .linkbtn[id^=p-tr], .md-btns button[id$=change], [id^=tk-f-], [id^=tk-p-], [id^=tk-ro-], [id^=tk-oi-], #tk-todo, #tk-probar, #tk-sube, .tka-an";
   var CTRL = "button, select, input, [role=checkbox], [role=radio], [role=switch], [role=button][tabindex]";
   function allowed(c) {
     if (c.id && OK_IDS[c.id]) { return true; }
@@ -784,6 +784,7 @@
     if (c.tagName === "TEXTAREA" || c.isContentEditable) { return true; }
     if (c.tagName === "INPUT" && c.type === "file") { return !c.closest("#settings-form"); }
     if (/^ip-.+-(remove|dec|fit)$/.test(c.id || "")) { return false; }
+    if (c.closest(".tka-esc, .tka-capa, .tkel")) { return false; }
     if (c.matches(OK_SEL)) { return true; }
     if (((c.hasAttribute("aria-expanded") && !c.hasAttribute("aria-haspopup")) || c.getAttribute("aria-controls") === "props") && !/^(add-|btn-add|thumbs-add)/.test(c.id || "") && !c.closest("#insert-tools, #slides-col .dm-more")) { return true; }
     if (c.type === "submit" && c.closest("#settings-form")) { return true; }

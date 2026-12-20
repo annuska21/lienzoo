@@ -21,6 +21,8 @@ a{color:var(--lz-ink);text-underline-offset:3px}
 
 .btn{border-radius:var(--lz-r-btn);background:var(--lz-accent);border-color:var(--lz-accent);color:var(--lz-on-accent);font-family:var(--lz-body);font-weight:600;transition:background-color var(--lz-ease),border-color var(--lz-ease),color var(--lz-ease)}
 .btn:hover:not(:disabled){filter:none;background:var(--lz-accent-hover);border-color:var(--lz-accent-hover);color:var(--lz-on-accent)}
+
+dialog .btn{min-height:44px}
 .btn:active:not(:disabled){transform:translateY(1px)}
 .btn.ghost{background:transparent;border-color:var(--lz-border);color:var(--lz-ink)}
 .btn.ghost:hover:not(:disabled){background:var(--lz-surface);border-color:var(--lz-ink);color:var(--lz-ink)}
@@ -477,3 +479,5 @@ fieldset.boxopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px
 .sm-tabla tbody th{font-weight:600;color:var(--lz-ink)}
 .sm-cta{margin:20px 0 4px}
 .smw > *{min-width:0}
+
+dialog .prefs-head .btn.sm{min-height:44px}

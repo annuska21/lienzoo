@@ -153,7 +153,7 @@
     S.res = x; S.corr = false; S.txt = ""; S.trozos = []; S.cambiado = false;
   }
 
-  var corregible = { sin_enunciado: 1, sin_correcta: 1, todas_correctas: 1, sin_explicacion: 1, pocas: 1, sobran: 1, huecos: 1, pareja: 1, lados: 1, desliza_lado: 1, un_lado: 1, lado_largo: 1, sin_consecuencia: 1, concurso_pocas: 1, concurso_n: 1, concurso_mal: 1, rosco: 1, rosco_falta: 1, test_pocas: 1, pre_pocas: 1, claves: 1, sin_colocar: 1, sin_alt: 1, sin_recoger: 1, sin_leer: 1, cortados: 1 };
+  var corregible = { sin_enunciado: 1, sin_correcta: 1, todas_correctas: 1, sin_explicacion: 1, pocas: 1, sobran: 1, huecos: 1, pareja: 1, lados: 1, desliza_lado: 1, un_lado: 1, sin_final: 1, lado_largo: 1, sin_consecuencia: 1, concurso_pocas: 1, concurso_n: 1, concurso_mal: 1, rosco: 1, rosco_falta: 1, test_pocas: 1, pre_pocas: 1, claves: 1, sin_colocar: 1, sin_alt: 1, sin_recoger: 1, sin_leer: 1, cortados: 1 };
   function sitio(r, tit) {
     if (r.b === "test") { return r.n ? t("test", { n: r.n }) : t("testB"); } if (r.b === "pre") { return r.n ? t("pre", { n: r.n }) : t("preB"); } if (r.b === "portada") { return t("portada"); }
     var jg = JG[r.tipo], q = r.titulo;
@@ -161,7 +161,7 @@
     if (r.si != null) { return t("dia", { n: C.num(S.res.p, r.si) }); }
     var y = sitioNuevo(r); return (jg ? t(r.tipo) : t(r.tipo === "pregunta" ? "nvP" : "nvD")) + (y ? " (" + y + ")" : q ? " " + Q(q) : "");
   }
-  var JG = { rosco: 1, concurso: 1, desliza: 1, decision: 1 };
+  var JG = { rosco: 1, concurso: 1, desliza: 1, decision: 1, conversacion: 1 };
   function unSitio(y) { return y.f === "tras" ? t("lTras", { a: y.n }) : t(y.f === "ini" ? "lIni" : "lFin"); }
   function sitioNuevo(r) { var x = (S.nuevas || []).filter(function (z) { return C.refk(z.ref) === C.refk(r) && z.ref.tipo === r.tipo; })[0]; return x && x.sitio ? unSitio(x.sitio) : ""; }
   function sitioArt(r) { var p = { n: r.n }; if (r.b === "test" || r.b === "pre") { return t("l_" + r.b, p); } if (r.b === "portada") { return t("l_portada"); } if (r.si != null) { return t("l_dia", { n: C.num(S.res.p, r.si) }); } var y = sitioNuevo(r); return t(JG[r.tipo] ? "l_" + r.tipo : r.tipo === "pregunta" ? "l_nvP" : "l_nvD") + (y ? " (" + y + ")" : ""); }
@@ -346,7 +346,7 @@
     var bn = R.rev.bancos.concat(R.rev.huecos.map(function (g) { return S.dec.fotos[g.id]; }).filter(Boolean)).filter(function (x, i, a) { return a.indexOf(x) === i; });
     if (bn.length) { out.push({ id: "img", s: "+", t: t("gImg", { n: bn.length }), hijos: [h("ul", { class: "cia-minis" }, bn.map(function (b) { var ph = CS.Banco.photo(b); return h("li", {}, [h("img", { src: CS.Banco.photoMini(b), alt: "", loading: "lazy", width: "96", height: "64" }), h("span", { text: ph ? CS.Banco.txt(ph.n, CS.uiLang()) : b })]); }))] }); }
     var pq = f(function (x) { return x.ref.tipo === "pregunta" && x.ref.b === "dia"; }); if (pq.length) { out.push({ id: "pre", s: "+", t: t("gPre", { n: pq.length }), sitio: sitios(pq), ia: true, hijos: pq.map(function (x) { return tarj(x); }) }); }
-    [["decision", "gDecision"], ["rosco", "gRosco"], ["concurso", "gConcurso"], ["desliza", "gDesliza"]].forEach(function (g) { var l = f(function (x) { return x.ref.tipo === g[0]; }); if (l.length) { var r = g[0] === "rosco" && l.length === 1 && q.slides.filter(function (s) { return s.id === l[0].ids[0]; })[0]; out.push({ id: g[0], s: "+", t: t(g[1], { n: l.length }), mu: r ? t("letras", { n: r.items.length }) : null, sitio: sitios(l), ia: true, hijos: l.map(function (x) { return tarj(x); }) }); } });
+    [["decision", "gDecision"], ["rosco", "gRosco"], ["concurso", "gConcurso"], ["desliza", "gDesliza"], ["conversacion", "gConversa"]].forEach(function (g) { var l = f(function (x) { return x.ref.tipo === g[0]; }); if (l.length) { var r = g[0] === "rosco" && l.length === 1 && q.slides.filter(function (s) { return s.id === l[0].ids[0]; })[0]; out.push({ id: g[0], s: "+", t: t(g[1], { n: l.length }), mu: r ? t("letras", { n: r.items.length }) : null, sitio: sitios(l), ia: true, hijos: l.map(function (x) { return tarj(x); }) }); } });
     var pr = f(function (x) { return x.ref.b === "pre"; }), te = f(function (x) { return x.ref.b === "test"; });
     if (pr.length) { out.push({ id: "pret", s: "+", t: t("gPret", { n: pr.length }), mu: t("nota80", { n: q.pretestPct }), ia: true, hijos: pr.map(function (x) { return tarj(x, false); }) }); }
     if (te.length) { var ya = CS.Quiz.on(R.p); out.push({ id: "test", s: "+", t: t(ya ? "gTestM" : "gTest", { n: te.length }), mu: ya ? null : t("nota80", { n: q.passScore }), ia: true, hijos: te.map(function (x) { return tarj(x, false); }) }); }

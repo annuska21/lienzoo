@@ -189,6 +189,7 @@
       var n = [];
       if (x.cloze) { n.push("Fill-in-the-blank text: keep each [ ] blank and translate the word inside."); }
       if (has(R, x.clave)) { n.push("Answer of a word game for the letter " + R[x.clave].l + ": the translated answer should " + (R[x.clave].c ? "contain" : "start with") + " the letter " + R[x.clave].l + " (if it cannot, translate it anyway)."); }
+      if (/\.tk\.[A-Za-z0-9]+\.w$/.test(x.clave)) { n.push("Name or role of a person in a conversation (who says the line): translate it the same way every time it appears."); }
       if (x.max <= 120) { n.push("At most " + x.max + " characters."); }
       if (n.length) { out[x.clave] = n.join(" "); }
     });

@@ -30,7 +30,10 @@
   }
   function cerca(a, b, W, H) { return Math.abs(a.x - b.x) <= W * TOL && Math.abs(a.w - b.w) <= W * TOL && Math.abs(a.y - b.y) <= H * TOL && Math.abs(a.h - b.h) <= H * TOL; }
   function estilo(e) { var r = (e.paras && e.paras[0] && e.paras[0].runs[0]) || e.style || {}; return [r.font, Math.round(r.size || 0), r.color, !!r.bold].join("|"); }
+  function columna(b, W, H) { return b.h > H * 0.85 && b.w < W * 0.45 && (b.x < W * 0.02 || b.x + b.w > W * 0.98); }
+  function dentro(a, b) { return a.x >= b.x - 1 && a.y >= b.y - 1 && a.x + a.w <= b.x + b.w + 1 && a.y + a.h <= b.y + b.h + 1; }
   function enMedio(b, W, H) {
+    if (columna(b, W, H)) { return false; }
     var arr = (b.y + b.h) / H, aba = (H - b.y) / H, izq = (b.x + b.w) / W, der = (W - b.x) / W; if (Math.min(arr, aba) > 0.34 && Math.min(izq, der) > 0.2) { return true; }
     var cx = (b.x + b.w / 2) / W, cy = (b.y + b.h / 2) / H; return cy > 0.22 && cy < 0.78 && cx > 0.12 && cx < 0.88 && !(b.h < H * 0.03 && b.w > W * 0.4);
   }
@@ -69,11 +72,12 @@
           if (k.charAt(0) === "i") { c.tipo = "img"; c.nombre = b.w * b.h < W * H * 0.12 ? "Logo" : "Imagen"; }
           else if (k.charAt(0) === "t") { c.tipo = "txt"; c.nombre = b.y > H * 0.75 ? "Texto al pie" : top ? "Texto de arriba" : "Texto fijo"; }
           else { c.tipo = "forma"; c.nombre = b.h < H * 0.03 && b.w > W * 0.15 ? (top ? "Línea de arriba" : "Línea de abajo") : b.w < W * 0.03 && b.h > H * 0.15 ? "Línea vertical" : "Forma"; }
-          if (enMedio(b, W, H)) { c.medio = true; c.on = false; }
+          if (enMedio(b, W, H)) { c.medio = true; c.on = false; } else { c.col = columna(b, W, H) && k.charAt(0) === "s"; }
         }
         out.push(c);
       });
     });
+    out.forEach(function (c) { if (c.medio && out.some(function (d) { return d.col && dentro(T.box(c.ref), T.box(d.ref)); })) { c.medio = false; c.on = true; } });
     var fs = {}; raw.forEach(function (r) { var q = r.grad ? "" : (r.base.asset ? cont[r.base.asset] : "") + "|" + r.base.color; if (q) { fs[q] = fs[q] || { n: 0, b: r.base }; fs[q].n++; } });
     var fq = Object.keys(fs).sort(function (a, b) { return fs[b].n - fs[a].n; })[0];
     var liso = fq && fs[fq].n * 2 > N && !fs[fq].b.asset ? fs[fq].b.color : null;

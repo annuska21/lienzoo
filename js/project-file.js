@@ -2,7 +2,7 @@
   "use strict";
   var CS = window.CS;
 
-  CS.PROJECT_VERSION = 24;
+  CS.PROJECT_VERSION = 25;
   CS.usesV5 = function (project) {
     var tf = project.theme && project.theme.fondo;
     return project.slides.some(function (s) { return s.type === "decision"; }) || !!(tf && (tf.asset || tf.preset)) || project.slides.some(function (s) { return (s.type === "content" && s.bg && s.bg.mode === "course") || s.type === "layout" && s.bg && (s.bg.mode === "none" || !!s.bg.preset || (s.bg.mode === "course" && !!(s.bg.color || s.bg.asset))); });
@@ -92,6 +92,7 @@
     if (!(data.sections && data.sections.length)) { delete data.sections; }
     data.media = mediaManifest;
     if (CS.Idiomas && CS.Idiomas.toSave(project, data, manifest, mediaManifest)) { data.version = Math.max(data.version, 23); }
+    if (CS.Conversa && project.slides.some(CS.Conversa.is)) { data.version = 25; }
     if (CS.Tpl && CS.Tpl.has(project)) { data.version = Math.max(data.version, 24); } else { delete data.tpl; data.slides.forEach(function (s) { delete s.tpl; delete s.tno; }); }
     data.savedAt = new Date().toISOString();
     return { files: files, data: data, json: JSON.stringify(data).replace(CS.ISO_MARKS, "") };
@@ -397,6 +398,7 @@
     if (!s || typeof s !== "object") { return null; }
     if (s.type === "layout") { return cleanLayoutSlide(s, assetMap, mediaMap, animOk, ver); }
     if (s.type === "game") { return ver >= 22 && CS.Juegos ? CS.Juegos.clean(s, function (k) { return pick(assetMap, k); }, cleanLang) : null; }
+    if (s.type === "talk") { return ver >= 25 && CS.Conversa ? CS.Conversa.clean(s, function (k) { return pick(assetMap, k); }, function (k) { return pick(mediaMap, k); }) : null; }
     if (s.type === "question") {
       var qtype = ["single", "multiple", "truefalse", "cloze", "order", "match"].indexOf(s.qtype) >= 0 ? s.qtype : "single";
       var pq = function (k) { return pick(assetMap, k); };
@@ -479,7 +481,7 @@
     if (data && data.format === "curiosea-editor" && typeof data.version === "number" && Math.floor(data.version) === data.version && data.version > CS.PROJECT_VERSION) {
       throw friendly("Este proyecto se hizo con una versión más nueva de la herramienta. Recarga la página (Ctrl+F5) para usar la última versión y vuelve a abrirlo.");
     }
-    if (!data || data.format !== "curiosea-editor" || [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24].indexOf(data.version) < 0) { throw friendly("Este archivo no es un proyecto de Lienzoo (o es de una versión no compatible)."); }
+    if (!data || data.format !== "curiosea-editor" || [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25].indexOf(data.version) < 0) { throw friendly("Este archivo no es un proyecto de Lienzoo (o es de una versión no compatible)."); }
     var size = data.size || {};
     var W = CS.LIMITS.W, H = CS.num(Math.round(size.h * W / (size.w || W)), 200, 2400, 540);
     var project = CS.newProject({ w: W, h: H });
@@ -555,8 +557,8 @@
       if (!mu) { rejected++; continue; }
       var isVtt = /\.vtt$/i.test(path);
       var mx = /\.([a-z0-9]{2,5})$/i.exec(path), mext = mx ? mx[1].toLowerCase() : "";
-      if (CS.Medios && (mext === "mp3" || mext === "m4a" || CS.Medios.TYPES[mext])) {
-        var ar = mext === "mp3" || mext === "m4a" ? await CS.Medios.addAudio(new Blob([mu]), null, true) : await CS.Medios.addDoc(new Blob([mu]), "x." + mext, null, true);
+      if (CS.Medios && (mext === "mp3" || mext === "m4a" || mext === "wav" || CS.Medios.TYPES[mext])) {
+        var ar = mext === "mp3" || mext === "m4a" || mext === "wav" ? await CS.Medios.addAudio(new Blob([mu]), null, true, true) : await CS.Medios.addDoc(new Blob([mu]), "x." + mext, null, true);
         if (ar && ar.id) { mediaMap[mnames[j]] = ar.id; } else { rejected++; }
         continue;
       }

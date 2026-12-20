@@ -2,6 +2,23 @@
 
 Every version released on <https://lienzoo.app>, newest first. Lienzoo follows [semantic versioning](https://semver.org/): 1.x.0 brings new features, 1.x.y brings fixes.
 
+## [1.3.7] · 2026-12-20
+
+### Added
+- Conversation with a photo, built scene by scene: one question per scene, with people, objects and backgrounds picked from the image bank.
+- A single image bank for the whole tool.
+- Conversation: choose a voice for each person (uses the voices of the learner's browser), and people fade in softly.
+- Last page of a course: it tells the learner which pages are still missing, with links to them.
+- Features page rewritten and now complete in Spanish, English, French and Portuguese.
+
+### Changed
+- Learner's player reviewed for accessibility (text sizes, contrast, keyboard and screen-reader announcements).
+- "Finish" lists what is missing instead of offering to finish anyway.
+- New home page headline; the site and `llms.txt` also mention the HTML5 (web) export.
+
+### Fixed
+- A course with sections and a conversation could not be exported.
+
 ## [1.3.5] · 2026-12-17
 
 ### Added

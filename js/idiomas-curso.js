@@ -66,6 +66,13 @@
         case "cover":
           P(s, k, "kick", 80, si); P(s, k, "sub", 300, si); img(s, k, "img", si);
           return;
+        case "talk":
+          tkEach(s, function (n) {
+            var kn = k + ".tk." + n.id; P(n, kn, "n", 80, si); P(n, kn, "y", 600, si); img(n, kn, "img", si);
+            (Array.isArray(n.it) ? n.it : []).forEach(function (x) { if (x && typeof x.id === "string" && I.ID_RX.test(x.id)) { var kx = k + ".tk." + x.id; P(x, kx, "t", 600, si); P(x, kx, "w", 60, si); } });
+            var q = n.q; if (q && typeof q === "object" && typeof q.id === "string" && I.ID_RX.test(q.id)) { P(q, k + ".tk." + q.id, "t", 300, si); (Array.isArray(q.r) ? q.r : []).forEach(function (o) { if (o && typeof o.id === "string" && I.ID_RX.test(o.id)) { P(o, k + ".tk." + o.id, "t", 300, si); } }); }
+          });
+          return;
         case "game":
           P(s, k, "title", 200, si);
           if (s.game === "rosco") {
@@ -123,6 +130,7 @@
       }
     }
   }
+  function tkEach(s, fn) { (Array.isArray(s.sc) ? s.sc : []).forEach(function (n) { if (n && typeof n === "object" && typeof n.id === "string" && I.ID_RX.test(n.id)) { fn(n); } }); }
   function segs(a) {
     if (!Array.isArray(a)) { return []; }
     var n = {}; a.forEach(function (x) { if (x && typeof x === "object" && typeof x.id === "string") { n[x.id] = (n[x.id] || 0) + 1; } });
@@ -154,6 +162,8 @@
           if (c.kind === "infographic") { if (c.back) { A(c.back, kk + ".back", "asset", si); } arr(c.items, kk + ".items", function (it, ki) { if (it.more) { A(it.more, ki + ".more", "asset", si); } }); }
           if (c.kind === "hotspots") { arr(c.points, kk + ".points", function (pt, kp) { arr(pt.blocks, kp + ".blocks", function (b, kb) { if (b.t === "image") { A(b, kb, "asset", si); } else if (b.t === "video") { V(b, kb, si, "video"); } }); }); }
         });
+      } else if (s.type === "talk") {
+        tkEach(s, function (n) { img(n, k + ".tk." + n.id, "img", si); });
       } else if (s.type === "question") {
         ["img", "fbOkImg", "fbKoImg"].forEach(function (f) { img(s, k, f, si); });
         arr(s.options, k + ".options", function (o, kk) { img(o, kk, "img", si); });
@@ -313,7 +323,7 @@
     if (!I.ok(lang) || (lang !== orig && I.added(p).indexOf(lang) < 0)) { lang = orig; }
     q.scormLang = lang;
     if (lang === orig) { return q; }
-    var L = layer(p, lang) || {}, Mm = mlayer(p, lang) || {};
+    var L = layer(p, lang) || {}, Mm = mlayer(p, lang) || {}, tkNames = q.slides.map(function (s) { return s && s.type === "talk" && CS.Conversa ? CS.Conversa.nombres(s) : null; });
     q.slides.forEach(function (s) { if (s && Array.isArray(s.links) && typeof s.alt === "string") { window.CurioseaScorm.pageText.keep(s.alt, s.links); } });
     walk(q, function (k, tipo, o, f, max) {
       if (stateOf(L, k, o[f], tipo === "rico" ? o[f + "Rt"] : null, max) !== "listo") { return; }
@@ -323,6 +333,7 @@
     }, lang);
     walkMedia(q, function (k, cls, o, f) { if (has(Mm, k) && Mm[k] && Mm[k].de === o[f] && resOk(cls, Mm[k].r)) { applyMedia(o, f, cls, Mm[k].r); } });
     q.slides.forEach(function (s) { if (s && s.type === "game" && s.game === "rosco" && Array.isArray(s.items)) { s.items = s.items.filter(function (it) { return roscoLetterOk(it.l, lang); }); } });
+    if (CS.Conversa) { q.slides.forEach(function (s, i) { if (s && s.type === "talk") { CS.Conversa.renombra(s, tkNames[i]); } }); }
     q.lang = lang;
     return q;
   };
@@ -347,7 +358,7 @@
   I.renewIds = function (o) {
     var map = {};
     (function rec(x, depth) {
-      if (depth > 12 || !x || typeof x !== "object") { return; }
+      if (depth > 24 || !x || typeof x !== "object") { return; }
       if (Array.isArray(x)) { x.forEach(function (y) { rec(y, depth + 1); }); return; }
       if (typeof x.id === "string" && I.ID_RX.test(x.id)) { if (!has(map, x.id)) { map[x.id] = CS.uid(x.id.charAt(0)); } x.id = map[x.id]; }
       Object.keys(x).forEach(function (k) { if (k !== "id" && k !== "bank" && !/Rt$/.test(k)) { rec(x[k], depth + 1); } });
@@ -404,7 +415,7 @@
   I.keepIds = function (src, dst, seen, copied) {
     var local = Object.create(null);
     (function rec(a, b, depth) {
-      if (depth > 10 || !a || !b || typeof a !== "object" || typeof b !== "object") { return; }
+      if (depth > 24 || !a || !b || typeof a !== "object" || typeof b !== "object") { return; }
       if (Array.isArray(b)) {
         if (!Array.isArray(a)) { return; }
         var j = 0;
@@ -440,10 +451,12 @@
       if (typeof o.id === "string" && !copied.has(o)) { o.id = mk(o.id.charAt(0), sid + path + ":" + (o.kind || o.type || o.t || "")); }
       Object.keys(o).forEach(function (k) { if (k !== "id" && k !== "bank" && !/Rt$/.test(k)) { rec(o[k], path + "/" + k, sid, depth + 1); } });
     }
+    var talk = project.slides.map(function (sl) { return sl && sl.type === "talk" && CS.Conversa && CS.Conversa.refs ? CS.Conversa.refs(sl) : null; });
     project.slides.forEach(function (sl, i) {
       if (!sl || typeof sl !== "object") { return; }
       if (typeof sl.id === "string" && !copied.has(sl)) { sl.id = mk("s", "slide" + i + ":" + sl.type); }
       rec(sl, "", String(sl.id), 1);
+      if (talk[i]) { CS.Conversa.refs(sl, talk[i]); }
     });
   };
   I.open = function (data, project, pickAsset, pickMedia) {

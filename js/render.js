@@ -305,6 +305,8 @@
       var t = el.title && el.title !== "Vídeo" ? el.title : "";
       lines = wrapChars(ctx, "Vídeo" + (t ? ": " + t : ""), maxW, 2);
       if (el.source === "embed" && el.page) { lines = lines.concat(wrapChars(ctx, el.page, maxW, 3)); }
+      var lgN = el.lang || (CS.Editor && CS.Editor.project ? CS.Editor.project.lang : "es"), hasTr = !!String(el.transcript || "").trim(), hasVx = el.source === "file" && !!(el.vx && el.vx.length);
+      if (hasTr || hasVx) { lines = lines.concat(wrapChars(ctx, CS.ct(hasTr && hasVx ? "Transcripción y puntos del vídeo en la página siguiente" : hasTr ? "Transcripción en la página siguiente" : "Puntos del vídeo en la página siguiente", lgN), maxW, 2)); }
     } else {
       lines = wrapChars(ctx, label, maxW, 1);
     }
@@ -317,7 +319,7 @@
     ctx.save(); ctx.beginPath(); ctx.rect(fs * 0.5, top, tw + fs, bh); ctx.clip();
     lines.forEach(function (l, i) { ctx.fillText(l, fs, top + fs * 0.15 + lh * (i + 0.5)); });
     ctx.restore();
-    if (pdfNote && el.source === "file" && CS.VideoIx) {
+    if (pdfNote && el.source === "file" && CS.VideoIx && false) {
       var lg = el.lang || (CS.Editor && CS.Editor.project ? CS.Editor.project.lang : "es"), vl = CS.VideoIx.lines(el, lg);
       if (vl.length) {
         var room = Math.max(10, top - fs * 1.0), avail = w - fs, fam = CS.fontStack("Manrope"), best = null;
@@ -438,6 +440,7 @@
       return true;
     }
     if (slide.type === "game" && CS.Juegos) { CS.Juegos.draw(ctx, slide, { W: W, H: H, fs: fs, pad: pad, wrap: wrapLines, en: project.lang === "en", lang: project.lang }); return; }
+    if (slide.type === "talk" && CS.Conversa) { CS.Conversa.draw(ctx, slide, { W: W, H: H, wrap: wrapLines }); return; }
     if (slide.type === "cover") {
       var dz = CS.Piezas ? CS.Piezas.coverD(slide) : "full", hasCi = !!(slide.img && slide.img.asset) && dz !== "theme" && dz !== "center";
       var dark = dz === "full" || dz === "band", onAc = CS.contrast && CS.contrast(accent, "#ffffff") >= 4.5 ? "#ffffff" : "#111827";

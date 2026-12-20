@@ -634,6 +634,7 @@
     var out = (slide.cells || []).filter(function (e) { return e && (e.kind === "hotspots" || e.kind === "infographic"); }).map(CS.interactiveText);
     (slide.cells || []).forEach(function (e) { if (cardWithImg(e)) { out.push([e.front.title, e.front.body, e.back.title, e.back.body].filter(Boolean).join("\n")); } });
     (slide.cells || []).forEach(function (e) { if (e && e.kind === "audio" && String(e.transcript || "").trim()) { out.push(e.title || "", e.transcript); } });
+    (slide.cells || []).forEach(function (e) { if (e && e.kind === "video") { if (String(e.transcript || "").trim()) { out.push(e.title || "", e.transcript); } if (e.source === "file" && e.vx && e.vx.length && CS.VideoIx) { out.push(CS.VideoIx.lines(e, CS.Editor && CS.Editor.project ? CS.Editor.project.lang : "es").join("\n")); } } });
     return out.join("\n");
   };
 
@@ -661,6 +662,11 @@
         var lg1 = project.lang, pc = project.theme.primary;
         blocks.push({ head: true, text: "Celda " + (ci + 1) + " · " + (CS.ct("Pódcast", lg1)) + (e.title ? ": " + e.title : "") + " (" + CS.Medios.fmtTime(e.dur) + ")" });
         blocks.push({ n: 1, color: { bg: pc, fg: CS.onColor(pc) }, title: CS.ct("Transcripción", lg1), body: tidy(e.transcript) || (CS.ct("(Sin transcripción)", lg1)), max: 600 });
+      } else if (e.kind === "video" && (String(e.transcript || "").trim() || (e.source === "file" && e.vx && e.vx.length && CS.VideoIx))) {
+        var lg3 = project.lang, pc3 = project.theme.primary, vxl = e.source === "file" && e.vx && e.vx.length && CS.VideoIx ? CS.VideoIx.lines(e, lg3) : [], nb = 0;
+        blocks.push({ head: true, text: "Celda " + (ci + 1) + " · " + (CS.ct("Vídeo", lg3)) + (e.title && e.title !== "Vídeo" ? ": " + e.title : "") });
+        if (String(e.transcript || "").trim()) { blocks.push({ n: ++nb, color: { bg: pc3, fg: CS.onColor(pc3) }, title: CS.ct("Transcripción", lg3), body: tidy(e.transcript), max: 600 }); }
+        if (vxl.length) { blocks.push({ n: ++nb, color: { bg: pc3, fg: CS.onColor(pc3) }, title: CS.ct("Puntos del vídeo", lg3), body: tidy(vxl.join("\n")), max: 600 }); }
       } else if (e.kind === "infographic") {
         var cols = CS.infoColors(e, project.theme);
         blocks.push({ head: true, text: "Celda " + (ci + 1) + " · Infografía" + (e.title ? ": " + e.title : "") });

@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   var CS = window.CS, App = CS.App, E = CS.Editor;
-  var VER = "1.3.5";
+  var VER = "1.3.7";
   var $ = function (id) { return document.getElementById(id); };
   function limpiaTexto(t) {
     return String(t == null ? "" : t).replace(/[\u0000-\u001f\u007f]+/g, " ")
@@ -66,6 +66,7 @@
     var s = E.project.slides[E.cur];
     if (!s) { return "diapositiva"; }
     if (s.type === "question") { return CS.Ex && CS.Ex.is(s) ? "ejercicio" : "pregunta"; }
+    if (s.type === "talk") { return "conversacion"; }
     if (s.type === "game") { return "juego"; }
     if (s.type === "result") { return "resultado"; }
     if (s.type === "qintro") { return "resultado"; }

@@ -132,6 +132,7 @@
     this.media["v:" + p] = id;
     return id;
   };
+  var imgCola = Promise.resolve(null);
   Pkg.prototype.image = async function (p, warn) {
     if (this.media[p] !== undefined) { return this.media[p]; }
     var id = null;
@@ -139,7 +140,9 @@
     var u8 = await this.rd.bytes(p, IMG_MAX);
     if (u8) {
       var type = CS.imageType(u8);
-      if (type) { id = await CS.addAsset(new Blob([u8], { type: type })); }
+      if (type && CS.Img && CS.Img.addUserImage && CS.Img.TYPES && CS.Img.TYPES.indexOf(type) >= 0) { var q0 = CS.Img.quiet; CS.Img.quiet = true; try { var raw0 = new Blob([u8], { type: type }); id = await (imgCola = imgCola.catch(function () { return null; }).then(async function () { var h0 = await CS.Img.hashBlob(raw0), x0 = await CS.Img.findByHash(h0);
+        return x0 || await CS.Img.addUserImage(raw0); })); } catch (e) { id = null; } finally { CS.Img.quiet = q0; } }
+      if (type && !id) { id = await CS.addAsset(new Blob([u8], { type: type })); }
       if (!id) { warn(CS.lastAssetError === "pixels" ? "pix" : "img"); }
     }
     this.media[p] = id;

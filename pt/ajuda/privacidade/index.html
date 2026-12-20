@@ -19,12 +19,12 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:image" content="https://lienzoo.app/img/og-lienzoo.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/lib/fonts/fonts.css?v=1.3.5">
-<link rel="stylesheet" href="/css/marca-base.css?v=1.3.5">
-<link rel="stylesheet" href="/ayuda/ayuda.css?v=1.3.5">
-<link rel="stylesheet" href="/css/idioma.css?v=1.3.5">
-<link rel="stylesheet" href="/css/enzoo.css?v=1.3.5">
-<script src="/js/aspecto.js?v=1.3.5"></script>
+<link rel="stylesheet" href="/lib/fonts/fonts.css?v=1.3.7">
+<link rel="stylesheet" href="/css/marca-base.css?v=1.3.7">
+<link rel="stylesheet" href="/ayuda/ayuda.css?v=1.3.7">
+<link rel="stylesheet" href="/css/idioma.css?v=1.3.7">
+<link rel="stylesheet" href="/css/enzoo.css?v=1.3.7">
+<script src="/js/aspecto.js?v=1.3.7"></script>
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://curiosea.org/#org","name":"curiosea","url":"https://curiosea.org/","email":"hola@curiosea.org"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lienzoo","item":"https://lienzoo.app/pt/"},{"@type":"ListItem","position":2,"name":"Ajuda","item":"https://lienzoo.app/pt/ajuda/"},{"@type":"ListItem","position":3,"name":"Privacidade: seu arquivo não sai do seu computador","item":"https://lienzoo.app/pt/ajuda/privacidade/"}]},{"@type":"TechArticle","@id":"https://lienzoo.app/pt/ajuda/privacidade/#articulo","headline":"Privacidade: seu arquivo não sai do seu computador","description":"Por que seu PDF ou PowerPoint não é enviado a nenhum servidor ao convertê-lo em SCORM, como verificar isso e o que fica salvo no seu navegador.","inLanguage":"pt-BR","url":"https://lienzoo.app/pt/ajuda/privacidade/","mainEntityOfPage":"https://lienzoo.app/pt/ajuda/privacidade/","dateModified":"2026-12-15","author":{"@id":"https://curiosea.org/#org"},"publisher":{"@id":"https://curiosea.org/#org"},"about":{"@id":"https://lienzoo.app/pt/#app"},"isPartOf":{"@id":"https://lienzoo.app/pt/ajuda/#ayuda"},"image":"https://lienzoo.app/img/og-lienzoo.png"}]}</script>
 </head>
@@ -54,7 +54,7 @@
   <nav class="side" aria-label="Artigos de ajuda">
     <p class="cat">Começar</p><ul><li><a href="../primeiros-passos/">Primeiros passos: seu primeiro curso SCORM</a></li><li><a href="../importar-pdf/">Importar um PDF e convertê-lo em curso SCORM</a></li><li><a href="../importar-powerpoint/">Importar um PowerPoint e convertê-lo em SCORM</a></li></ul>
     <p class="cat">Criar o curso</p><ul><li><a href="../layouts/">Slides com layout: criar um curso por células</a></li><li><a href="../elementos/">Elementos: texto, imagem, vídeo, cartões, perguntas e infográficos</a></li><li><a href="../design/">Design do curso: cores, fontes e combinações prontas</a></li><li><a href="../configuracoes/">Configurações do curso: navegação, questionário final, questionário inicial e tentativas</a></li><li><a href="../modelo-do-curso/">Modelo do curso: seu logo em todas as telas</a></li><li><a href="../curso-em-varios-idiomas/">Curso em vários idiomas</a></li><li><a href="../crie-com-a-sua-ia/">Crie com a sua IA</a></li></ul>
-    <p class="cat">Exportar e publicar</p><ul><li><a href="../exportar/">Exportar para SCORM e PDF, salvar e abrir projetos</a></li><li><a href="../enviar-para-o-lms/">Enviar o curso SCORM para o Moodle, Canvas, TalentLMS, Chamilo ou SCORM Cloud</a></li></ul>
+    <p class="cat">Exportar e publicar</p><ul><li><a href="../exportar/">Exportar para SCORM, versão web (HTML5) e PDF, salvar e abrir projetos</a></li><li><a href="../enviar-para-o-lms/">Enviar o curso SCORM para o Moodle, Canvas, TalentLMS, Chamilo ou SCORM Cloud</a></li></ul>
     <p class="cat">Problemas e privacidade</p><ul><li><a href="../problemas-frequentes/">Problemas frequentes ao converter, exportar ou enviar um SCORM</a></li><li><a href="../privacidade/" aria-current="page">Privacidade: seu arquivo não sai do seu computador</a></li><li><a href="../o-que-a-ferramenta-faz/">O que a ferramenta faz, em resumo</a></li></ul>
     <p class="side-cta"><a class="btn sm" href="/pt/">Abrir o Lienzoo</a></p>
   </nav>
@@ -73,7 +73,7 @@
 <h2 id="como-verificar">Como você mesmo pode verificar</h2>
 <p>Você não precisa confiar em mim. Dá para ver com as ferramentas de desenvolvedor do seu navegador (no Chrome, no Edge e no Firefox elas abrem com F12):</p>
 <ol><li>Abra a <a href="/pt/">ferramenta</a> e pressione F12.</li><li>Vá até a aba “Rede” (Network). Se ela já tiver requisições, apague-as para começar do zero.</li><li>Arraste um PDF ou um PowerPoint, veja a pré-visualização e exporte o SCORM.</li><li>Revise a lista. Você verá requisições ao lienzoo.app para baixar arquivos da ferramenta (o leitor de PDF, as fontes…).</li></ol>
-<p>Conforme o caso, também pode haver requisições ao serviço de estatísticas do site, se ele tiver (eu conto em <a href="#medicao">o que medimos</a>), e, se você abrir a pré-visualização de um curso com um vídeo do YouTube ou do Vimeo, as do player deles. O importante: nenhuma requisição leva o seu documento.</p>
+<p>Conforme o caso, também pode haver requisições ao serviço de estatísticas do site, se ele tiver (veja <a href="#medicao">o que medimos</a>), e, se você abrir a pré-visualização de um curso com um vídeo do YouTube ou do Vimeo, as do player deles. O importante: nenhuma requisição leva o seu documento.</p>
 <p>E se eu desconectar a internet? Não é uma boa prova: a ferramenta baixa os componentes quando os usa, então sem conexão ela vai falhar ao importar um PDF, a pré-visualização vai ficar em branco e a exportação pode não terminar (um curso só com páginas de PDF talvez seja exportado, mas um com layouts precisa baixar as fontes). Não é porque o seu arquivo tenha que viajar para algum lugar, e sim porque falta ao seu navegador parte da ferramenta.</p>
 <h2 id="assistente">O assistente de ajuda</h2>
 <p>O assistente de ajuda (o botão “Posso ajudar?”, que abre a janela “Pergunte ao Enzoo”; o Enzoo é o mascote do Lienzoo) não usa inteligência artificial nem serviços externos. Quando você escreve uma pergunta, ele a procura nos artigos desta central de ajuda, dentro do seu navegador, e mostra a resposta que já está escrita aqui. O mesmo vale para a busca desta página de ajuda.</p>
@@ -107,7 +107,7 @@
 <p>O curso não envia nada ao Lienzoo nem a nenhum outro serviço, e não tem estatísticas nem rastreamento. A única exceção são os vídeos do YouTube ou do Vimeo que você tiver adicionado.</p>
 <p>Se tiver dúvidas específicas sobre privacidade, <a href="https://curiosea.org/contacto/" rel="noopener">escreva para mim</a> (página de contato em espanhol).</p>
     </article>
-    <aside class="related" aria-labelledby="rel-h"><h2 id="rel-h">Também pode ser útil</h2><ul><li><a href="../primeiros-passos/">Primeiros passos: seu primeiro curso SCORM</a></li><li><a href="../exportar/">Exportar para SCORM e PDF, salvar e abrir projetos</a></li><li><a href="../problemas-frequentes/">Problemas frequentes ao converter, exportar ou enviar um SCORM</a></li></ul></aside>
+    <aside class="related" aria-labelledby="rel-h"><h2 id="rel-h">Também pode ser útil</h2><ul><li><a href="../primeiros-passos/">Primeiros passos: seu primeiro curso SCORM</a></li><li><a href="../exportar/">Exportar para SCORM, versão web (HTML5) e PDF, salvar e abrir projetos</a></li><li><a href="../problemas-frequentes/">Problemas frequentes ao converter, exportar ou enviar um SCORM</a></li></ul></aside>
     <nav class="prevnext" aria-label="Artigo anterior e próximo"><a rel="prev" href="../problemas-frequentes/">← Problemas frequentes ao converter, exportar ou enviar um SCORM</a><a rel="next" href="../o-que-a-ferramenta-faz/">O que a ferramenta faz, em resumo →</a></nav>
     <section class="contact" aria-labelledby="contacto-h">
       <h2 id="contacto-h">Não encontrou o que procurava?</h2>
@@ -124,8 +124,8 @@
   <p class="foot-autora">O Lienzoo é um projeto independente · Feito por <a href="https://curiosea.org/">curiosea</a> · <a href="https://github.com/annuska21/lienzoo" rel="noopener">Código aberto</a></p>
   <p class="foot-colabora">Quer colaborar? Escreva para <a href="mailto:hola@curiosea.org">hola@curiosea.org</a></p>
 </footer>
-<script src="/ayuda/buscar.js?v=1.3.5" defer></script>
-<script src="/js/idioma.js?v=1.3.5" defer></script>
-<script src="/js/medicion.js?v=1.3.5"></script>
+<script src="/ayuda/buscar.js?v=1.3.7" defer></script>
+<script src="/js/idioma.js?v=1.3.7" defer></script>
+<script src="/js/medicion.js?v=1.3.7"></script>
 </body>
 </html>

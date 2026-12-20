@@ -17,9 +17,10 @@
   M.ACCEPT = ".pdf,.docx,.xlsx,.pptx,.odt,.ods,.odp";
   var BY_MIME = {};
   Object.keys(T).forEach(function (k) { BY_MIME[T[k].mime] = k; });
-  BY_MIME["audio/mpeg"] = "mp3"; BY_MIME["audio/mp4"] = "m4a";
+  BY_MIME["audio/mpeg"] = "mp3"; BY_MIME["audio/mp4"] = "m4a"; BY_MIME["audio/wav"] = "wav";
   M.extOf = function (mime) { return BY_MIME[mime] || null; };
   M.isDocMime = function (mime) { var x = BY_MIME[mime]; return !!x && !!T[x]; };
+  M.isTalkAudio = function (mime) { return M.isAudioMime(mime) || mime === "audio/wav"; };
   M.isAudioMime = function (mime) { return mime === "audio/mpeg" || mime === "audio/mp4"; };
   M.iconColor = function (ext, th) {
     var t = T[ext], c = t && t.c;
@@ -126,6 +127,7 @@
   M.audioType = async function (blob) {
     var u8 = new Uint8Array(await blob.slice(0, 262144).arrayBuffer());
     if (u8.length < 12) { return null; }
+    if (ascii(u8, 0, 4) === "RIFF" && ascii(u8, 8, 4) === "WAVE") { return "audio/wav"; }
     if (ascii(u8, 4, 4) === "ftyp") {
       var tr = []; try { tr = await CS.videoCodecs(blob, "video/mp4"); } catch (e) { tr = []; }
       var snd = tr.filter(function (t) { return t.h === "soun"; }), vid = tr.filter(function (t) { return t.h === "vide"; });
@@ -159,11 +161,11 @@
     if (h) { CS.media.forEach(function (m, id) { if (!hit && m.type === type && m.h === h && m.blob.size === blob.size) { hit = id; } }); }
     return { h: h, id: hit };
   }
-  M.addAudio = async function (blob, id, skipCourse) {
+  M.addAudio = async function (blob, id, skipCourse, wav) {
     if (!blob || !blob.size) { return { err: "type" }; }
     if (blob.size > CS.LIMITS.AUDIO_MB * 1048576) { return { err: "size" }; }
     var type = await M.audioType(blob);
-    if (!type) { return { err: "type" }; }
+    if (!type || (type === "audio/wav" && !wav)) { return { err: "type" }; }
     var dur = await M.probeAudio(new Blob([blob], { type: type }));
     if (!dur) { return { err: "damaged" }; }
     if (!skipCourse && M.attachBytes() + blob.size > CS.LIMITS.ATTACH_COURSE_MB * 1048576) { return { err: "course" }; }
@@ -173,7 +175,8 @@
     CS.media.set(id, { blob: blob.type === type ? blob : new Blob([blob], { type: type }), type: type, h: sm.h });
     return { id: id, dur: dur };
   };
-  M.audioError = function (code) {
+  M.audioError = function (code, wav) {
+    if (wav && code === "type") { return "No es un audio MP3, M4A o WAV."; }
     return { size: "Pesa más de " + CS.LIMITS.AUDIO_MB + " MB, el máximo por audio (unos 50 minutos a 128 kbps). Expórtalo con menos calidad o pártelo.",
       type: "No es un audio MP3 o M4A. Si es otro formato (WAV, OGG…), conviértelo a MP3.",
       damaged: "No se puede reproducir: parece dañado o usa un formato que los navegadores no abren.",
@@ -195,7 +198,9 @@
     if (!p) { return 0; }
     (p.slides || []).forEach(function (s) { (s.cells || []).forEach(function (c) {
       if (c && (c.kind === "audio" || c.kind === "file") && c.media && !seen[c.media]) { seen[c.media] = 1; var m = CS.media.get(c.media); if (m) { n += m.blob.size; } }
-    }); });
+    });
+      (CS.Conversa ? CS.Conversa.media(s) : []).forEach(function (id) { if (!seen[id]) { seen[id] = 1; var m2 = CS.media.get(id); if (m2) { n += m2.blob.size; } } });
+    });
     return n;
   };
 

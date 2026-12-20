@@ -60,6 +60,10 @@
       (Array.isArray(x.qs) ? x.qs : []).forEach(function (o, i) { if (o && typeof o === "object") { out.push({ owner: o, key: "img", label: "Imagen del nivel " + (i + 1), minW: 520, id: "gn" + i, drawn: "never" }); } });
     } else if (x.type === "game" && x.game === "desliza") {
       (Array.isArray(x.cards) ? x.cards : []).forEach(function (o, i) { if (o && typeof o === "object") { out.push({ owner: o, key: "img", label: "Imagen de la tarjeta " + (i + 1), minW: 520, id: "dz" + i, drawn: "never" }); } });
+    } else if (x.type === "talk" && CS.Conversa) {
+      CS.Conversa.imgs(x).forEach(function (o, i) { out.push({ owner: o.n, key: "img", label: i ? "Foto de la escena «" + CS.au(o.n.n || "") + "»" : "Foto de la conversación", minW: 800, id: "tk" + i, drawn: i ? "never" : "always" }); });
+      CS.Conversa.imgs(x).forEach(function (o, i) { (o.n.el || []).forEach(function (e, j) { if (e.t === "o") { out.push({ owner: e, key: "img", label: "Objeto de la escena", minW: 300, id: "tk" + i + "o" + j, drawn: "never" }); } }); });
+      (Array.isArray(x.pe) ? x.pe : []).forEach(function (pr, i) { if (pr && pr.im && typeof pr.im === "object") { Object.keys(pr.im).forEach(function (g) { out.push({ owner: pr.im, key: g, label: "Imagen de " + CS.au(pr.n || "una persona"), minW: 300, id: "tkp" + i + g, drawn: "never" }); }); } });
     } else if (x.type === "cover") {
       out.push({ owner: x, key: "img", label: "Imagen de la portada", minW: 1200, id: "cover", drawn: "always" });
     } else if (x.type === "layout") {
@@ -299,8 +303,11 @@
     if (sz.w * sz.h > CS.LIMITS.MAX_IMG_MP * 1e6 || sz.w > 30000 || sz.h > 30000) { throw fail("pixels"); }
     var origHash = await Img.hashBlob(blob);
     var known = byOriginal.get(origHash);
+    Img.lastReduced = false;
     if (known && CS.assets.has(known)) { return known; }
     var out = await optimize(blob, type, sz);
+    Img.lastReduced = !!(out.small || (out.blob !== blob && out.blob.size < blob.size * 0.9));
+    if (Img.lastReduced && !Img.quiet && CS.Editor && CS.Editor.toast) { CS.Editor.toast(Img.REDUCED); }
     var hash = await Img.hashBlob(out.blob);
     var same = await Img.findByHash(hash);
     if (same) { byOriginal.set(origHash, same); return same; }
@@ -310,8 +317,22 @@
     byOriginal.set(origHash, id);
     return id;
   };
+  Img.REDUCED = "La hemos reducido para que el curso pese menos.";
+  async function pngAlpha(blob, sz) {
+    try {
+      var bm = await createImageBitmap(blob), c = document.createElement("canvas"); c.width = sz.w; c.height = sz.h;
+      var x = c.getContext("2d"); x.drawImage(bm, 0, 0); bm.close();
+      var px = x.getImageData(0, 0, c.width, c.height).data, a = false;
+      for (var i = 3; i < px.length; i += 4) { if (px[i] < 255) { a = true; break; } }
+      c.width = c.height = 0; return a;
+    } catch (e) { return false; }
+  }
   async function optimize(blob, type, sz) {
     var big = Math.max(sz.w, sz.h) > Img.MAX_SIDE;
+    if (type === "image/gif" || (type === "image/png" && !big && await pngAlpha(blob, sz))) {
+      try { var t0 = await createImageBitmap(blob, { resizeWidth: 8, resizeHeight: 8 }); t0.close(); } catch (e) { throw fail("broken"); }
+      return { blob: await Img.stripMetadata(new Blob([blob], { type: type }), type), kept: true };
+    }
     if (type === "image/webp" && !big && !(await Img.hasMetadata(blob, type))) {
       try { var t = await createImageBitmap(blob, { resizeWidth: 8, resizeHeight: 8 }); t.close(); } catch (e) { throw fail("broken"); }
       return { blob: new Blob([blob], { type: type }) };
@@ -324,15 +345,15 @@
     var ctx = c.getContext("2d");
     ctx.drawImage(bm, 0, 0);
     bm.close();
-    var res = await new Promise(function (r) { c.toBlob(r, "image/webp", 0.86); });
+    var res = await new Promise(function (r) { c.toBlob(r, "image/webp", 0.85); });
     if (!res || res.type !== "image/webp") {
       var px = ctx.getImageData(0, 0, c.width, c.height).data, alpha = false;
       for (var i = 3; i < px.length; i += 4) { if (px[i] < 255) { alpha = true; break; } }
-      res = await new Promise(function (r) { c.toBlob(r, alpha ? "image/png" : "image/jpeg", 0.88); });
+      res = await new Promise(function (r) { c.toBlob(r, alpha ? "image/png" : "image/jpeg", 0.85); });
     }
     c.width = c.height = 0;
     if (!res) { throw fail("broken"); }
-    return { blob: res };
+    return { blob: res, small: k < 1 };
   }
   Img.errorText = function (code) {
     return {

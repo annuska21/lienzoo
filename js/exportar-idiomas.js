@@ -24,7 +24,7 @@
       var o = CS.cl(p.lang), base = window.CurioseaScorm.fileName(p.title);
       return I.all(p).map(function (l) {
         var st = l === o ? null : I.states(p, l), n = st ? st.faltan + st.revisar + st.mediosRevisar : 0;
-        return { l: l, orig: l === o, st: st, n: n, ready: !st || st.estado === "listo", file: base + "_" + BCP[l] + (isPdf() ? ".pdf" : ".zip") };
+        return { l: l, orig: l === o, st: st, n: n, ready: !st || st.estado === "listo", file: base + "_" + BCP[l] + (isPdf() ? ".pdf" : isWeb() ? "_web.zip" : ".zip") };
       });
     });
   }
@@ -43,6 +43,7 @@
 
   var dlg = null, list = null, all = null, status = null, adv = null, did = false, mode = "scorm", hH = null, lead = null, note = null, help = null;
   function isPdf() { return mode === "pdf"; }
+  function isWeb() { return mode === "web"; }
   function build() {
     if (dlg) { return; }
     var close = h("button", { type: "button", class: "xr-x", id: "xr-x", "aria-label": "Cerrar", "data-tip": "Cerrar (Escape)" }, [icon(D_X, 18)]);
@@ -76,12 +77,12 @@
     }
   }
   function texts() {
-    var pdf = isPdf();
-    dlg.setAttribute("data-modo", mode); dlg.classList.toggle("xr-pdf", pdf);
-    hH.textContent = pdf ? "Descargar PDF" : "Descargar SCORM";
-    lead.textContent = pdf ? "Un PDF por idioma, con las diapositivas del curso." : "Cada idioma es un SCORM aparte. Súbelos a tu LMS como cursos distintos o, si tu LMS lo permite, como idiomas del mismo curso.";
-    note.textContent = pdf ? "Un .zip con un PDF por idioma." : "Un .zip con un SCORM por idioma dentro. Descomprímelo antes de subirlo.";
-    help.hidden = pdf;
+    var pdf = isPdf(), web = isWeb();
+    dlg.setAttribute("data-modo", mode); dlg.classList.toggle("xr-pdf", pdf || web);
+    hH.textContent = pdf ? "Descargar PDF" : web ? "Descargar la web" : "Descargar SCORM";
+    lead.textContent = pdf ? "Un PDF por idioma, con las diapositivas del curso." : web ? "Cada idioma es una web aparte, para colgarla en tu web. Sin plataforma no se guarda la nota." : "Cada idioma es un SCORM aparte. Súbelos a tu LMS como cursos distintos o, si tu LMS lo permite, como idiomas del mismo curso.";
+    note.textContent = pdf ? "Un .zip con un PDF por idioma." : web ? "Un .zip con una web por idioma dentro." : "Un .zip con un SCORM por idioma dentro. Descomprímelo antes de subirlo.";
+    help.hidden = pdf || web;
   }
   function paint() {
     texts();
@@ -97,7 +98,7 @@
         dl.setAttribute("aria-disabled", "true"); dl.setAttribute("title", why); dl.setAttribute("aria-label", "Descargar " + name + ": " + why.charAt(0).toLowerCase() + why.slice(1));
       }
       dl.addEventListener("click", function () { if (dl.getAttribute("aria-disabled") === "true") { status.textContent = ""; status.appendChild(h("p", { class: "xr-why" }, [h("span", { lang: BCP[r.l], text: name }), document.createTextNode(": "), document.createTextNode(whyText(r.st))])); return; } go([r.l], false, dl); });
-      var bin = isPdf() ? null : r.orig ? h("span", { class: "xr-sp" }) : h("button", { type: "button", class: "xr-rm", "data-l": r.l, "aria-label": "Quitar " + name, title: "Quitar idioma" }, [icon(D_BIN, 18)]);
+      var bin = isPdf() || isWeb() ? null : r.orig ? h("span", { class: "xr-sp" }) : h("button", { type: "button", class: "xr-rm", "data-l": r.l, "aria-label": "Quitar " + name, title: "Quitar idioma" }, [icon(D_BIN, 18)]);
       if (bin && !r.orig) { bin.addEventListener("click", function () { remove(r.l, bin); }); }
       var dot = ED() && ED().dot ? ED().dot(inf, false) : null;
       list.appendChild(h("li", { class: "xr-row", "data-l": r.l }, [
@@ -108,13 +109,13 @@
     });
     all.textContent = "Descargar todos (" + ready + ")";
     adv.textContent = "";
-    if (!isPdf() && CS.TraducirIA && CS.TraducirIA.avanzadas && I.multi(P())) { adv.appendChild(CS.TraducirIA.avanzadas()); }
+    if (!isPdf() && !isWeb() && CS.TraducirIA && CS.TraducirIA.avanzadas && I.multi(P())) { adv.appendChild(CS.TraducirIA.avanzadas()); }
   }
   async function go(langs, isAll, btn) {
     var fn = CS.App && (isPdf() ? CS.App.exportPdfLangs : CS.App.exportLangs);
     if (!langs.length || !fn) { return; }
     status.textContent = "";
-    var r = await fn(langs, isAll);
+    var r = await fn(langs, isAll, isWeb());
     if (!dlg.open) { return; }
     if (r) {
       did = isPdf() ? "pdf" : "scorm";
@@ -134,7 +135,7 @@
   }
   X.open = function (m) {
     if (!P() || !I.multi(P())) { return false; }
-    mode = m === "pdf" ? "pdf" : "scorm";
+    mode = m === "pdf" || m === "web" ? m : "scorm";
     build(); paint(); status.textContent = "";
     var ex = $("dlg-export"); if (ex && ex.open) { ex.close(); }
     if (!dlg.open) { dlg.showModal(); }

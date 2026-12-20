@@ -68,6 +68,17 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
   }
 
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab" || e.altKey || e.ctrlKey || e.metaKey) { return; }
+    var ds = [].slice.call(document.querySelectorAll("dialog[open]")).filter(function (d) { try { return d.matches(":modal"); } catch (x) { return false; } }), d = ds[ds.length - 1];
+    if (!d || !d.contains(document.activeElement)) { return; }
+    var f = [].slice.call(d.querySelectorAll("button, [href], input:not([type=hidden]), select, textarea, [tabindex]:not([tabindex='-1'])")).filter(function (x) { return !x.disabled && x.getClientRects().length && !x.closest("[inert],[hidden]") && getComputedStyle(x).visibility !== "hidden" && x.tabIndex >= 0; });
+    if (!f.length) { return; }
+    var a = document.activeElement;
+    if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    else if (e.shiftKey && a === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+  });
+
   var dlg = $("dlg-msg"), lastFocus = null;
   function openDialog(d) { lastFocus = document.activeElement; if (!d.open) { d.showModal(); } }
   var closingByCode = false;
@@ -291,7 +302,7 @@
   App.paintSaveState = function () {
     var b = $("btn-save");
     if (CS.Autosave) { CS.Autosave.paint(); }
-    if (b) { b.setAttribute("aria-label", E.project && E.dirty ? "Guardar copia (hay cambios sin guardar)" : "Guardar copia"); }
+    if (b) { b.setAttribute("aria-label", "Guardar copia"); if (E.project && E.dirty) { b.setAttribute("aria-description", "Hay cambios sin guardar"); } else { b.removeAttribute("aria-description"); } }
   };
   var titleTimer = null;
   App.syncCover = function (oldTitle, oldDur) {
@@ -349,7 +360,9 @@
   });
   async function placeFile(f) {
     if (f.size > 20 * 1048576) { App.message("Imagen demasiado grande", "La imagen pesa " + CS.mb(f.size) + ". El máximo es 20 MB.", [{ label: "Entendido" }]); return; }
-    var id = await CS.addAsset(f);
+    var id = null; CS.lastAssetError = "format";
+    try { id = await CS.Img.addUserImage(f); CS.lastAssetError = null; } catch (e) { CS.lastAssetError = e && e.code === "phone" ? "phone" : e && e.code; id = null; }
+    if (!id && CS.lastAssetError === "phone") { App.message("No es una imagen válida", CS.Img.errorText("phone"), [{ label: "Entendido" }]); return; }
     if (!id && CS.lastAssetError === "pixels") { App.message("Imagen demasiado grande", "La imagen tiene demasiados píxeles. El máximo es " + CS.LIMITS.MAX_IMG_MP + " megapíxeles (por ejemplo, 8000 × 5000).", [{ label: "Entendido" }]); return; }
     if (!id && CS.lastAssetError === "broken") { App.message("Imagen dañada", "No se ha podido abrir la imagen: parece incompleta o dañada. Prueba a guardarla de nuevo.", [{ label: "Entendido" }]); return; }
     if (!id) { App.message("No es una imagen válida", "Elige una imagen PNG, JPEG, GIF o WebP.", [{ label: "Entendido" }]); return; }
@@ -1088,7 +1101,7 @@
 
   function expDone(kind, name) {
     var d = $("exp-done"); if (!d) { return; }
-    d.textContent = ""; d.appendChild(h("span", { class: "exp-ok", "aria-hidden": "true", text: "✓" })); d.appendChild(document.createTextNode(" " + (kind === "PDF" ? "PDF descargado" : "SCORM descargado") + ": «" + CS.au(name) + "»"));
+    d.textContent = ""; d.appendChild(h("span", { class: "exp-ok", "aria-hidden": "true", text: "✓" })); d.appendChild(document.createTextNode(" " + (kind === "PDF" ? "PDF descargado" : kind === "WEB" ? "Web descargada" : "SCORM descargado") + ": «" + CS.au(name) + "»"));
     d.hidden = false;
     if (CS.Estructura && CS.Estructura.expCancel) { CS.Estructura.expCancel(); }
   }
@@ -1123,10 +1136,34 @@
     } else if (box && document.activeElement !== $("exp-title-in")) { box.remove(); }
   }
   var AV_KIND = { page: "Sin descripción", img: "Imagen sin descripción", video: "Vídeo sin transcripción" };
+  function expKind() { var r = document.querySelector("#dlg-export input[name=exp-kind]:checked"); return r ? r.value : "scorm"; }
+  var BIG_WEB = 50 * 1048576;
+  var expFix = [];
+  function avItem(x, cls) {
+    var ic = h("span", { class: "exp-av-ic" + (cls ? " " + cls : ""), "aria-hidden": "true" }, [avSvg(cls ? "M8 3h8l5 5v8l-5 5H8l-5-5V8Z|M12 8v5|M12 16.5v.01" : "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z|M12 7v6|M12 16.5v.01")]);
+    var k = x.place != null ? -1 : x.t.indexOf(" · "), place = x.place != null ? x.place : k > 0 ? x.t.slice(0, k) : "", rest = x.place != null ? x.rest : k > 0 ? x.t.slice(k + 3) : x.t;
+    rest = capFrases(window.CuriI18n && CuriI18n.t ? CuriI18n.t(rest) : rest);
+    var txt = h("span", { class: "exp-av-t" }, place ? [h("b", { text: place }), h("span", { text: " · " }), h("span", { class: "notr", text: rest })] : [h("span", { class: "notr", text: rest })]);
+    return h("li", null, x.go ? [h("button", { type: "button", class: "exp-av-it", onclick: x.go }, [ic, txt, h("span", { class: "exp-av-ir", text: "Ir" })])] : [h("span", { class: "exp-av-it" }, [ic, txt])]);
+  }
+  function capFrases(t) {
+    t = String(t || "");
+    var up = function (c) { return c.toLocaleUpperCase(); };
+    t = t.replace(/^([\s«"“¿¡(]*)(\p{Ll})/u, function (m, a, c) { return a + up(c); });
+    return t.replace(/(\S+)([.!?…]) ([«"“¿¡(]*)(\p{Ll})/gu, function (m, w, pnt, a, c) { return /^(p|ej|e\.g|i\.e|etc|ex|vs|cf|n|nº|núm)$/i.test(w) ? m : w + pnt + " " + a + up(c); });
+  }
+  function avSvg(d) {
+    var NS = "http://www.w3.org/2000/svg", g = document.createElementNS(NS, "svg");
+    [["viewBox", "0 0 24 24"], ["width", "20"], ["height", "20"], ["fill", "none"], ["stroke", "currentColor"], ["stroke-width", "2"], ["stroke-linecap", "round"], ["stroke-linejoin", "round"], ["aria-hidden", "true"], ["focusable", "false"]].forEach(function (a) { g.setAttribute(a[0], a[1]); });
+    d.split("|").forEach(function (x) { var q = document.createElementNS(NS, "path"); q.setAttribute("d", x); g.appendChild(q); });
+    return g;
+  }
+  function avList(list) { var n = list.length; return h("ul", null, list.slice(0, 12).map(function (x) { return avItem(x); }).concat(n > 12 ? [h("li", { class: "exp-av-mas", text: "y " + (n - 12) + " más." })] : [])); }
   function expAvisos(p, est) {
     var ax = $("exp-a11y"); if (!ax) { return; }
     ax.textContent = "";
-    var pdf = !!($("exp-opt-pdf") && $("exp-opt-pdf").checked), list = [];
+    var kind = expKind(), pdf = kind === "pdf", list = [];
+    var col = {}; if (!pdf) { validate(null, null, true, col); } expFix = pdf ? [] : (col.items || []);
     (CS.A11y ? CS.A11y.missing(p) : []).forEach(function (m) {
       list.push({ t: String(m.label).split(" · ")[0] + " · " + (AV_KIND[m.kind] || AV_KIND.img), go: function () { goToMissing(m); } });
     });
@@ -1139,18 +1176,42 @@
     (CS.VideoIx ? CS.VideoIx.warnings(p) : []).forEach(function (w) {
       list.push({ t: E.place(w.slide) + " · " + w.text.charAt(0).toUpperCase() + w.text.slice(1), go: function () { App.showView("edit", true); E.go(w.slide); } });
     });
-    if (!pdf && est > BIG_ZIP) { list.push({ t: "Pesa más de 100 MB: algunas plataformas no lo admiten" }); }
+    (CS.Conversa && !pdf ? CS.Conversa.warnings(p) : []).forEach(function (w) { list.push({ t: E.place(w.slide) + " · " + (window.CuriI18n ? CuriI18n.t(w.text) : w.text), go: function () { App.showView("edit", true); E.go(w.slide); } }); });
+    if (kind === "scorm" && est > BIG_ZIP) { list.push({ t: "Pesa más de 100 MB: algunas plataformas no lo admiten" }); }
+    else if (!pdf && est > BIG_WEB) { list.push({ t: "Pesa más de 50 MB: tardará en subirse y en abrirse" }); }
     if (pdf) { overflowCells(p).forEach(function (o) { list.push({ t: E.place(o.slide) + " · Texto que no cabe en el PDF (celda " + (o.cell + 1) + ")", go: function () { App.showView("edit", true); E.go(o.slide); } }); }); }
-    if (!list.length) { return; }
-    var n = list.length;
-    ax.appendChild(h("div", { class: "exp-av", role: "group", "aria-labelledby": "exp-av-h" }, [
-      h("b", { id: "exp-av-h", text: (n === 1 ? "1 aviso" : n + " avisos") + " · se puede exportar igual" }),
-      h("ul", null, list.slice(0, 12).map(function (x) {
-        var ic = h("span", { class: "exp-av-ic", "aria-hidden": "true", text: "!" });
-        return h("li", null, x.go ? [h("button", { type: "button", class: "exp-av-it", onclick: x.go }, [ic, h("span", { class: "exp-av-t", text: x.t }), h("span", { class: "exp-av-ir", text: "Ir" })])] : [h("span", { class: "exp-av-it" }, [ic, h("span", { class: "exp-av-t", text: x.t })])]);
-      }).concat(n > 12 ? [h("li", { class: "exp-av-mas", text: "y " + (n - 12) + " más." })] : []))
-    ]));
+    var nf = expFix.length, n = list.length;
+    var st = $("exp-estado"); if (st) { st.textContent = nf ? "Con fallos" : "Todo listo"; st.hidden = false; }
+    if (nf) {
+      ax.appendChild(h("div", { class: "exp-fix", role: "group", "aria-labelledby": "exp-fix-h" }, [
+        h("h3", { id: "exp-fix-h", text: "Hay que arreglar · " + nf }),
+        h("p", { class: "exp-fix-p", text: "Sin esto el curso no se puede exportar." }),
+        h("ul", null, expFix.slice(0, 12).map(function (x) { return avItem(x, "fix"); }).concat(nf > 12 ? [h("li", { class: "exp-av-mas", text: "y " + (nf - 12) + " más." })] : []))
+      ]));
+    } else {
+      ax.appendChild(h("div", { class: "exp-okbox", id: "exp-okbox" }, [h("span", { class: "exp-okbox-ic", "aria-hidden": "true" }, [avSvg("M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z|M8 12.5l2.7 2.7L16 9.8")]), h("span", null, [h("b", { text: "Nada que arreglar." }), document.createTextNode(" "), h("span", { text: "El curso se puede exportar." })])]));
+    }
+    if (n) {
+      var box = h("div", { class: "exp-av", role: "group", "aria-labelledby": "exp-av-h" }, [h("b", { id: "exp-av-h", text: "Conviene revisar · " + n })]);
+      if (nf && n > 1) {
+        box.classList.add("plegado");
+        var more = h("button", { type: "button", class: "exp-av-ver", id: "exp-av-ver", "aria-expanded": "false", text: "Ver los " + n });
+        more.addEventListener("click", function () { box.classList.remove("plegado"); more.remove(); var ul = avList(list); box.appendChild(ul); var f = ul.querySelector("button"); if (f) { f.focus(); } });
+        box.appendChild(more);
+      } else { box.appendChild(avList(list)); }
+      ax.appendChild(box);
+    }
+    expGoPaint();
   }
+  function expGoPaint() {
+    var g = $("exp-go"); if (!g) { return; }
+    var fail = expFix.length > 0;
+    g.classList.toggle("exp-fail", fail); g.setAttribute("data-fallo", fail ? "1" : "0");
+    var t = g.querySelector(".exp-go-t"); if (!t) { g.textContent = ""; t = h("span", { class: "exp-go-t" }); g.appendChild(t); g.appendChild(h("span", { class: "exp-flecha", "aria-hidden": "true", text: " →" })); }
+    t.textContent = fail ? "Ir al primer fallo" : "Exportar";
+  }
+  App.expFirstFix = function () { var x = expFix[0]; if (!x) { return false; } if (x.go) { x.go(); } else { $("dlg-export").close(); } return true; };
+  App.expHasFix = function () { return expFix.length > 0; };
   App.expAvisos = function () { if (E.project) { expAvisos(E.project, estimateBytes(E.project)); } };
   var expInline = false, expStop = false;
   function expPaso(k) {
@@ -1178,7 +1239,7 @@
   function expEnd(ok, kind, name, size, extra) {
     expInline = false;
     if (!ok) { expPaso("elegir"); var g = $("exp-go"); if (g) { g.focus(); } return; }
-    $("exp-ok-t").textContent = kind === "PDF" ? "¡Tu PDF está listo!" : "¡Tu SCORM está listo!";
+    $("exp-ok-t").textContent = kind === "PDF" ? "¡Tu PDF está listo!" : kind === "WEB" ? "¡Tu web está lista!" : "¡Tu SCORM está listo!";
     $("exp-ok-f").textContent = name + " · " + CS.mb(size);
     var ex = $("exp-ok-extra"), lines = (extra || []).filter(Boolean);
     ex.textContent = lines.join(" "); ex.hidden = !lines.length;
@@ -1242,52 +1303,76 @@
     function on() { if (dlg.open) { dlg.addEventListener("close", on, { once: true }); return; } setTimeout(fn, 300); }
     dlg.addEventListener("close", on, { once: true });
   }
-  function validate(only, anyway) {
-    var p = E.project, bad = -1, msgs = [], other = false, badSlot = null, emptyBr = {}, badAudio = -1;
-    if (only == null) { CS.Quiz.norm(p); }
-    if (CS.Branches && only == null && CS.Branches.has(p)) { CS.Branches.norm(p); }
+  function validate(only, anyway, exp, col) {
+    var p = E.project, bad = -1, L = [], msgs = [], other = false, badSlot = null, emptyBr = {}, badAudio = -1;
+    function add(i, m, x) { L.push({ m: m, i: i, x: x || null }); }
+    if (only == null && !col) { CS.Quiz.norm(p); }
+    if (CS.Branches && only == null && !col && CS.Branches.has(p)) { CS.Branches.norm(p); }
     var bm = CS.Branches && CS.Branches.has(p) ? CS.Branches.map(p) : null;
     function dn(i) { return bm ? CS.Branches.place(p, i) : "Diapositiva " + (i + 1); }
     p.slides.forEach(function (s, i) {
       if (only != null && i !== only) { return; }
       if (s.type === "question") {
         var is = E.questionIssues(s);
-        if (is.length) { if (bad < 0) { bad = i; badSlot = E.imageIssueSlot(s); } msgs.push(dn(i) + ": " + is.join(" ")); }
+        if (is.length) { if (bad < 0) { bad = i; badSlot = E.imageIssueSlot(s); } add(i, dn(i) + ": " + is.join(" "), { slot: E.imageIssueSlot(s) }); }
       }
-      if (s.type === "game" && CS.Juegos) { var gi = CS.Juegos.issues(s); CS.Img.issues(s).forEach(function (x) { gi.push(x.text); }); if (gi.length) { if (bad < 0) { bad = i; } other = true; msgs.push(dn(i) + ": " + gi.join(" ")); } }
+      if (s.type === "game" && CS.Juegos) { var gi = CS.Juegos.issues(s); CS.Img.issues(s).forEach(function (x) { gi.push(x.text); }); if (gi.length) { if (bad < 0) { bad = i; } other = true; add(i, dn(i) + ": " + gi.join(" ")); } }
       if (CS.isDec(s)) {
         var di = [], dd = CS.decOf(s);
         if (!String(dd.prompt || "").trim()) { di.push("la decisión no tiene pregunta o situación."); }
         dd.options.forEach(function (o, k) { if (!o.text.trim()) { di.push("la opción " + CS.Branches.letter(k) + " no tiene texto."); } });
-        if (di.length) { if (bad < 0) { bad = i; } other = true; msgs.push(CS.Branches.place(p, i) + ": " + di.join(" ")); }
+        if (di.length) { if (bad < 0) { bad = i; } other = true; add(i, CS.Branches.place(p, i) + ": " + di.join(" ")); }
       }
       if (bm && bm[i].role === "branch" && s.type === "layout" && !(s.cells || []).some(Boolean)) {
         if (bad < 0) { bad = i; } other = true;
         var bx = bm[i], bkey = bx.g.d + "." + bx.o;
-        if (!emptyBr[bkey]) { emptyBr[bkey] = { n: 0, at: msgs.length, lab: "Respuesta " + CS.Branches.letter(bx.o) + " de la decisión " + bm[bx.g.d].num, one: CS.Branches.place(p, i) }; msgs.push(""); }
+        if (!emptyBr[bkey]) { emptyBr[bkey] = { n: 0, at: L.length, lab: "Respuesta " + CS.Branches.letter(bx.o) + " de la decisión " + bm[bx.g.d].num, one: CS.Branches.place(p, i) }; add(i, ""); }
         emptyBr[bkey].n++;
       }
       if (s.type === "layout" || s.type === "result") {
-        CS.Img.issues(s).forEach(function (x) { if (bad < 0) { bad = i; } other = true; msgs.push(dn(i) + ": " + x.text); });
+        CS.Img.issues(s).forEach(function (x) { if (bad < 0) { bad = i; } other = true; add(i, dn(i) + ": " + x.text); });
       }
       if (s.type === "layout") {
         s.cells.forEach(function (e, c) {
-          if (e && e.kind === "quiz") { var qi = CS.quizIssues(e); if (qi.length) { if (bad < 0) { bad = i; } msgs.push(dn(i) + ", celda " + (c + 1) + ": " + qi.join(" ")); } }
-          if (e && e.kind === "link" && !e.url) { if (bad < 0) { bad = i; } msgs.push(dn(i) + ", celda " + (c + 1) + ": el enlace no tiene dirección."); }
-          if (e && e.kind === "video" && (e.source === "embed" ? !e.url : !CS.media.has(e.media))) { if (bad < 0) { bad = i; } msgs.push(dn(i) + ", celda " + (c + 1) + ": el vídeo está vacío. Elige el vídeo o quita el elemento."); }
-          if (e && e.kind === "audio" && CS.media.has(e.media) && !String(e.transcript || "").trim()) { if (bad < 0) { bad = i; badAudio = c; } other = true; msgs.push(dn(i) + ", celda " + (c + 1) + ": el audio no tiene transcripción. Escríbela: es obligatoria (sin ella, quien no oye el audio no sabrá qué se dice)."); }
-          if (e && e.kind === "audio" && !CS.media.has(e.media)) { if (bad < 0) { bad = i; } msgs.push(dn(i) + ", celda " + (c + 1) + ": el audio está vacío. Elige el audio o quita el elemento."); }
-          if (e && e.kind === "file" && !CS.media.has(e.media)) { if (bad < 0) { bad = i; } msgs.push(dn(i) + ", celda " + (c + 1) + ": el archivo para descargar está vacío. Elige el archivo o quita el elemento."); }
-          if (e && e.kind === "image" && !(e.asset && CS.assets.has(e.asset))) { if (bad < 0) { bad = i; } msgs.push(dn(i) + ", celda " + (c + 1) + ": la imagen está vacía. Elige una imagen o quita el elemento."); }
+          if (e && e.kind === "quiz") { var qi = CS.quizIssues(e); if (qi.length) { if (bad < 0) { bad = i; } add(i, dn(i) + ", celda " + (c + 1) + ": " + qi.join(" ")); } }
+          if (e && e.kind === "link" && !e.url) { if (bad < 0) { bad = i; } add(i, dn(i) + ", celda " + (c + 1) + ": el enlace no tiene dirección."); }
+          if (e && e.kind === "video" && (e.source === "embed" ? !e.url : !CS.media.has(e.media))) { if (bad < 0) { bad = i; } add(i, dn(i) + ", celda " + (c + 1) + ": el vídeo está vacío. Elige el vídeo o quita el elemento."); }
+          if (e && e.kind === "audio" && CS.media.has(e.media) && !String(e.transcript || "").trim()) { if (bad < 0) { bad = i; badAudio = c; } other = true; add(i, dn(i) + ", celda " + (c + 1) + ": el audio no tiene transcripción. Escríbela: es obligatoria (sin ella, quien no oye el audio no sabrá qué se dice).", { audio: c }); }
+          if (e && e.kind === "audio" && !CS.media.has(e.media)) { if (bad < 0) { bad = i; } add(i, dn(i) + ", celda " + (c + 1) + ": el audio está vacío. Elige el audio o quita el elemento."); }
+          if (e && e.kind === "file" && !CS.media.has(e.media)) { if (bad < 0) { bad = i; } add(i, dn(i) + ", celda " + (c + 1) + ": el archivo para descargar está vacío. Elige el archivo o quita el elemento."); }
+          if (e && e.kind === "image" && !(e.asset && CS.assets.has(e.asset))) { if (bad < 0) { bad = i; } add(i, dn(i) + ", celda " + (c + 1) + ": la imagen está vacía. Elige una imagen o quita el elemento."); }
           if (e && (e.kind === "hotspots" || e.kind === "infographic" || e.kind === "steps")) {
             var ii = e.kind === "hotspots" ? CS.hotspotIssues(e) : e.kind === "steps" ? CS.stepsIssues(e) : CS.infoIssues(e);
-            if (ii.length) { if (bad < 0) { bad = i; } other = true; msgs.push(dn(i) + ", celda " + (c + 1) + " (" + CS.ELEMENT_NAMES[e.kind].toLowerCase() + "): " + ii.join(" ")); }
+            if (ii.length) { if (bad < 0) { bad = i; } other = true; add(i, dn(i) + ", celda " + (c + 1) + " (" + CS.ELEMENT_NAMES[e.kind].toLowerCase() + "): " + ii.join(" ")); }
           }
         });
       }
     });
-    Object.keys(emptyBr).forEach(function (k) { var e = emptyBr[k]; msgs[e.at] = e.n === 1 ? e.one + ": la diapositiva está vacía. Añade contenido (si no, el alumno no vería esta respuesta)." : e.lab + ": " + e.n + " diapositivas vacías. Añade contenido o quítalas (si no, el alumno no las vería)."; });
-    msgs = msgs.filter(function (m, k) { return msgs.indexOf(m) === k; });
+    Object.keys(emptyBr).forEach(function (k) { var e = emptyBr[k]; L[e.at].m = e.n === 1 ? e.one + ": la diapositiva está vacía. Añade contenido (si no, el alumno no vería esta respuesta)." : e.lab + ": " + e.n + " diapositivas vacías. Añade contenido o quítalas (si no, el alumno no las vería)."; });
+    if (exp && only == null) {
+      p.slides.forEach(function (s, i) {
+        if (s.hide === true || (bm && bm[i].role === "branch")) { return; }
+        var own = !!(s.bg && (s.bg.asset || s.bg.preset) && s.bg.mode !== "course");
+        var empty = s.type === "layout" ? !(s.cells || []).some(Boolean) && !own : s.type === "content" ? !CS.isImported(s) && !(s.elements || []).length && !own : false;
+        if (empty) { if (bad < 0 || i < bad) { bad = i; badSlot = null; badAudio = -1; } other = true; add(i, dn(i) + ": está vacía. Añade contenido o quítala.", { rest: "Está vacía" }); }
+      });
+    }
+    var seen = {}; L = L.filter(function (x) { if (seen[x.m]) { return false; } seen[x.m] = 1; return true; });
+    L.sort(function (a, b) { return a.i - b.i; });
+    msgs = L.map(function (x) { return x.m; });
+    if (col) {
+      col.items = L.map(function (x) {
+        var k = x.m.indexOf(": "), it = { slide: x.i, place: k > 0 ? x.m.slice(0, k) : "", rest: x.x && x.x.rest ? x.x.rest : k > 0 ? x.m.slice(k + 2) : x.m };
+        it.go = function () { E.focusSlot = x.x && x.x.slot ? x.x.slot : null; App.showView("edit", true); E.go(x.i); if (x.x && x.x.audio != null && CS.LayoutEditor) { CS.LayoutEditor.selectCell(x.x.audio); setTimeout(function () { var t = $("p-atr"); if (t) { t.focus(); } }, 0); }
+          else if (!(x.x && x.x.slot)) { setTimeout(function () { var a = document.activeElement; if ((!a || a === document.body || a === $("btn-export")) && E.focusThumb) { E.focusThumb(x.i); } }, 40); } };
+        return it;
+      });
+      var nq0 = only != null ? 0 : questionCount(p);
+      if (nq0 > 100) { col.items.push({ place: "", rest: "El curso tiene " + nq0 + " preguntas. El máximo es 100 (es el límite de datos que guarda un LMS con SCORM 1.2)." }); }
+      (only == null ? CS.Pretest.errors(p) : []).forEach(function (m) { col.items.push({ place: "", rest: m, go: function () { App.showView("edit", true); var z = CS.Pretest.zone(p); E.go(Math.max(0, z.a)); } }); });
+      if (only == null && CS.Quiz.on(p) && !CS.Quiz.count(p)) { col.items.push({ place: "", rest: "El curso se completa al aprobar el cuestionario final, pero no tiene preguntas. Añade al menos una o, en «Curso», elige «Al ver todas las diapositivas».", go: function () { App.showView("edit", true); E.go(CS.Quiz.zone(p).a); } }); }
+      return !col.items.length;
+    }
     var nq = only != null ? 0 : questionCount(p);
     if (nq > 100) {
       App.message("Demasiadas preguntas", "El curso tiene " + nq + " preguntas. El máximo es 100 (es el límite de datos que guarda un LMS con SCORM 1.2).", [{ label: "Entendido" }]);
@@ -1295,7 +1380,7 @@
     }
     if (bad >= 0) {
       var onlyQuestions = !other && msgs.every(function (m) { return !/enlace no tiene|imagen está vacía|vídeo está vacío|audio está vacío|archivo para descargar está vacío|audio no tiene transcripción/.test(m); });
-      App.message(onlyQuestions ? "Revisa las preguntas" : "Revisa el curso", [h("ul", null, msgs.map(function (m) { return h("li", { text: m }); }))],
+      App.message(onlyQuestions ? "Revisa las preguntas" : "Revisa el curso", [h("ul", null, msgs.map(function (m) { return h("li", { class: "notr", text: capFrases(window.CuriI18n && CuriI18n.t ? CuriI18n.t(m) : m) }); }))],
         (anyway ? [{ label: "Ver igualmente", ghost: true, on: anyway }] : []).concat([{ label: onlyQuestions ? (badSlot && /^opt/.test(badSlot) ? "Ir a la opción" : "Ir a la pregunta") : "Ir a la diapositiva", on: function () { E.focusSlot = badSlot; App.showView("edit", true); E.go(bad); if (badAudio >= 0 && CS.LayoutEditor) { CS.LayoutEditor.selectCell(badAudio); setTimeout(function () { var t = $("p-atr"); if (t) { t.focus(); } }, 0); } } }]));
       return false;
     }
@@ -1413,6 +1498,8 @@
         out.push(qi);
       } else if (s.type === "game") {
         out.push(CS.Juegos.forEngine(s, p, F));
+      } else if (s.type === "talk") {
+        out.push(CS.Conversa.forEngine(s, p, F));
       } else if (s.type === "decision") {
         out.push({ type: "decision", prompt: s.prompt.trim(), promptRt: trimRt(s.promptRt), options: s.options.map(function (o) { return { text: o.text.trim(), textRt: trimRt(o.textRt), correct: !!o.correct }; }) });
       } else if (s.type === "qintro") {
@@ -1757,11 +1844,11 @@
     if (sampleDone !== true && E.project && sampleGate(function () { exportScorm(force === true, true); })) { return Promise.resolve(false); }
     if (force !== true && a11yGate(function () { exportScorm(true, true); })) { return Promise.resolve(false); }
     if (CS.ExpIdiomas && E.project && CS.Idiomas && CS.Idiomas.multi(E.project)) {
-      return exclusive(async function () { E.finishEditing(); if (!validate()) { return false; } CS.ExpIdiomas.open(); return true; });
+      return exclusive(async function () { E.finishEditing(); if (!validate(null, null, true)) { return false; } CS.ExpIdiomas.open(); return true; });
     }
     return exclusive(async function () {
       E.finishEditing();
-      if (!validate()) { return; }
+      if (!validate(null, null, true)) { return; }
       var added = ensureResult();
       var p = shown(E.project);
       var inl = expStart("SCORM");
@@ -1803,6 +1890,55 @@
     });
   }
 
+  function isScormOnly(n) { return n === "imsmanifest.xml" || /^[^/]+\.xsd$/i.test(n); }
+  async function toWeb(zipBlob) {
+    var z = await window.JSZip.loadAsync(zipBlob);
+    var ix = z.file("index.html");
+    if (ix) { var ht = await ix.async("string"), lg = (/<html lang="([a-z]{2})/.exec(ht) || [])[1] || "es", LB = window.CurioseaScorm && CurioseaScorm.labels, lb = LB && (LB[lg] || LB.es), es = function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+      if (lb && lb.endWeb) { var ht2 = ht.replace(/(<h2 id="endtitle" tabindex="-1"><\/h2>\s*<p>)[^<]*(<\/p>)/, function (m0, a1, a2) { return a1 + es(lb.endWeb) + a2; }); if (ht2 !== ht) { z.file("index.html", ht2); } } }
+    Object.keys(z.files).forEach(function (n) { if (isScormOnly(n)) { z.remove(n); } });
+    z.forEach(function (n, f) { var c = f._data && f._data.compression; f.options.compression = c && c.magic === "\x00\x00" ? "STORE" : "DEFLATE"; });
+    return z.generateAsync({ type: "blob", mimeType: "application/zip", compression: "DEFLATE" });
+  }
+  App.toWeb = toWeb; App.isScormOnly = isScormOnly;
+  function webName(title, lang) { return CurioseaScorm.fileName(title) + (lang ? "_" + lang : "") + "_web.zip"; }
+  function exportWeb(force, sampleDone) {
+    if (sampleDone !== true && E.project && sampleGate(function () { exportWeb(force === true, true); })) { return Promise.resolve(false); }
+    if (force !== true && a11yGate(function () { exportWeb(true, true); })) { return Promise.resolve(false); }
+    if (CS.ExpIdiomas && E.project && CS.Idiomas && CS.Idiomas.multi(E.project)) {
+      return exclusive(async function () { E.finishEditing(); if (!validate(null, null, true)) { return false; } CS.ExpIdiomas.open("web"); return true; });
+    }
+    return exclusive(async function () {
+      E.finishEditing();
+      if (!validate(null, null, true)) { return; }
+      var added = ensureResult();
+      var p = shown(E.project);
+      var inl = expStart("WEB");
+      if (!inl) { App.message("Creando la web", "Preparando…", [], true); }
+      try {
+        if (CS.Banco) { CS.Banco.syncIcons(p); }
+        var slides = await engineSlides(p, 1600, false, App.progress);
+        App.progress(0.95, "Comprimiendo el paquete…");
+        var zip = await CurioseaScorm.buildPackage(CS.deepNoIso(engineOptions(p, slides, await themeFonts(p))));
+        var web = await toWeb(zip), name = webName(p.title);
+        if (inl && expStop) { var cx = new Error("cancelado"); cx.cancelado = true; throw cx; }
+        download(web, name);
+        CS.track("web_descargado", { paginas: slides.length });
+        var extra = [added ? "Como el curso tiene preguntas, se ha añadido una pantalla de resultado al final." : null,
+          "Descomprímelo y sube la carpeta entera a tu web: el curso empieza en index.html. Sin plataforma no se guardan la nota ni por dónde va cada alumno."];
+        if (inl) { expEnd(true, "WEB", name, web.size, extra); if (CS.Autosave) { CS.Autosave.afterExport(); } setTimeout(function () { if (CS.Nps) { CS.Nps.maybe("scorm"); } }, 300); return; }
+        expDone("WEB", name);
+        closeDialog(dlg);
+        App.message("Web lista", ["Se ha descargado " + CS.au(name) + " (" + CS.mb(web.size) + ")."].concat(extra), [{ label: "Entendido", on: function () { $("btn-export").focus(); } }]);
+      } catch (e) {
+        if (inl) { expEnd(false); if (e && e.cancelado) { E.announce("Exportación cancelada."); return; } }
+        closeDialog(dlg);
+        App.message("No se ha podido crear la web", friendlyError(e), [{ label: "Entendido" }]);
+      }
+    });
+  }
+  App.exportWeb = function (force, sampleDone) { return exportWeb(force === true, sampleDone === true); };
+
   function langReady(p, l) { return l === CS.cl(p.lang) || (CS.Idiomas.added(p).indexOf(l) >= 0 && CS.Idiomas.states(p, l).estado === "listo"); }
   async function buildLang(orig, lang, k, n) {
     var L = CS.Idiomas.localized(orig, lang);
@@ -1818,10 +1954,10 @@
       return { zip: zip, name: CS.Idiomas.scormName(L, orig.title), lang: lang };
     } finally { E.project = orig; }
   }
-  App.exportLangs = function (langs, all) {
+  App.exportLangs = function (langs, all, web) {
     return exclusive(async function () {
       E.finishEditing();
-      if (!validate()) { if (CS.ExpIdiomas) { CS.ExpIdiomas.close(); } return false; }
+      if (!validate(null, null, true)) { if (CS.ExpIdiomas) { CS.ExpIdiomas.close(); } return false; }
       ensureResult();
       var orig = E.project, list = (langs || []).filter(function (l, i, a) { return a.indexOf(l) === i && langReady(orig, l); });
       if (!list.length) { return false; }
@@ -1829,15 +1965,16 @@
       try {
         var out = [];
         for (var k = 0; k < list.length; k++) { out.push(await buildLang(orig, list[k], k, list.length)); }
+        if (web) { for (var w = 0; w < out.length; w++) { out[w].zip = await toWeb(out[w].zip); out[w].name = out[w].name.replace(/\.zip$/i, "") + "_web.zip"; } }
         var blob, name;
         if (all) {
           var zz = new window.JSZip();
           out.forEach(function (x) { zz.file(x.name, x.zip, { binary: true, compression: "STORE" }); });
           blob = await zz.generateAsync({ type: "blob", mimeType: "application/zip" });
-          name = CurioseaScorm.fileName(orig.title) + "_" + (CS.fileWord ? CS.fileWord("idiomas") : "idiomas") + ".zip";
+          name = CurioseaScorm.fileName(orig.title) + "_" + (CS.fileWord ? CS.fileWord("idiomas") : "idiomas") + (web ? "_web" : "") + ".zip";
         } else { blob = out[0].zip; name = out[0].name; }
         download(blob, name);
-        CS.track("scorm_descargado", { idiomas: out.length });
+        CS.track(web ? "web_descargado" : "scorm_descargado", { idiomas: out.length });
         closeDialog(dlg);
         return { name: name, n: out.length, size: blob.size, big: out.some(function (x) { return x.zip.size > 100 * 1048576; }) };
       } catch (e) {
@@ -2012,8 +2149,7 @@
   App.previewData = null;
   function paintPreviewButton() {
     $("pv-mode-l").textContent = ": " + { one: "esta diapositiva", all: "todo el curso", from: "desde esta diapositiva" }[pvMode];
-    var b = $("btn-preview"); b.setAttribute("aria-label", "Vista previa de " + PV_LABEL[pvMode] + PV_KEYS[pvMode]);
-    var tt = "Vista previa: ver " + PV_LABEL[pvMode] + " como el alumno" + PV_KEYS[pvMode]; if (b.hasAttribute("data-tip")) { b.setAttribute("data-tip", tt); } else { b.title = tt; }
+    var b = $("btn-preview"); b.setAttribute("aria-label", "Previsualizar"); b.setAttribute("data-tip", "Previsualizar"); b.removeAttribute("title"); b.setAttribute("aria-description", "Vista previa de " + PV_LABEL[pvMode] + PV_KEYS[pvMode]);
     b.setAttribute("aria-keyshortcuts", pvMode === "one" ? "Control+Shift+P" : pvMode === "all" ? "Control+Alt+P" : "");
     if (pvMode === "from") { b.removeAttribute("aria-keyshortcuts"); }
     document.querySelectorAll("#pvmenu [data-pv]").forEach(function (x) { x.classList.toggle("cur", x.dataset.pv === pvMode); });

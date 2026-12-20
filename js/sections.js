@@ -374,17 +374,21 @@
     E.focusThumb(E.cur);
   }
 
-  var pop = null, popReturn = null;
+  var pop = null, popReturn = null, popSel = null;
+  function anchorNow() { if (popReturn && document.contains(popReturn)) { return popReturn; } var n = popSel ? document.querySelector(popSel) : null; return n || popReturn; }
   function closeMenu(refocus) {
     if (!pop) { return; }
     pop.remove(); pop = null;
-    if (popReturn && popReturn.getAttribute("aria-haspopup")) { popReturn.setAttribute("aria-expanded", "false"); }
+    var back = anchorNow();
+    if (back && back.getAttribute("aria-haspopup")) { back.setAttribute("aria-expanded", "false"); }
     document.removeEventListener("pointerdown", outside, true);
-    if (refocus && popReturn && document.contains(popReturn)) { popReturn.focus(); }
+    if (refocus && back && document.contains(back)) { back.focus(); }
   }
   function outside(e) { if (pop && !pop.contains(e.target)) { closeMenu(false); } }
   CS.contextMenu = function (items, anchor, ev, label) {
     closeMenu(false);
+    var act = anchor.getAttribute("data-act"), bar = anchor.closest ? anchor.closest("[id]") : null;
+    popSel = act && bar ? "#" + bar.id + ' [data-act="' + act + '"]' : anchor.id ? "#" + anchor.id : null;
     popReturn = anchor;
     if (anchor.getAttribute("aria-haspopup")) { anchor.setAttribute("aria-expanded", "true"); }
     pop = h("div", { class: "menu-pop ctxmenu", role: "menu", "aria-label": label || "Opciones" });
@@ -452,6 +456,7 @@
   S.thumbMenu = function (i, anchor, ev) {
     var p = P(), s = p.slides[i], res = CS.Quiz.fixed(p, i), inBr = typeof s.br === "number";
     E.go(i);
+    if (!document.contains(anchor)) { var act0 = anchor.getAttribute("data-act"), nw = act0 ? document.querySelector('#dm-bar [data-act="' + act0 + '"]') : null; if (nw) { anchor = nw; } }
     var mv = CS.Mover && !CS.isDec(s) && !res ? CS.Mover : null;
     CS.contextMenu([
       mv ? { label: "Subir", key: "Alt + ↑", aria: "Alt+ArrowUp", disabled: !mv.canUp(i), on: function () { mv.step(i, -1, "thumb"); }, keepFocus: true } : null,

@@ -156,7 +156,7 @@
     var a = { textos: aj.textos, diseno: aj.diseno, publico: una(aj.publico, 300), objetivos: una(aj.objetivos, 600), duracion: una(aj.duracion, 60), idioma: NOMBRE_IDIOMA[lang][L], cod: L, codigo: inv.codigo, alfabeto: ab.indexOf("Ñ") >= 0 ? "A–Z + Ñ" : "A–Z" };
     o.push(TXT.instrucciones(lang, a), "", "---", "", D.datos, "");
     o.push(D.banco);
-    (cat && cat.fotos || []).forEach(function (f) { o.push("- `" + f.id + "` · " + una(CS.Banco.txt(f.n, lang), 90)); });
+    (cat && cat.fotos || []).filter(CS.Banco.enFotos).forEach(function (f) { o.push("- `" + f.id + "` · " + una(CS.Banco.txt(f.n, lang), 90) + (f.tr && f.tr[0] === f.id ? " · [conversacion]" : "")); });
     if (!(cat && cat.fotos && cat.fotos.length)) { o.push(D.sinimg); }
     o.push("", D.curso);
     inv.imagenes.forEach(function (x) { o.push("- `" + x.c + "` · " + (x.pagina ? D.pag + (x.alt ? ": " + una(x.alt, 160) : "") : una(x.alt, 160) || D.sinalt) + " (" + D.dpos + " " + C.num(p, x.si) + ")"); });
@@ -360,8 +360,9 @@
     return o;
   }
 
-  var TIPOS = { contenido: 1, tarjetas: 1, pasos: 1, infografia: 1, pregunta: 1, decision: 1, rosco: 1, concurso: 1, desliza: 1 };
-  var OTROS = { tarjeta: "tarjetas", content: "contenido", texto: "contenido", cards: "tarjetas", flashcards: "tarjetas", paso: "pasos", steps: "pasos", infographic: "infografia", question: "pregunta", test: "pregunta", swipe: "desliza", quiz: "pregunta", "rosco de palabras": "rosco" };
+  var TIPOS = { contenido: 1, tarjetas: 1, pasos: 1, infografia: 1, pregunta: 1, decision: 1, rosco: 1, concurso: 1, desliza: 1, conversacion: 1 };
+  var OTROS = { tarjeta: "tarjetas", content: "contenido", texto: "contenido", cards: "tarjetas", flashcards: "tarjetas", paso: "pasos", steps: "pasos", infographic: "infografia", question: "pregunta", test: "pregunta", swipe: "desliza", quiz: "pregunta", "rosco de palabras": "rosco", conversation: "conversacion", dialogo: "conversacion", conversa: "conversacion", dialogue: "conversacion" };
+  var FINES = { buena: "b", bien: "b", good: "b", bonne: "b", boa: "b", mejorable: "m", "could be better": "m", "a ameliorer": "m", "pode melhorar": "m", mala: "x", mal: "x", poor: "x", bad: "x", mauvaise: "x", ruim: "x", ma: "x" };
   var MODOS = { unica: "unica", multiple: "multiple", vf: "vf", huecos: "huecos", ordenar: "ordenar", relacionar: "relacionar", single: "unica", "una": "unica", "verdadero falso": "vf", "verdadero o falso": "vf", truefalse: "vf", hueco: "huecos", orden: "ordenar" };
   var ESTILOS = { "paneles horizontales": "hpanels", "paneles verticales": "vpanels", piramide: "pyramid", sectores: "sectors", "linea de tiempo": "timeline", puzle: "puzzle", puzzle: "puzzle", camino: "path" };
   var PORTADAS = { "imagen completa": "full", "imagen lateral": "side", tema: "theme", centrada: "center", banda: "band", tarjeta: "card" };
@@ -413,7 +414,7 @@
     var lang = CS.cl(inv.lang || "es"), st = { enlaces: 0, limpios: 0 }, hecho = {}, malas = [], gid = 0, quitadas = [], vistos = new Set(), avisadas = new Set(), viejas = 0, lim = { curso: {}, portada: null, secciones: [], pretest: null, test: null, sin_usar: [], dudas: [], diseno: false };
     var rm = vinculo || remapa(inv, obj.codigo); if (rm) { lim.remapa = rm.cambiados; }
     if (obj.codigo && obj.codigo !== inv.codigo && !rm) { lim.codigoOtro = true; } if (!obj.codigo) { lim.sinCodigo = true; }
-    var CODIGOS = /^(tipo|modo|disposicion|estilo|diseno|forma|dificultad|colores|letra|esquinas|fondo_curso|fondo|id|seccion|idioma|codigo|banco|buscar|correcta|lado|instruccion|instrucciones|lienzoo_crea|url|src|dudas|sin_usar|niveles|duracion|parte|ultima)$/;
+    var CODIGOS = /^(tipo|modo|disposicion|estilo|diseno|forma|dificultad|colores|letra|esquinas|fondo_curso|fondo|id|seccion|idioma|codigo|banco|buscar|correcta|lado|instruccion|instrucciones|lienzoo_crea|url|src|dudas|sin_usar|niveles|duracion|parte|ultima|foto|final)$/;
     function huella1(t) { return llano(t); }
     var marcados = inv.textos.filter(function (u) { return !igualTexto(limpiaTexto(u.texto, null, u.texto), u.texto); });
     function sinRecogerDe(raices) {
@@ -509,7 +510,7 @@
     function tipoDe(x) {
       var t = llano(x.tipo); t = has(TIPOS, t) ? t : has(OTROS, t) ? OTROS[t] : null; if (t) { return t; }
       if (has(MODOS, llano(x.tipo)) && !x.modo) { x.modo = x.tipo; return "pregunta"; }
-      t = arr(x.letras).length ? "rosco" : arr(x.lados).length ? "desliza" : x.niveles || (arr(x.preguntas).length && isObj(x.preguntas[0]) && x.preguntas[0].pregunta != null) ? "concurso"
+      t = arr(x.guion).length || arr(x.respuestas).length ? "conversacion" : arr(x.letras).length ? "rosco" : arr(x.lados).length ? "desliza" : x.niveles || (arr(x.preguntas).length && isObj(x.preguntas[0]) && x.preguntas[0].pregunta != null) ? "concurso"
         : arr(x.opciones).some(function (o) { return o && o.consecuencia; }) ? "decision" : x.modo || (x.enunciado != null && (x.opciones || x.correcta != null || x.parejas || x.elementos || x.bien)) ? "pregunta"
         : arr(x.tarjetas).length ? "tarjetas" : arr(x.pasos).length ? "pasos" : arr(x.elementos).length ? "infografia" : x.parrafos || x.lista || x.titulo || x.texto ? "contenido" : null;
       if (t) { ok("tipo"); } return t;
@@ -542,6 +543,13 @@
       } else if (t === "concurso") {
         o.preguntas = arr(x.preguntas).filter(isObj).slice(0, 30).map(function (c) { vistos.add(c); var ops = arr(c.opciones).map(function (z) { return T(isObj(z) && z.texto != null ? z.texto : z); }).filter(Boolean).slice(0, 4), k = correctaDe(c.correcta, ops.length, ops); if (k < 0) { k = arr(c.opciones).findIndex(function (z) { return isObj(z) && z.correcta === true; }); } return { d: { facil: 0, media: 1, dificil: 2 }[llano(c.dificultad)], q: T(c.pregunta != null ? c.pregunta : c.enunciado), o: ops, k: k, e: T(c.explicacion) }; });
         o.niveles = [5, 10, 15].indexOf(+x.niveles) >= 0 ? +x.niveles : null;
+      } else if (t === "conversacion") {
+        var lin = function (a) { return arr(a).filter(isObj).slice(0, 30).map(function (l) { return { w: una(textoDe(T(l.quien), inv), 60), t: T(l.texto) }; }).filter(function (l) { return textoDe(l.t, inv); }); };
+        o.imagen = img(x.foto != null ? x.foto : x.imagen); o.guion = lin(x.guion); o.pregunta = T(x.pregunta);
+        o.respuestas = arr(x.respuestas).filter(isObj).slice(0, 4).map(function (c) { vistos.add(c); return { texto: T(c.texto), guion: lin(c.contestan != null ? c.contestan : c.guion), v: FINES[llano(c.final)] || "", porque: T(c.porque) }; }).filter(function (c) { return textoDe(c.texto, inv); });
+        if (!o.respuestas.length) { o.v = FINES[llano(x.final)] || ""; o.porque = T(x.porque); }
+        var tr = o.imagen && o.imagen.banco && CS.Banco.trio(o.imagen.banco);
+        if (tr && o.respuestas.length) { o.fin = {}; [["b", 1], ["x", 2]].forEach(function (z) { var ph = CS.Banco.photo(tr[z[1]]); o.fin[z[0]] = { id: "g" + (++gid), banco: tr[z[1]], alt: CS.Banco.txt(ph.d, lang) }; }); }
       } else if (t === "desliza") {
         o.lados = arr(x.lados).map(function (z) { return una(textoDe(T(z), inv), 60); }).filter(Boolean).slice(0, 2);
         o.frases = arr(x.tarjetas).filter(isObj).slice(0, 40).map(function (c) { var l = llano(c.lado), i = typeof c.lado === "number" ? c.lado : o.lados.findIndex(function (z) { return llano(z) === l; }); return { t: T(c.texto), s: i === 0 || i === 1 ? i : -1 }; }).filter(function (c) { return c.t; });
@@ -674,13 +682,17 @@
       if (o.lados.length < 2) { a("lados"); } else if (sl) { a("desliza_lado", { n: sl }); } else if (o.frases.length > 1 && o.frases.every(function (c) { return c.s === o.frases[0].s; })) { a("un_lado"); }
       if (o.lados.some(function (t) { return t.length > 24; })) { a("lado_largo"); }
       if (o.frases.length < 4) { a("pocas", { min: 4 }); } else if (o.frases.length > 20) { a("sobran", { max: 20 }); }
+    } else if (o.tipo === "conversacion") {
+      if (o.respuestas.length === 1) { a("pocas", { min: 2 }); } else if (!o.respuestas.length && o.guion.length < 2) { a("pocas", { min: 2 }); }
+      if (o.respuestas.length > 1 && !o.pregunta) { a("sin_enunciado"); }
+      if (o.respuestas.length ? o.respuestas.some(function (c) { return !c.porque; }) : !o.porque) { a("sin_final"); }
     } else if (o.tipo === "decision") {
       if (!o.enunciado) { a("sin_enunciado"); }
       if (o.opciones.length < 2) { a("pocas", { min: 2 }); } else if (o.opciones.some(function (c) { return !c.cons.length; })) { a("sin_consecuencia"); }
     } else if (o.tipo === "tarjetas" && o.tarjetas.length < 1 || (o.tipo === "pasos" || o.tipo === "infografia") && o.items.length < 2) { a("pocas", { min: 2 }); }
   }
   function cadaImagen(lim, fn) {
-    C.piezas(lim).forEach(function (x) { (function ve(o) { if (o.imagen) { fn(o.imagen, x, o, "imagen"); } (o.tarjetas || []).forEach(function (c) { if (c.imagen) { fn(c.imagen, x, c, "imagen"); } }); (o.opciones || []).forEach(function (c) { (c.cons || []).forEach(ve); }); })(x.o); });
+    C.piezas(lim).forEach(function (x) { (function ve(o) { if (o.imagen) { fn(o.imagen, x, o, "imagen"); } if (o.fin) { ["b", "x"].forEach(function (k) { if (o.fin[k]) { fn(o.fin[k], x, o.fin, k); } }); } (o.tarjetas || []).forEach(function (c) { if (c.imagen) { fn(c.imagen, x, c, "imagen"); } }); (o.opciones || []).forEach(function (c) { (c.cons || []).forEach(ve); }); })(x.o); });
   }
   C.cadaImagen = cadaImagen;
   C.usaIA = function (k, aj, dec) { var d = dec && dec.textos && dec.textos[k]; return d ? d === "ia" : aj.textos === "mejorar" && !(dec && dec.prudente); };
@@ -751,7 +763,7 @@
     return out;
   }
   function firma(o, inv) { var h = hojas(o, inv); return o.tipo + "\u0001" + llano(h["/titulo"] || h["/enunciado"] || h["/preguntas/0/q"] || ""); }
-  var PERMITE = { sin_enunciado: /^\/(enunciado|titulo)/, sin_correcta: /^\/(opciones|correcta|modo)/, todas_correctas: /^\/(opciones|modo|enunciado)/, sin_explicacion: /^\/(bien|mal)/, huecos: /^\/(texto|forma)/, desliza_lado: /^\/(frases|lados)/, un_lado: /^\/(frases|lados)/, lado_largo: /^\/(frases|lados)/, sin_consecuencia: /^\/opciones\/\d+\/cons/, pareja: /^\/parejas/, lados: /^\/(lados|frases\/\d+\/s$)/ };
+  var PERMITE = { sin_enunciado: /^\/(enunciado|titulo)/, sin_correcta: /^\/(opciones|correcta|modo)/, todas_correctas: /^\/(opciones|modo|enunciado)/, sin_explicacion: /^\/(bien|mal)/, sin_final: /^\/(respuestas|final|porque)/, huecos: /^\/(texto|forma)/, desliza_lado: /^\/(frases|lados)/, un_lado: /^\/(frases|lados)/, lado_largo: /^\/(frases|lados)/, sin_consecuencia: /^\/opciones\/\d+\/cons/, pareja: /^\/parejas/, lados: /^\/(lados|frases\/\d+\/s$)/ };
   var LISTAS = /^\/(opciones|elementos|parejas|frases|letras|tarjetas|items|preguntas|parrafos)\//;
   C.comparar = function (antes, ahora, av, inv) {
     var out = [], A = C.piezas(antes), B = C.piezas(ahora), hay = Object.create(null), ks = [], idsA = antes.secciones.map(function (s) { return s.id; }), idsB = ahora.secciones.map(function (s) { return s.id; });
@@ -913,6 +925,12 @@
       if (t === "pasos") { return trozos(o.items, CS.STEPS_MAX).map(function (g) { var c = CS.newSteps(); c.eyebrow = ""; c.sub = ""; delete c.ej; pon(c, "title", o.titulo, 200); c.items = g.map(function (x) { var it = CS.newStepItem(); pon(it, "title", x.titulo, 120); pon(it, "body", x.texto, 600); return it; }); return maqueta("1", [c]); }); }
       if (t === "infografia") { return trozos(o.items, CS.INFO_MAX).map(function (g) { var c = CS.newInfographic(); delete c.ej; c.type = o.estilo; pon(c, "title", o.titulo, 200); c.items = g.map(function (x) { var it = CS.newInfoItem("chevron-next"); pon(it, "title", x.titulo, 200); pon(it, "body", x.texto, 600); return it; }); return maqueta("1", [c]); }); }
       if (t === "pregunta") { return [preg(o)]; }
+      if (t === "conversacion") {
+        var L = function (a) { return a.map(function (l) { return [l.w, ct(l.t, 600)]; }); }, ri = function (g) { var r = refImg(g); if (r) { delete r.fit; } return r; }, cut = function (g) { var ph = g && g.banco && CS.Banco.photo(g.banco); return !!(ph && ph.c.indexOf("conversaciones") >= 0); };
+        var sl = CS.Conversa.armar({ titulo: ct(o.titulo, 300), img: ri(o.imagen), cut: cut(o.imagen), guion: L(o.guion), pregunta: ct(o.pregunta, 300), v: o.v, y: o.porque ? ct(o.porque, 600) : "",
+          resp: o.respuestas.map(function (c) { var g = o.fin && (c.v === "b" ? o.fin.b : c.v ? o.fin.x : null); return { t: ct(c.texto, 300), guion: L(c.guion), v: c.v, y: ct(c.porque, 600), img: g ? ri(g) : null, cut: cut(g) }; }) }, lang);
+        return [sl];
+      }
       if (t === "decision") {
         var dc = CS.newCellElement("decision", lang); pon(dc, "prompt", o.enunciado, 1000); dc.options = o.opciones.map(function (c) { var y = { id: CS.uid("o"), text: "", correct: c.buena }; return pon(y, "text", c.texto, 300); });
         while (dc.options.length < 2) { dc.options.push(CS.Branches.newOpt()); }
@@ -1069,7 +1087,7 @@
   };
   C.propone = function (q, cat, n) {
     var raiz = function (w) { return w.length > 5 ? w.slice(0, 5) : w; }, pal = llano(q).split(" ").filter(function (w) { return w.length > 3; }).map(raiz); if (!pal.length) { return []; }
-    return (cat && cat.fotos || []).map(function (f) { var pt = 0, en = ["es", "en", "pt", "fr"].map(function (l) { return { a: llano(f.n[l]).split(" ").map(raiz), b: (llano(f.d[l]) + " " + llano(f.k && f.k[l])).split(" ").map(raiz) }; }); pal.forEach(function (w) { if (en.some(function (x) { return x.a.indexOf(w) >= 0; })) { pt += 2; } else if (en.some(function (x) { return x.b.indexOf(w) >= 0; })) { pt += 1; } }); return { f: f, pt: pt }; })
+    return (cat && cat.fotos || []).filter(CS.Banco.enFotos).map(function (f) { var pt = 0, en = ["es", "en", "pt", "fr"].map(function (l) { return { a: llano(f.n[l]).split(" ").map(raiz), b: (llano(f.d[l]) + " " + llano(f.k && f.k[l])).split(" ").map(raiz) }; }); pal.forEach(function (w) { if (en.some(function (x) { return x.a.indexOf(w) >= 0; })) { pt += 2; } else if (en.some(function (x) { return x.b.indexOf(w) >= 0; })) { pt += 1; } }); return { f: f, pt: pt }; })
       .filter(function (x) { return x.pt >= 2; }).sort(function (a, b) { return b.pt - a.pt; }).slice(0, n || 4).map(function (x) { return x.f; });
   };
 })();

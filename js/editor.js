@@ -38,6 +38,7 @@
     if (s.type === "itin") { return "Cuestionario inicial: Tu itinerario"; }
     if (s.type === "index") { return "Índice de secciones"; }
     if (s.type === "game") { return s.game === "concurso" ? "Juego · concurso por niveles" : s.game === "desliza" ? "Juego · desliza" : "Juego · rosco de palabras"; }
+    if (s.type === "talk") { return "Conversación"; }
     if (CS.isDec(s)) { var dq = CS.decOf(s).prompt; return "Decisión" + (dq ? ": " + CS.au(dq.slice(0, 80)) : ""); }
     if (s.type === "layout") { return "Diapositiva con maqueta (" + CS.layout(s.layout).name.toLowerCase() + ")"; }
     return "Diapositiva";
@@ -358,6 +359,7 @@
   }
   function renderSlide() {
     var s = slide();
+    if (CS.Conversa) { CS.Conversa.stop(); }
     finishEditing();
     var content = isCanvasSlide(s);
     stage.hidden = !content;
@@ -654,6 +656,7 @@
     else if (kind === "result") { s = CS.newResult(); }
     else if (kind === "index") { s = CS.newIndex(); }
     else if (kind === "game") { s = pre && CS.Juegos && CS.Juegos.is(pre) ? pre : CS.Juegos.make("rosco", E.project.lang); }
+    else if (kind === "talk") { s = pre && CS.Conversa.is(pre) ? pre : CS.Conversa.make(E.project.lang); }
     else { s = pre && pre.type === "question" ? pre : CS.newQuestion(kind, E.project.lang); }
     var at = kind === "result" ? E.project.slides.length : E.cur + 1;
     if (kind !== "result" && CS.Branches) {
@@ -673,8 +676,8 @@
     renderThumbs(); renderSlide();
     var nli = thumbsEl.children[at]; if (nli && nli.scrollIntoView) { try { nli.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) { nli.scrollIntoView(false); } }
     announce(typeLabel(s) + (s.br != null ? " añadida a la respuesta " + CS.Branches.letter(s.br) + (s.type === "question" ? " como pregunta de repaso (dentro de una respuesta no cuentan para la nota)" : "") + "." : " añadida en la posición " + (at + 1) + "."));
-    var first = s.type === "content" ? $("add-text") : s.type === "layout" ? document.querySelector('#toolbar .ctx-lay[aria-pressed="true"]') : qeditor.querySelector("textarea, input, select");
-    if (first) { first.focus(); }
+    var first = s.type === "talk" ? qeditor.querySelector("textarea") : s.type === "content" ? $("add-text") : s.type === "layout" ? document.querySelector('#toolbar .ctx-lay[aria-pressed="true"]') : qeditor.querySelector("textarea, input, select");
+    if (first) { if (s.type === "talk") { first.focus({ preventScroll: true }); } else { first.focus(); } }
   };
   function duplicateSlide() {
     if (CS.Quiz.fixed(E.project, E.cur)) { return; }
@@ -683,6 +686,7 @@
     CS.History.commit();
     var c = JSON.parse(JSON.stringify(slide()));
     var idMap = CS.Idiomas.renewIds(c); CS.Idiomas.copyLayer(E.project, slide().id, c.id, idMap);
+    if (c.type === "talk" && CS.Conversa) { CS.Conversa.remap(c, idMap); }
     E.project.slides.splice(E.cur + 1, 0, c);
     E.cur++; resultLast(); E.cur = E.project.slides.indexOf(E.project.slides.filter(function (x) { return x.id === c.id; })[0]); E.dirty = true; CS.History.commit(); renderThumbs(); renderSlide();
     announce("Diapositiva duplicada.");
@@ -693,7 +697,7 @@
     if (CS.Quiz.guardDelete(idx)) { return; }
     if (CS.Branches && CS.Branches.del(idx)) { return; }
     var wasLead = CS.Pretest && CS.Pretest.isLead(E.project, idx);
-    CS.App.confirm("¿Eliminar la diapositiva " + (idx + 1) + "?", (wasLead ? CS.Pretest.LEAD_DEL + " " : "") + "Puedes recuperarla con Deshacer (Ctrl+Z).", "Eliminar", function () {
+    CS.App.confirm("¿Eliminar la diapositiva " + (CS.Branches ? CS.Branches.num(E.project, idx) : String(idx + 1)) + "?", (wasLead ? CS.Pretest.LEAD_DEL + " " : "") + "Puedes recuperarla con Deshacer (Ctrl+Z).", "Eliminar", function () {
       CS.History.commit();
       E.project.slides.splice(idx, 1);
       E.cur = Math.min(idx, E.project.slides.length - 1); E.sel = null; E.dirty = true; CS.History.commit();
@@ -867,6 +871,7 @@
     if (s.type === "qintro" || s.type === "ptintro" || s.type === "itin") { propsBody.appendChild(CS.Quiz.propsFor(s)); return; }
     if (s.type === "index") { propsBody.appendChild(indexProps(s)); return; }
     if (s.type === "game") { CS.Juegos.props(propsBody, s, gameCtx()); return; }
+    if (s.type === "talk") { CS.Conversa.props(propsBody, s, gameCtx()); return; }
     if (s.type === "cover") { propsBody.appendChild(section("Portada", [E.nameField(s, "p-name"), h("p", { class: "hint", text: "Va siempre la primera. El diseño, los textos y la imagen se cambian en la diapositiva; la duración, en «Curso» › General." })])); return; }
     if (s.type !== "content") {
       var q = s.type === "question", on = CS.Quiz.on(E.project), inq = q && CS.Quiz.inQuiz(E.project, E.cur);
@@ -1178,6 +1183,8 @@
     qeditor.innerHTML = "";
     var card = h("div", { class: "qcard" });
     qeditor.appendChild(card);
+    qeditor.classList.toggle("tka-q", s.type === "talk");
+    if (s.type === "talk") { CS.Conversa.editor(card, s, gameCtx()); return; }
     if (s.type === "decision") { CS.Branches.renderEditor(card, s); return; }
     if (s.type === "game") { CS.Juegos.editor(card, s, gameCtx()); return; }
     if (s.type === "qintro") { CS.Quiz.renderIntroEditor(card, s); return; }

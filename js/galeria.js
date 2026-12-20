@@ -195,6 +195,7 @@
     } },
     { id: "casos", es: "Casos y decisiones", en: "Cases and decisions", list: function () { return [
       d("decision-blanco", "Decisión en blanco (cada opción lleva a su respuesta)", "Blank decision (each option leads to its answer)", function () { return { kind: "decision" }; }),
+      dk(d("conversacion", "Conversación", "Conversation", function () { return { talk: 1 }; }, "Dos personas hablan en una foto y el alumno elige qué decir.", "Two people talk in a photo and the learner chooses what to say."), "conversacion dialogo bocadillo personaje cliente escenario ramificado decision branching dialogue speech bubble scenario", "diálogo · bocadillos · decisión"),
       d("que-harias", "¿Qué harías tú?", "What would you do?", function (ph) {
         var s = lay("2v-50", [["decision", { q: T("¿Qué harías tú?"), s: T("Describe la situación en una frase. Elige y mira qué pasa."), a: [T("Primera opción"), T("Segunda opción")] }], ["image", { v: "b" }]], ph);
         var br = ["A", "B"].map(function (x) { return lay("2v-50", [["text", { kk: T("Opción ") + x, t: T("Qué pasa si eliges esta opción"), p: L() }], ["image", { v: x === "A" ? "c" : "d" }]], ph); });
@@ -255,6 +256,7 @@
     var out = [];
     (p.slides || []).forEach(function (s, i) {
       if (CS.Juegos && CS.Juegos.isSample(s)) { out.push({ slide: i, t: true, f: false, e: false, m: false }); return; }
+      if (CS.Conversa && CS.Conversa.isSample(s)) { out.push({ slide: i, t: true, f: false, e: false, m: false }); return; }
       if (CS.Ex && CS.Ex.isSample(s)) { out.push({ slide: i, t: true, f: false, e: false, m: false }); return; }
       if (s.type === "content" && (s.elements || []).some(function (e) { return e && starter(e.text); })) { out.push({ slide: i, t: true, f: false, e: false, m: false }); return; }
       if (s.type !== "layout") { return; }
@@ -290,7 +292,7 @@
     var p = P(), ready = Promise.all([photos(), CS.loadThemeFonts(p.theme)]);
     queue = queue.then(function () { return ready; }).then(function (r) {
       if (!alive()) { return; }
-      var ph = r[0], made = it.x.make(ph), s = made.slide || (made.dec && made.dec.slide) || (made.game && CS.Juegos ? CS.Juegos.make(made.game, p.lang) : null) || sampleOf(made.kind), empty = it.empty || !!made.kind;
+      var ph = r[0], made = it.x.make(ph), s = made.slide || (made.dec && made.dec.slide) || (made.game && CS.Juegos ? CS.Juegos.make(made.game, p.lang) : null) || (made.talk ? CS.Conversa.make(p.lang, true, made.ph) : null) || sampleOf(made.kind), empty = it.empty || !!made.kind;
       var key = CS.uid("galeria-");
       return CS.ensureImages(s, key).then(function () {
         try {
@@ -322,6 +324,7 @@
         ed.announce("Juego «" + CS.Juegos.NAMES[made.game] + "» añadido en una diapositiva nueva.");
         return;
       }
+      if (made.talk) { CS.Conversa.nueva(document.activeElement); return; }
       if (made.dec) { CS.Branches.addDecision(made.dec); return; }
       ed.addSlide("layout", made.slide);
     });

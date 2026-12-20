@@ -856,3 +856,12 @@ html.noche .anim-pill:has(input:checked){background:#2A3311}
 #editor .endv-go.endq-ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
 #editor .pz-note{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:#F4F1EA;color:#3F3E39;font-size:14px}
 @media (forced-colors:active){#editor .pz-note,#editor .endq-ico{border:1px solid CanvasText}}
+
+#editor .ed-top #btn-save.edtip{width:40px;min-width:40px;height:40px;padding:0;justify-content:center;border:0;border-radius:10px;background:transparent;color:var(--lz-ink)}
+#editor .ed-top #btn-save.edtip:hover{background:var(--lz-surface);text-decoration:none}
+#editor .ed-top #btn-save.edtip > svg{display:block}
+#editor .ed-top #btn-save.edtip .tl{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#editor .ed-top :is(#btn-save,#btn-preview)[data-tip]{position:relative}
+#editor .ed-top :is(#btn-save,#btn-preview)[data-tip]:is(:hover,:focus-visible)::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--lz-ink);color:var(--lz-paper);font-weight:600;font-size:.8125rem;line-height:1.3;font-family:var(--sans);padding:5px 9px;border-radius:6px;white-space:nowrap;pointer-events:none;z-index:80}
+@media (max-width:389.98px){#editor .ed-top #btn-save.edtip{width:34px;min-width:34px;height:36px}}
+@media (forced-colors:active){#editor .ed-top :is(#btn-save,#btn-preview)[data-tip]:is(:hover,:focus-visible)::after{border:1px solid CanvasText;background:Canvas;color:CanvasText}}

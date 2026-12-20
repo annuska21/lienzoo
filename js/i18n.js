@@ -199,6 +199,7 @@
   }
 
   I.t = function (s) { return LANG === "es" ? s : tr(s); };
+  I.tc = function (ctx, s) { if (LANG === "es" || !D) { return s; } var c = D.ctx && Object.prototype.hasOwnProperty.call(D.ctx, ctx) ? D.ctx[ctx] : null; return c && Object.prototype.hasOwnProperty.call(c, s) ? c[s] : tr(s); };
   I.tr = tr;
 
   var ATTRS = ["aria-label", "title", "placeholder", "alt", "aria-description", "aria-roledescription", "aria-valuetext", "label", "data-s", "data-tip", "data-ph", "data-label", "data-empty"];

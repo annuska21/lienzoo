@@ -12,7 +12,7 @@
   function paintOpts() { dEx.querySelectorAll(".exp-opt").forEach(function (l) { l.classList.toggle("sel", l.querySelector("input").checked); }); }
   App.openExport = function () {
     if (dEx.open) { var ps = dEx.getAttribute("data-paso"); if (ps === "listo" && App.expPaso) { App.expPaso("elegir"); ps = "elegir"; } if (ps === "elegir" && App.fillExport) { App.fillExport(); } return; }
-    var k = lsGet(LS_EXP) === "pdf" ? "pdf" : "scorm";
+    var k0 = lsGet(LS_EXP), k = k0 === "pdf" || k0 === "web" ? k0 : "scorm";
     $("exp-opt-" + k).checked = true; paintOpts();
     if (App.expPaso) { App.expPaso("elegir"); }
     if (App.fillExport) { App.fillExport(); }
@@ -22,8 +22,14 @@
   };
   X.expCancel = function () { $("exp-cancel").textContent = "Cancelar"; };
   btnEx.addEventListener("click", function () { App.openExport(); });
-  dEx.addEventListener("change", function (e) { if (e.target.name === "exp-kind") { lsSet(LS_EXP, expKind() === "pdf" ? "pdf" : null); paintOpts(); if (App.expAvisos) { App.expAvisos(); } } });
-  $("exp-go").addEventListener("click", function () { lsSet(LS_EXP, expKind() === "pdf" ? "pdf" : null); if (expKind() === "pdf") { App.exportPdf(true, true, true); } else { App.exportScorm(true, true); } });
+  function lsKind() { var k = expKind(); return k === "pdf" || k === "web" ? k : null; }
+  dEx.addEventListener("change", function (e) { if (e.target.name === "exp-kind") { lsSet(LS_EXP, lsKind()); paintOpts(); if (App.expAvisos) { App.expAvisos(); } } });
+  $("exp-go").addEventListener("click", function () {
+    lsSet(LS_EXP, lsKind());
+    if (App.expHasFix && App.expHasFix()) { App.expFirstFix(); return; }
+    var k = expKind();
+    if (k === "pdf") { App.exportPdf(true, true, true); } else if (k === "web") { App.exportWeb(true, true); } else { App.exportScorm(true, true); }
+  });
   $("exp-x").addEventListener("click", function () { if (dEx.getAttribute("data-paso") === "preparando") { App.expStopNow(); return; } dEx.close(); });
   $("exp-cancel").addEventListener("click", function () { dEx.close(); });
   $("exp-stop").addEventListener("click", function () { App.expStopNow(); });
