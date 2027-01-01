@@ -139,7 +139,7 @@
         if (otro || lista.some(function (e) { return solapa(T.box(e), T.box(x.ref)); })) { no.push(x.id); }
       });
       var ids = {}; fuera.forEach(function (e) { ids[e.id] = 1; });
-      s.elements = s.elements.filter(function (e) { return !ids[e.id]; });
+      var quita = function () { s.elements = s.elements.filter(function (e) { return !ids[e.id]; }); }; if (CS.Capas) { CS.Capas.sinMover(s, quita); } else { quita(); }
       if (no.length) { s.tno = no; }
       s.elements.forEach(function (e) { if (e.kind !== "image" || ids[e.id]) { return; } var o = r.s.elements.filter(function (y) { return y.id === e.id; })[0]; if (o && puestos.some(function (x) { return r.k.get(o) === x.k; })) { e.dec = true; } });
       if (r.decor.some(function (e) { return ids[e.id]; })) {

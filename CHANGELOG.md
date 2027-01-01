@@ -2,6 +2,36 @@
 
 Every version released on <https://lienzoo.app>, newest first. Lienzoo follows [semantic versioning](https://semver.org/): 1.x.0 brings new features, 1.x.y brings fixes.
 
+## [1.5.0] · 2027-01-01
+
+### Added
+- Free canvas: texts and images come in one after another, in the order you choose, or along with the voice.
+- Three new entrances: down, from the left and from the right.
+- When importing a PowerPoint with "Edit the texts", entrance animations are kept, without clicks.
+- Conversations and stories start with a big button, learners move on with "Next line", and you can lock "Next" until they reach the end.
+
+### Changed
+- On slides with a layout, the first block now also comes in with the animation you have chosen.
+
+## [1.4.0] · 2026-12-30
+
+### Added
+- Add stories made with Lienzoo Stories to your course: when learners reach an ending, the slide counts as viewed.
+
+## [1.3.9] · 2026-12-25
+
+### Added
+- Video inside conversations: each scene can be a photo with speech bubbles or a video.
+- Conversations: say whether an ending is good, could be better or didn't go well.
+- Choose how many attempts each practice question allows.
+- The preview shows the course on a computer, tablet or phone, in portrait or landscape.
+
+## [1.3.8] · 2026-12-21
+
+### Added
+- Talking avatars: Clara, a drawn presenter, in conversations or on a slide.
+- Narration on slides, with the browser's voice or your own audio.
+
 ## [1.3.7] · 2026-12-20
 
 ### Added

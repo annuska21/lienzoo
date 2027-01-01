@@ -24,6 +24,18 @@
     return out;
   }
 
+  function encaja(text, w, h) {
+    var src = String(text || "").split("\n").map(function (l) { return l.trim(); }).filter(Boolean), s = 10, out;
+    for (;;) {
+      var max = Math.max(20, Math.floor(w / (s * 0.56))); out = [];
+      src.forEach(function (l) {
+        while (l.length > max) { var c = l.lastIndexOf(" ", max); if (c < max / 2) { c = max; } out.push(l.slice(0, c)); l = l.slice(c).trim(); }
+        if (l) { out.push(l); }
+      });
+      if (out.length * s * 1.2 <= h || s <= 1) { return { l: out, s: s }; } s = Math.max(1, s - 0.5);
+    }
+  }
+
   function pdfUri(u) {
     if (!/^https?:\/\//i.test(u || "") || u.length > 2000) { return null; }
     var a;
@@ -61,10 +73,10 @@
         push("\nendstream");
       });
       var stream = "q " + pageW.toFixed(2) + " 0 0 " + pageH.toFixed(2) + " 0 0 cm /Im0 Do Q\n";
-      var lines = String(p.text || "").split("\n").map(function (l) { return l.trim(); }).filter(Boolean).slice(0, 80);
+      var tx = encaja(p.text, pageW - 40, pageH - 34), lines = tx.l;
       if (lines.length) {
-        stream += "BT 3 Tr /F1 10 Tf 12 TL " + 20 + " " + (pageH - 24).toFixed(2) + " Td\n";
-        lines.forEach(function (l) { stream += "(" + winAnsi(l.slice(0, 300)) + ") Tj T*\n"; });
+        stream += "BT 3 Tr /F1 " + tx.s + " Tf " + (tx.s * 1.2).toFixed(2) + " TL " + 20 + " " + (pageH - 24).toFixed(2) + " Td\n";
+        lines.forEach(function (l) { stream += "(" + winAnsi(l) + ") Tj T*\n"; });
         stream += "ET\n";
       }
       var sb = enc.encode(stream);

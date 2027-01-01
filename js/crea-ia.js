@@ -366,7 +366,7 @@
   var MODOS = { unica: "unica", multiple: "multiple", vf: "vf", huecos: "huecos", ordenar: "ordenar", relacionar: "relacionar", single: "unica", "una": "unica", "verdadero falso": "vf", "verdadero o falso": "vf", truefalse: "vf", hueco: "huecos", orden: "ordenar" };
   var ESTILOS = { "paneles horizontales": "hpanels", "paneles verticales": "vpanels", piramide: "pyramid", sectores: "sectors", "linea de tiempo": "timeline", puzle: "puzzle", puzzle: "puzzle", camino: "path" };
   var PORTADAS = { "imagen completa": "full", "imagen lateral": "side", tema: "theme", centrada: "center", banda: "band", tarjeta: "card" };
-  var DISPOS = { texto: "texto", "imagen izquierda": "izq", "imagen derecha": "der", "imagen arriba": "arr" };
+  var DISPOS = { texto: "texto", "imagen izquierda": "izq", "imagen derecha": "der", "imagen arriba": "arr", columnas: "col" };
   C.IDENT = { contenido: 1, tarjetas: 1, pasos: 1, infografia: 1, portada: 1 };
   var MAX_TEXTO = 20000, MAX_LISTA = 200;
   function quitaPares(t, abre, cierra) { var o = "", i = 0, m; abre.lastIndex = 0; while ((m = abre.exec(t))) { var c = cierra(m); c.lastIndex = m.index + m[0].length; var f = c.exec(t); if (!f) { break; } o += t.slice(i, m.index); i = abre.lastIndex = f.index + f[0].length; } return o + t.slice(i); }
@@ -909,6 +909,13 @@
         if (gr.length > 1) { return gr.reduce(function (a, y, i) { return a.concat(diapositivas(Object.assign({}, o, { titulo: i ? "" : o.titulo, parrafos: y.p, lista: y.l, imagen: i ? null : o.imagen }))); }, []); }
         var ill = !mant && o.fondo && !o.imagen ? CS.fondoIll(o.fondo) : null, pal = o.parrafos.concat(o.lista, [o.titulo]).map(function (v) { return t0(v).t; }).join(" ").split(/\s+/).length;
         if (ill && pal > 45) { ill = null; }
+        if (o.dispo === "col" && !o.imagen && o.titulo && o.lista.length >= 2 && o.lista.length <= 12 && o.parrafos.length <= 1) {
+          var nc = o.lista.length > 6 ? 3 : 2, cs2 = trozos(o.lista, Math.ceil(o.lista.length / nc)), np = o.parrafos.length ? t0(o.parrafos[0]).t.length : 0, cuanto = np + o.lista.map(function (v) { return t0(v).t.length; }).reduce(function (a, b) { return a + b; }, 0);
+          if (cs2.length === nc && np <= 600 && cuanto <= 1400) {
+            var pid = !np ? "" : np <= 160 ? "14" : np <= 320 ? "22" : "30", lid = (pid ? (nc + 2) + "-tf" + pid : (nc === 2 ? "3-tf" : "")) || "";
+            if (lid) { return [maqueta(lid, [texto(o.titulo, [], [], { s: "m" })].concat(pid ? [texto("", o.parrafos, [], { s: "s" })] : [], cs2.map(function (g) { return texto("", [], g, { s: "s" }); })))]; }
+          }
+        }
         if (!o.imagen) { var s1 = maqueta("1", [texto(o.titulo, o.parrafos, o.lista)]); if (ill) { s1.bg = { mode: "own", color: null, asset: null, preset: ill.id }; s1.mg = CS.illMg(ill, W, H); } return [s1]; }
         if (!o.titulo && !o.parrafos.length && !o.lista.length) { return [maqueta("1", [celdaImg(o.imagen)])]; }
         var tx = texto(o.titulo, o.parrafos, o.lista, { img: 1 });

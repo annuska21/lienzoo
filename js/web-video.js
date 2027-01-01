@@ -20,20 +20,40 @@
     if (!dlg || !v || !btn) { return; }
     if (typeof dlg.showModal !== "function") { btn.hidden = true; return; }
     var card = $("vt"), opener = null, cardState = "wait";
+    var cc = $("vd-cc");
+    function pageTrack() { var pl = pageLang(), tt = v.textTracks || []; for (var i = 0; i < tt.length; i++) { if (tt[i].language === pl) { return tt[i]; } } return null; }
+    function ccOn() { var tt = v.textTracks || []; for (var i = 0; i < tt.length; i++) { if (tt[i].mode === "showing") { return true; } } return false; }
+    function syncCc() { if (cc) { cc.setAttribute("aria-pressed", ccOn() ? "true" : "false"); } }
+    if (cc) {
+      cc.addEventListener("click", function () {
+        var on = ccOn(), tt = v.textTracks || [], t = pageTrack();
+        if (on) { for (var i = 0; i < tt.length; i++) { if (tt[i].mode === "showing") { tt[i].mode = "disabled"; } } }
+        else if (t) { t.mode = "showing"; }
+        syncCc();
+      });
+      if (v.textTracks && v.textTracks.addEventListener) { v.textTracks.addEventListener("change", syncCc); }
+    }
 
     function load() {
       if (v.getAttribute("src")) { return; }
-      var src = v.getAttribute("data-src") || "", vl = v.getAttribute("data-lang") || "es", pl = pageLang(), base = src.replace(/\.mp4$/, "");
-      if (!/^video\/[a-z0-9-]+\.mp4$/.test(src)) { return; }
+      var src = v.getAttribute("data-src") || "", vl = v.getAttribute("data-lang") || "es", pl = pageLang();
+      var m = /^(video\/[a-z0-9-]+)\.mp4(\?v=[0-9a-z.-]+)?$/.exec(src);
+      if (!m) { return; }
+      var base = m[1], q = m[2] || "", subs = (v.getAttribute("data-subs") || vl).split(/\s+/);
       var po = v.getAttribute("data-poster"); if (po) { v.poster = po; }
+      if (subs.indexOf(pl) >= 0) { subs = [pl]; }
       LANGS.forEach(function (l) {
+        if (subs.indexOf(l) < 0) { return; }
         var t = d.createElement("track");
-        t.kind = "subtitles"; t.src = base + "." + l + ".vtt"; t.srclang = l; t.label = NAMES[l];
-        if (l === pl && pl !== vl) { t.default = true; }
+        t.kind = "subtitles"; t.src = base + "." + l + ".vtt" + q; t.srclang = l; t.label = NAMES[l];
         v.appendChild(t);
+        if (l === pl) { t.default = true; try { t.track.mode = "showing"; } catch (e) {  } }
       });
       v.src = src;
-      LANGS.forEach(function (l) { var n = $("vd-lang-" + l); if (n) { n.hidden = !(l === vl && pl !== vl); } });
+      var desc = ["vd-note"];
+      LANGS.forEach(function (l) { var n = $("vd-lang-" + l); if (n) { n.hidden = !(l === vl && pl !== vl); if (!n.hidden) { desc.push(n.id); } } });
+      v.setAttribute("aria-describedby", desc.join(" "));
+      if (cc && subs.indexOf(pl) >= 0) { cc.hidden = false; syncCc(); }
     }
     function open(modo) {
       hideCard(true);

@@ -22,7 +22,7 @@
   function svg(w, hh) { var s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 " + w + " " + hh); s.setAttribute("aria-hidden", "true"); s.setAttribute("focusable", "false"); return s; }
   function layoutIcon(id, hl) {
     var l = CS.layout(id), s = svg(48, 27), g = 1.6;
-    l.cells.forEach(function (c, i) {
+    (l.icon || l.cells).forEach(function (c, i) {
       var r = document.createElementNS(NS, "rect");
       r.setAttribute("x", (c[0] * 48 + g / 2).toFixed(2)); r.setAttribute("y", (c[1] * 27 + g / 2).toFixed(2));
       r.setAttribute("width", Math.max(1, c[2] * 48 - g).toFixed(2)); r.setAttribute("height", Math.max(1, c[3] * 27 - g).toFixed(2));
@@ -183,7 +183,7 @@
         h("span", { class: "cnum", text: String(i + 1) }), layoutIcon(s.layout, i),
         el ? kindIcon(el.kind) : h("span", { class: "plus", "aria-hidden": "true", text: "+" }),
         h("span", { class: "clab", text: el ? CS.cellElementLabel(el) : "Nuevo elemento" }),
-        el && ((CS.isRequiredKind(el) && E.project.nav === "seq") || CS.mustCompleteAll(el)) ? h("span", { class: "req", title: "Obligatorio en la navegación secuencial", text: "Obligatorio" }) : null
+        el && ((CS.isRequiredKind(el) && E.project.nav === "seq") || (CS.mustCompleteAll(el) && (el.kind !== "steps" || E.project.nav === "seq"))) ? h("span", { class: "req", title: "Obligatorio en la navegación secuencial", text: "Obligatorio" }) : null
       ]);
       b.addEventListener("click", function () { if (el) { LE.selectCell(i); var f = $("props-body").querySelector("input, textarea, select, button.pback"); if (f) { f.focus(); } } else { LE.openCatalog(i); } });
       list.appendChild(h("li", null, [b]));
@@ -383,7 +383,7 @@
         list.appendChild(h("li", null, [h("button", { type: "button", class: "ip-cell fondo-cell", "data-fondo": f.id, "aria-pressed": String(f.id === cur),
           onclick: function () { fdlg.close(); onPick(f.id); } }, [im, h("span", { text: f.name })])]));
       });
-      fdlg.appendChild(h("h3", { id: "fondos-g-" + g[0] }, [g[1], g[0] === "ilustrados" ? h("span", { class: "nuevo", text: "Nuevo" }) : null]));
+      fdlg.appendChild(h("h3", { id: "fondos-g-" + g[0] }, [g[1]]));
       fdlg.appendChild(list);
     });
     fdlg.appendChild(h("div", { class: "pactions" }, [h("button", { type: "button", class: "btn ghost sm", text: "Cancelar", onclick: function () { fdlg.close(); } })]));
@@ -437,17 +437,22 @@
     function go() { CS.History.step(apply); }
     function apply() {
       s.layout = CS.layout(id).id; s.cells = res.cells;
+      if (CS.layout(id).tf) { var th0 = E.project.theme; if (s.mg && !CS.bgOf(s, th0).ill) { delete s.mg; } if (CS.slideMargin(s, th0) < 12) { s.margin = CS.DEFAULT_THEME.margin; } }
+      var avm = CS.Narracion ? CS.Narracion.afterLayout(s) : "";
       if (res.dropped.some(function (e) { return e.kind === "decision"; }) && CS.Branches) { CS.Branches.norm(E.project); E.cur = E.project.slides.indexOf(s); E.renderThumbs(); }
       remember(s.layout);
+      if (E.onSlide && !E.tplOn) { E.onSlide(); }
       if (E.sel && cellIndexOf(E.sel) < 0) { E.sel = null; }
       E.touch(); E.redraw(); E.renderOverlayOnly(); E.renderProps();
-      E.announce("Maqueta cambiada: " + CS.layout(id).name + "." + (res.kept ? (res.kept === 1 ? " Se conserva 1 elemento." : " Se conservan " + res.kept + " elementos.") : ""));
+      E.announce("Maqueta cambiada: " + CS.layout(id).name + "." + (res.kept ? (res.kept === 1 ? " Se conserva 1 elemento." : " Se conservan " + res.kept + " elementos.") : "") + avm);
       var b = document.querySelector('#props-body [data-layout="' + s.layout + '"]'); if (b) { b.focus(); }
     }
+    var avq = CS.Narracion ? CS.Narracion.beforeLayout(s, id, res) : "";
     if (res.dropped.length) {
       CS.App.confirm("¿Cambiar de maqueta?", (res.dropped.length === 1 ? "La nueva maqueta tiene menos celdas: se eliminará 1 elemento: " : "La nueva maqueta tiene menos celdas: se eliminarán " + res.dropped.length + " elementos: ") +
-        res.dropped.map(function (e) { return CS.cellElementLabel(e); }).join("; ") + ". Puedes deshacerlo con Ctrl+Z.", "Cambiar y eliminar", go);
-    } else { go(); }
+        res.dropped.map(function (e) { return CS.cellElementLabel(e); }).join("; ") + "." + (avq ? " " + avq : "") + " Puedes deshacerlo con Ctrl+Z.", "Cambiar y eliminar", go);
+    } else if (avq) { CS.App.confirm("¿Cambiar de maqueta?", avq + " Puedes deshacerlo con Ctrl+Z.", "Cambiar de maqueta", go); }
+    else { go(); }
   };
 
   var CATALOG = [
@@ -803,6 +808,7 @@
       onclick: function () { q.options.push({ id: CS.uid("o"), text: "", correct: false }); changed(); E.renderProps(); var f = $("pq-o-" + (q.options.length - 1)); if (f) { f.focus(); } } }));
     k.push(rfield("Retroalimentación si acierta", "p-qfbok", q, "fbOk", 1000, 2, "Opcional", { pt: 14 }));
     k.push(rfield("Retroalimentación si falla", "p-qfbko", q, "fbKo", 1000, 2, "Opcional", { pt: 14 }));
+    k.push(CS.Ex.triesField(q, { touch: changed }, "pq-tries"));
     var issues = h("div", { class: "issues", "aria-live": "polite" });
     function paint() {
       var is = CS.quizIssues(q);

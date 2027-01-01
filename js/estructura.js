@@ -56,6 +56,7 @@
   X.propsOpen = function () { return ed.classList.contains("props-on"); };
   function setProps(on, focusBack) {
     if (X.propsOpen() === on) { return; }
+    if (!on && CS.Capas) { CS.Capas.cierraPop(false); CS.Capas.close(); } if (!on && CS.Narracion) { CS.Narracion.close(); }
     ed.classList.toggle("props-on", on); document.body.classList.toggle("props-on", on);
     optBtn.setAttribute("aria-expanded", on ? "true" : "false");
     lsSet(LS_PANEL, on ? "abierto" : null);
@@ -147,7 +148,8 @@
     var d = $("sl-h-d"); d.textContent = "";
     var nm = CS.slideName(s, i), auth = CS.slideName.author;
     function part(kids) { d.appendChild(h("span", { class: "sl-part" }, [h("span", { class: "sl-sep", "aria-hidden": "true", text: "·" })].concat(kids))); }
-    if (auth && nm) { part([h("span", { class: "sl-au", translate: "no", text: nm.length > 80 ? nm.slice(0, 80) + "…" : nm })]); }
+    if (s.type === "story") { part([h("span", { text: "Historia de Stories" })]); }
+    else if (auth && nm) { part([h("span", { class: "sl-au", translate: "no", text: nm.length > 80 ? nm.slice(0, 80) + "…" : nm })]); }
     if (s.type === "layout") { part([h("span", { text: "Maqueta:" }), h("span", { class: "sl-lay", text: CS.layout(s.layout).name })]); }
     var off = s.hide === true && X.canHideType(p, i), pz = CS.Piezas && CS.Piezas.isPiece(p, i);
     if (off) { part([h("span", { class: "sl-off", text: pz ? (CS.Piezas.pieceOf(p, i) === "cover" ? "Desactivada: el curso empieza en la siguiente diapositiva" : "Desactivada: no sale en el curso") : "Oculta: no sale en el curso" })]); }

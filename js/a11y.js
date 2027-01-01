@@ -41,7 +41,7 @@
     if (CS.Img) {
       CS.Img.slots(s).forEach(function (sl) {
         var r = sl.owner[sl.key];
-        if (!r || !has(r.asset) || sl.req) { return; }
+        if (!r || !has(r.asset) || sl.req || sl.aux) { return; }
         var ci = s.type === "layout" ? (s.cells || []).findIndex(function (c) { return c && (c.front === sl.owner || c.back === sl.owner); }) : -1;
         out.push({ label: sl.label, obj: r, key: "alt", dk: "decorative", cell: ci, slot: sl });
       });
@@ -125,7 +125,7 @@
     return out;
   };
 
-  A.readOrder = function (s, all) {
+  A.readOrder = function (s, all, fotos) {
     var P = window.CurioseaScorm && CurioseaScorm.pageText, tabs = Object.create(null), its = [];
     ((s && s.elements) || []).forEach(function (e, i) {
       if (!e) { return; }
@@ -134,6 +134,15 @@
       if (e.tc && e.tc.t && P) { var t = tabs[e.tc.t]; if (!t) { t = tabs[e.tc.t] = { x: e.x, y: e.y, w: e.w, h: e.h, i: i, cells: [] }; its.push(t); } var x2 = Math.max(t.x + t.w, e.x + e.w), y2 = Math.max(t.y + t.h, e.y + e.h); t.x = Math.min(t.x, e.x); t.y = Math.min(t.y, e.y); t.w = x2 - t.x; t.h = y2 - t.y; t.cells.push(e); return; }
       its.push({ x: e.x, y: e.y, w: e.w, h: e.h, i: i, e: e });
     });
+    var im = function (x) { return !!x.e && x.e.kind === "image"; }; var no = function (x) { return !im(x); };
+    if (fotos) { return filasDe(its.filter(no)).concat(filasDe(its.filter(im))); } var out = filasDe(its); return out.filter(no).concat(out.filter(im));
+  };
+  A.pageOrder = function (s, all) {
+    var C = CS.Capas; if (!C || !C.on(s) || !C.pasos(s).length) { return A.readOrder(s, all); } var o = A.readOrder(s, all, true);
+    var n = new Map(), k = 0; C.piezas(s).forEach(function (q) { q.els.forEach(function (e) { n.set(e, k); }); k++; }); var de = function (x) { var v = n.get(x.e || x.cells[0]); return v == null ? k : v; };
+    return o.map(function (x, i) { return [x, i]; }).sort(function (a, b) { return de(a[0]) - de(b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; });
+  };
+  function filasDe(its) {
     its.sort(function (a, b) { return a.y - b.y || a.x - b.x || a.i - b.i; });
     var out = [];
     while (its.length) {
@@ -141,8 +150,8 @@
       its.forEach(function (x) { var ov = Math.min(f.y + f.h, x.y + x.h) - Math.max(f.y, x.y); if (ov > Math.min(f.h, x.h) / 2 && x.y < f.y + f.h / 2) { row.push(x); } else { rest.push(x); } });
       row.sort(function (a, b) { return a.x - b.x || a.y - b.y; }); out = out.concat(row); its = rest;
     }
-    var im = function (x) { return !!x.e && x.e.kind === "image"; }; return out.filter(function (x) { return !im(x); }).concat(out.filter(im));
-  };
+    return out;
+  }
   A.elBlocks = function (e) {
     var P = CurioseaScorm.pageText, out = [], one = function (runs) { var r = runs.filter(function (x) { return x !== ""; }); return r.length === 1 && typeof r[0] === "string" ? r[0] : r; };
     var li = function (lv, n, r) { var l = out[out.length - 1]; if (!l || l.k !== "l") { l = { k: "l", x: [] }; out.push(l); } l.x.push([lv, n, r]); };
@@ -196,7 +205,7 @@
     return bs;
   };
   A.pageBlocks = function (s) {
-    var P = CurioseaScorm.pageText, bs = P.links(P.parse(s.alt), s.links), els = A.elsBlocks(A.readOrder(s)), ti = (s.elements || []).filter(function (e) { return e && e.ti && e.kind === "shape"; })[0];
+    var P = CurioseaScorm.pageText, bs = P.links(P.parse(s.alt), s.links), els = A.elsBlocks(A.pageOrder(s)), ti = (s.elements || []).filter(function (e) { return e && e.ti && e.kind === "shape"; })[0];
     if (bs.length) { var have = P.write(bs); return bs.concat(els.filter(function (b) { return have.indexOf(P.write([b])) < 0; })); }
     return A.titled(els, ti ? CS.plainText(ti) : "");
   };

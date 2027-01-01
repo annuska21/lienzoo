@@ -61,8 +61,10 @@
 
   X.retype = function (s, want, lang) {
     var fresh = X.TYPES.indexOf(want) >= 0 ? X.make(want, lang) : CS.newQuestion(want, lang);
+    var tr0 = s.tries;
     ["options", "text", "mode", "distract", "mix", "loose", "items", "pairs", "part", "tries", "noShuf", "ej", "prompt", "promptRt", "fbOk", "fbOkRt", "fbKo", "fbKoRt"].forEach(function (k) { delete s[k]; });
     Object.keys(fresh).forEach(function (k) { if (k !== "id" && k !== "type") { s[k] = fresh[k]; } });
+    if (tr0 != null && (X.is(s) || tr0 !== 2)) { s.tries = tr0; }
     if (!X.is(s)) { s.prompt = ""; }
   };
   X.filledItem = function (o) { return !!(String(o.text || "").trim() || (o.img && o.img.asset && CS.assets.has(o.img.asset))); };
@@ -219,11 +221,12 @@
     });
     fs.appendChild(row); return fs;
   }
-  function triesField(s, c) {
-    var i = h("input", { type: "number", min: "1", max: "10", step: "1", id: "x-tries", class: "x-num" }); i.value = String(s.tries || 2);
-    i.addEventListener("change", function () { var v = parseInt(i.value, 10); s.tries = isFinite(v) ? Math.max(1, Math.min(10, v)) : 2; i.value = String(s.tries); c.touch(); });
-    return h("div", { class: "field" }, [h("label", { for: "x-tries", text: "Intentos" }), i, h("p", { class: "hint", text: "Cuántas veces puede comprobar el alumno antes de ver la solución (de 1 a 10)." })]);
+  function triesField(s, c, id2) {
+    var id = id2 || "x-tries", i = h("input", { type: "number", min: "1", max: "10", step: "1", id: id, class: "x-num", "aria-describedby": id + "-h" }); i.value = String(s.tries || 2);
+    i.addEventListener("change", function () { var v = parseInt(i.value, 10); s.tries = isFinite(v) ? Math.max(1, Math.min(10, v)) : 2; i.value = String(s.tries); if (s.tries === 2 && !X.is(s)) { delete s.tries; } c.touch(); });
+    return h("div", { class: "field" }, [h("label", { for: id, text: "Intentos" }), i, h("p", { class: "hint", id: id + "-h", text: "Cuántas veces puede comprobar el alumno antes de ver la solución (de 1 a 10)." })]);
   }
+  X.triesField = triesField;
   function imgBtn(label, id, open) {
     var b = h("button", { type: "button", class: "tbtn icon x-imgbtn", id: id, "aria-label": label, title: label, "aria-expanded": open ? "true" : "false" });
     b.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></svg>';

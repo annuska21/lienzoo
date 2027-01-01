@@ -194,13 +194,36 @@
     faces[id] = ff; document.fonts.add(ff);
     return ff.load().catch(function () {});
   };
+  UF.SLOTS = [{ k: "n", w: "400", st: "normal" }, { k: "b", w: "700", st: "normal" }, { k: "i", w: "400", st: "italic" }, { k: "bi", w: "700", st: "italic" }];
+  UF.VKEYS = ["b", "i", "bi"];
+  UF.faces = function (f) {
+    if (!f) { return []; }
+    if (!f.v) { return [{ k: "n", id: f.id, fmt: f.fmt, w: "1 1000", st: "normal" }]; }
+    return UF.SLOTS.map(function (sl) { var x = sl.k === "n" ? f : f.v[sl.k]; return x ? { k: sl.k, id: x.id, fmt: x.fmt, w: sl.w, st: sl.st } : null; }).filter(Boolean);
+  };
+  UF.registerEntry = function (f) {
+    if (!f || !window.FontFace || !document.fonts) { return Promise.resolve(); }
+    var fam = UF.fam(f.id), want = UF.faces(f), ps = [];
+    Object.keys(faces).forEach(function (key) {
+      var x = faces[key]; if (x.family !== fam && x.family !== '"' + fam + '"') { return; }
+      var ok = want.some(function (c) { return key === fam + "|" + c.k + "|" + c.id + "|" + c.w; }) || (key === f.id && !f.v);
+      if (!ok) { try { document.fonts.delete(x); } catch (e) {} delete faces[key]; }
+    });
+    if (!f.v) { return UF.register(f.id); }
+    want.forEach(function (c) {
+      var key = fam + "|" + c.k + "|" + c.id + "|" + c.w, d = UF.data.get(c.id); if (faces[key] || !d) { return; }
+      var ff = new FontFace(fam, d.buf.slice(0), { weight: c.w, style: c.st, display: "swap" });
+      faces[key] = ff; document.fonts.add(ff); ps.push(ff.load().catch(function () {}));
+    });
+    return Promise.all(ps);
+  };
   UF.clear = function () {
     Object.keys(faces).forEach(function (id) { try { document.fonts.delete(faces[id]); } catch (e) {} delete faces[id]; });
     UF.data.clear();
   };
   var clear0 = CS.clearAssets;
   CS.clearAssets = function () { UF.clear(); return clear0.apply(this, arguments); };
-  UF.put = function (id, buf, fmt) { if (!UF.data.has(id)) { UF.data.set(id, { buf: buf, blob: new Blob([buf], { type: UF.MIME[fmt] || "application/octet-stream" }) }); } return UF.register(id); };
+  UF.put = function (id, buf, fmt, noReg) { if (!UF.data.has(id)) { UF.data.set(id, { buf: buf, blob: new Blob([buf], { type: UF.MIME[fmt] || "application/octet-stream" }) }); } return noReg ? Promise.resolve() : UF.register(id); };
 
   function P() { return CS.Editor && CS.Editor.project; }
   UF.list = function (p) { p = p || P(); return p && Array.isArray(p.ufonts) ? p.ufonts : []; };
@@ -225,15 +248,27 @@
     var t = p.theme || {}, out = [];
     [t.fontHead, t.fontBody].forEach(function (fam) {
       var f = UF.get(fam, p), d = f && UF.data.get(f.id);
-      if (d && !out.some(function (x) { return x.fam === fam; })) { out.push({ fam: fam, fmt: f.fmt, blob: d.blob, buf: d.buf }); }
+      if (d && !out.some(function (x) { return x.fam === fam; })) {
+        var o = { fam: fam, fmt: f.fmt, blob: d.blob, buf: d.buf };
+        if (f.v) { o.nw = 1; o.vs = UF.faces(f).filter(function (c) { return c.k !== "n" && UF.data.has(c.id); }).map(function (c) { var dv = UF.data.get(c.id); return { k: c.k, id: c.id, fmt: c.fmt, blob: dv.blob, buf: dv.buf }; }); }
+        out.push(o);
+      }
     });
     return out;
   };
   UF.save = function (p, zip, data) {
     var L = UF.list(p).filter(function (f) { return UF.data.has(f.id); });
     if (!L.length) { delete data.ufonts; return false; }
-    data.ufonts = L.map(function (f) { var o = { id: f.id, name: f.name, fmt: f.fmt, size: f.size, file: "fonts/" + f.id + "." + f.fmt }; if (f.w) { o.w = f.w; } if (f.it) { o.it = true; } return o; });
-    L.forEach(function (f) { zip.file("fonts/" + f.id + "." + f.fmt, UF.data.get(f.id).blob, { binary: true, compression: "STORE" }); });
+    data.ufonts = L.map(function (f) {
+      var o = { id: f.id, name: f.name, fmt: f.fmt, size: f.size, file: "fonts/" + f.id + "." + f.fmt }; if (f.w) { o.w = f.w; } if (f.it) { o.it = true; }
+      if (f.fn) { o.fn = f.fn; }
+      if (f.v) { o.v = {}; UF.VKEYS.forEach(function (k) { var x = f.v[k]; if (x && UF.data.has(x.id)) { o.v[k] = { id: x.id, fmt: x.fmt, size: x.size, file: "fonts/" + x.id + "." + x.fmt }; if (x.fn) { o.v[k].fn = x.fn; } } }); }
+      return o;
+    });
+    L.forEach(function (f) {
+      zip.file("fonts/" + f.id + "." + f.fmt, UF.data.get(f.id).blob, { binary: true, compression: "STORE" });
+      if (f.v) { UF.VKEYS.forEach(function (k) { var x = f.v[k]; if (x && UF.data.has(x.id)) { zip.file("fonts/" + x.id + "." + x.fmt, UF.data.get(x.id).blob, { binary: true, compression: "STORE" }); } }); }
+    });
     return true;
   };
   UF.open = async function (data, rd, project) {
@@ -247,8 +282,23 @@
       if (!r.ok) { rej++; continue; }
       map[x.id] = r.id;
       if (out.some(function (o) { return o.id === r.id; })) { continue; }
-      await UF.put(r.id, r.buf, r.fmt);
-      out.push({ id: r.id, name: UF.cleanName(x.name) || r.name, fmt: r.fmt, size: r.size, w: r.w, it: r.it });
+      await UF.put(r.id, r.buf, r.fmt, true);
+      var e = { id: r.id, name: UF.cleanName(x.name) || r.name, fmt: r.fmt, size: r.size, w: r.w, it: r.it };
+      if (typeof x.fn === "string" && UF.cleanName(x.fn)) { e.fn = UF.cleanName(x.fn).slice(0, 80); }
+      if (x.v && typeof x.v === "object") {
+        e.v = {};
+        for (var j = 0; j < UF.VKEYS.length; j++) {
+          var k = UF.VKEYS[j], y = x.v[k];
+          if (y == null) { continue; }
+          if (typeof y !== "object" || typeof y.id !== "string" || !/^[0-9a-f]{16}$/.test(y.id) || !UF.EXTS[y.fmt]) { rej++; continue; }
+          var u8v = await rd.bytes("fonts/" + y.id + "." + y.fmt, UF.MAX_BYTES + 1), rv = u8v ? await UF.check(u8v, "f." + y.fmt) : null;
+          if (!rv || !rv.ok) { rej++; continue; }
+          UF.put(rv.id, rv.buf, rv.fmt, true);
+          e.v[k] = { id: rv.id, fmt: rv.fmt, size: rv.size }; if (typeof y.fn === "string" && UF.cleanName(y.fn)) { e.v[k].fn = UF.cleanName(y.fn).slice(0, 80); }
+        }
+      }
+      await UF.registerEntry(e);
+      out.push(e);
     }
     if (out.length) { project.ufonts = out; }
     var th = data.theme && typeof data.theme === "object" ? Object.assign({}, data.theme) : data.theme;
@@ -324,10 +374,89 @@
       var del = h("button", { type: "button", class: "btn ghost sm uf-del", text: "Quitar", "data-id": f.id });
       del.setAttribute("aria-label", "Quitar la tipografía «" + CS.au(f.name) + "»");
       del.addEventListener("click", function () { askRemove(f, del); });
-      box.appendChild(h("li", { class: "uf-it" }, [aa, h("span", { class: "uf-tx" }, [nm, h("span", { class: "uf-meta", text: fmtLabel(f) + " · " + use })]), del]));
+      box.appendChild(h("li", { class: "uf-it" }, [aa, h("span", { class: "uf-tx" }, [nm, h("span", { class: "uf-meta", text: fmtLabel(f) + " · " + use })]), del, variants(f)]));
     });
+    paintPreview(p, L);
     $("uf-add").disabled = false;
   };
+  var VROWS = [["n", "Normal", "la normal"], ["b", "Negrita", "la negrita"], ["i", "Cursiva", "la cursiva"], ["bi", "Negrita cursiva", "la negrita cursiva"]];
+  function variants(f) {
+    var nm = CS.au(f.name), rows = VROWS.map(function (r) {
+      var x = r[0] === "n" ? f : f.v && f.v[r[0]], kids = [h("span", { class: "uf-vk", text: r[1] }), h("span", { class: "uf-vsp" })], b;
+      if (x) {
+        kids.push(h("span", { class: "uf-vf", text: x.fn ? CS.au(x.fn) : fmtLabel(x) }));
+        b = h("button", { type: "button", class: "linkbtn uf-vch", "data-k": r[0], text: "Cambiar", "aria-label": "Cambiar " + r[2] + " de «" + nm + "»" });
+      } else {
+        b = h("button", { type: "button", class: "btn ghost sm uf-vup", "data-k": r[0], text: r[0] === "b" ? "Subir la negrita" : r[0] === "i" ? "Subir la cursiva" : r[0] === "bi" ? "Subir la negrita cursiva" : "Subir la normal",    "aria-label": "Subir " + r[2] + " de «" + nm + "»" });
+      }
+      b.addEventListener("click", function () { pickVariant(f, r[0], b); });
+      kids.push(b);
+      if (r[0] === "b" && !x && !f.v) { kids.push(h("span", { class: "uf-vwarn", text: "Hasta que la subas, la negrita de esta tipografía no se ve." })); }
+      return h("li", { class: "uf-vr", "data-k": r[0] }, kids);
+    });
+    return h("ul", { class: "uf-vs", "data-uf": f.id, "aria-label": "Archivos de «" + nm + "»" }, rows);
+  }
+  function paintPreview(p, L) {
+    var box = $("uf-vprev"), note = $("uf-vnote"), mine = $("uf-list");
+    if (!box && mine) {
+      note = h("p", { class: "hint uf-vnote", id: "uf-vnote", text: "Si no subes negrita o cursiva, el navegador las imita." });
+      box = h("p", { class: "uf-vprev", id: "uf-vprev" }, [h("span", { text: "Así se ve:" }), document.createTextNode(" "), h("span", { text: "texto normal," }), document.createTextNode(" "), h("strong", { text: "negrita" }), document.createTextNode(" "), h("span", { text: "y" }), document.createTextNode(" "), h("em", { text: "cursiva" }), document.createTextNode(".")]);
+      mine.parentNode.insertBefore(box, mine.nextSibling); mine.parentNode.insertBefore(note, mine.nextSibling);
+    }
+    if (!box) { return; }
+    var uf = L.filter(function (f) { return UF.fam(f.id) === p.theme.fontBody; })[0] || L[0];
+    box.hidden = note.hidden = !uf;
+    if (uf) { note.hidden = !L.some(function (f) { return !!f.v && UF.VKEYS.some(function (k) { return !f.v[k]; }); }); }
+    if (uf) { box.style.fontFamily = CS.fontStack(UF.fam(uf.id)); }
+  }
+  var vInput = null, vPend = null;
+  function pickVariant(f, k, from) {
+    if (!vInput) {
+      vInput = h("input", { type: "file", id: "uf-vfile", accept: ".woff2,.woff,.ttf,.otf", hidden: true, tabindex: "-1", "aria-hidden": "true" });
+      document.body.appendChild(vInput);
+      vInput.addEventListener("change", function () { var file = vInput.files && vInput.files[0], q = vPend; vPend = null; if (file && q) { takeVariant(q.f, q.k, file, q.from); } });
+    }
+    vPend = { f: f, k: k, from: from }; vInput.value = ""; vInput.click();
+  }
+  UF._takeVariant = function (f, k, file) { return takeVariant(f, k, file, null); };
+  async function takeVariant(f0, k, file, from) {
+    var p = P(), name = String(file.name || "").slice(0, 120), r;
+    if (file.size > UF.MAX_BYTES) { r = { ok: false, code: "size", size: file.size }; }
+    else { try { r = await UF.check(new Uint8Array(await file.arrayBuffer()), name); } catch (e) { r = { ok: false, code: "broken" }; } }
+    var f = UF.list(p).filter(function (x) { return x.id === f0.id; })[0];
+    if (r.ok && f) {
+      var used = UF.faces(f).some(function (c) { return c.id === r.id && c.k !== k; }) || (k === "n" && UF.list(p).some(function (x) { return x !== f && x.id === r.id; }));
+      if (used) { r = { ok: false, code: "dup" }; }
+    }
+    if (!f) { return false; }
+    var lab = VROWS.filter(function (x) { return x[0] === k; })[0];
+    if (!r.ok) {
+      CS.App.message("No podemos usar «" + CS.au(name) + "».", [UF.reason(r)], [{ label: "Cerrar" }], false, true);
+      return false;
+    }
+    UF.put(r.id, r.buf, r.fmt, true);
+    var fn = UF.cleanName(name).slice(0, 80), oldFam = UF.fam(f.id), newFam = UF.fam(r.id);
+    CS.History.step(function () {
+      var e = UF.list(p).filter(function (x) { return x.id === f0.id; })[0]; if (!e) { return; }
+      if (!e.v) { e.v = {}; }
+      if (k === "n") {
+        e.id = r.id; e.fmt = r.fmt; e.size = r.size; e.w = r.w; e.it = r.it; e.fn = fn;
+        var t = p.theme; ["fontHead", "fontBody"].forEach(function (key) { if (t[key] === oldFam) { t[key] = newFam; } });
+        if (t.fbase) { if (t.fbase.h === oldFam) { t.fbase.h = newFam; } if (t.fbase.b === oldFam) { t.fbase.b = newFam; } }
+        (p.slides || []).forEach(function (s) { (s.elements || []).forEach(function (el) {
+          if (!el) { return; }
+          if (el.style && el.style.font === oldFam) { el.style.font = newFam; }
+          (el.paras || []).forEach(function (q) { (q.runs || []).forEach(function (ru) { if (ru && ru.font === oldFam) { ru.font = newFam; } }); });
+        }); });
+      } else { e.v[k] = { id: r.id, fmt: r.fmt, size: r.size, fn: fn }; }
+      UF.registerEntry(e).then(function () { if (E().redraw) { E().redraw(); } if (E().renderThumbs) { E().renderThumbs(true); } });
+      H().changed();
+    });
+    H().refill();
+    E().announce(lab[1] + " de «" + CS.au(f.name) + "»: " + CS.au(fn) + ". Ctrl+Z para deshacer.");
+    var back = document.querySelector('#uf-list .uf-vs[data-uf="' + (k === "n" ? r.id : f.id) + '"] [data-k="' + k + '"] button') || $("uf-add"); if (back) { back.focus(); }
+    return true;
+  }
   function setFont(k, v) {
     var p = P(), t = p.theme, key = k === "head" ? "fontHead" : "fontBody";
     if (t[key] === v) { return; }
@@ -424,6 +553,7 @@
     var r;
     try { r = await UF.check(new Uint8Array(await file.arrayBuffer()), name); } catch (e) { r = { ok: false, code: "broken" }; }
     if (r.ok && UF.list().some(function (f) { return f.id === r.id; })) { r = { ok: false, code: "dup" }; }
+    if (r.ok) { r.fn = UF.cleanName(name).slice(0, 80); }
     if (!dlg.open) { return; }
     paint(r, name);
     if (r.ok) { el("uf-lic").focus(); } else { el("uf-pick").focus(); }
@@ -432,10 +562,12 @@
     if (!(state && state.ok) || !el("uf-lic").checked) { return; }
     var r = state, nm = UF.cleanName(el("uf-name").value) || r.name, p = P();
     if (UF.list(p).length >= UF.MAX_FONTS) { return; }
-    UF.put(r.id, r.buf, r.fmt).then(function () { E().renderThumbs && E().renderThumbs(true); });
-    var fam = UF.fam(r.id);
+    UF.put(r.id, r.buf, r.fmt, true);
+    var fam = UF.fam(r.id), ent = { id: r.id, name: nm, fmt: r.fmt, size: r.size, w: r.w, it: r.it, v: {} };
+    if (r.fn) { ent.fn = r.fn; }
+    UF.registerEntry(ent).then(function () { E().renderThumbs && E().renderThumbs(true); });
     CS.History.step(function () {
-      p.ufonts = UF.list(p).concat([{ id: r.id, name: nm, fmt: r.fmt, size: r.size, w: r.w, it: r.it }]);
+      p.ufonts = UF.list(p).concat([ent]);
       if (forK) { var t = p.theme, key = forK === "head" ? "fontHead" : "fontBody"; if (!t.fbase) { t.fbase = { h: t.fontHead, b: t.fontBody }; } t[key] = fam; }
       H().changed();
     });

@@ -25,9 +25,22 @@ html.noche .sg .sg-ic{color:#91D7AA}
 .vd-x svg,.vt-x svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round}
 .vd-x:focus-visible,.vd-v:focus-visible,.vd-tr summary:focus-visible{outline:3px solid var(--lz-ink,#191919);outline-offset:2px}
 .vd-media{background:#000}
-.vd-v{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px);background:#000;object-fit:contain}
+
+.vd-v{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 300px);max-height:calc(100dvh - 300px);background:#000;object-fit:contain}
+
+.vd-v::cue{color:#fff;background-color:rgba(0,0,0,.8);font-size:22px;line-height:1.3}
+@media (max-width:1100px){.vd-v::cue{font-size:18px}}
+@media (max-width:600px){.vd-v::cue{font-size:16px}}
 .vd-ft{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;padding:12px 20px 14px;font-size:.95rem;line-height:1.45;color:var(--lz-muted,#505650)}
 .vd-ft p{margin:0}
+
+.vd-cc{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--lz-border,#747974);border-radius:999px;background:var(--lz-paper,#fff);color:var(--lz-ink,#191919);font:600 .95rem/1.2 var(--lz-body,Inter,system-ui,sans-serif);cursor:pointer}
+.vd-cc[hidden]{display:none}
+.vd-cc:hover{background:var(--lz-surface,#F6F7F6)}
+.vd-cc:focus-visible{outline:3px solid var(--lz-ink,#191919);outline-offset:2px}
+.vd-cc svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.vd-cc[aria-pressed="true"] .vd-cc-off{display:none}
+@media (forced-colors:active){.vd-cc{border:1px solid ButtonText}}
 .vd-tr,html.noche .vd-tr{flex-basis:100%;margin:0;padding:0;background:transparent;border:0;border-radius:0}
 .vd-tr summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;color:var(--lz-ink,#191919);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .vd-tr summary::after{content:"";position:static;font-size:0;color:inherit;width:8px;height:8px;margin:0 0 3px;border:solid currentColor;border-width:0 2px 2px 0;background:none;transform:rotate(45deg);transition:none}
@@ -66,8 +79,12 @@ html.anim-reduce .vt.vt-in{animation:none}
   .vt-th b{width:26px;height:26px}
   .vt-th b svg{width:12px;height:12px}
   .vt-t{font-size:.95rem}
-  .vt-t small{font-size:.8rem}
+  .vt-t small{font-size:.875rem}
   .vt-x{margin:2px 2px 0 0}
   body.vt-on{padding-bottom:76px}
 }
 @media (forced-colors:active){.vt{border:1px solid CanvasText}}
+
+body.ay-abierto .vt{display:none}
+
+body:has(#pptxmode:not([hidden])) .vt{display:none}

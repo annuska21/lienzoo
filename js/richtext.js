@@ -212,10 +212,11 @@
         }
       }, 0);
     });
-    ed.addEventListener("curi-cut", function () { var s = self.sel(); if (s.a !== s.z) { self.replace(s.a, s.z, ""); } });
+    ed.addEventListener("curi-cut", function () { var s = self.sel(); if (s.a !== s.z) { self.clip(); self.replace(s.a, s.z, ""); } });
     ed.addEventListener("dragstart", function () { self.dragging = true; });
     ed.addEventListener("dragend", function () { self.dragging = false; });
-    ed.addEventListener("paste", function (ev) { ev.preventDefault(); var t = ev.clipboardData ? ev.clipboardData.getData("text/plain") : ""; self.insertPlain(t); });
+    ["copy", "cut"].forEach(function (n) { ed.addEventListener(n, function () { self.clip(); }, true); });
+    ed.addEventListener("paste", function (ev) { ev.preventDefault(); var t = ev.clipboardData ? ev.clipboardData.getData("text/plain") : ""; if (!self.pasteList(t)) { self.insertPlain(t); } });
     ed.addEventListener("drop", function (ev) {
       ev.preventDefault();
       if (self.dragging) { self.dragging = false; return; }
@@ -289,6 +290,25 @@
     delRange(this.m, a, z);
     var g = insText(this.m, a, text, st || styleAt(this.m, a));
     this.commit({ a: g, z: g });
+  };
+  var CLIP = null;
+  function llano(t) { return String(t || "").replace(/[\s\u200b]+/g, " ").trim(); }
+  Editor.prototype.clip = function () {
+    var s = this.sel(), a = loc(this.m, s.a), z = loc(this.m, s.z), ls = []; if (s.a === s.z) { return; } CLIP = null;
+    for (var b = a.b; b <= z.b; b++) { var ch = this.m[b].ch; ls.push({ k: this.m[b].k, t: ch.slice(b === a.b ? a.i : 0, b === z.b ? z.i : ch.length).map(function (x) { return x.c; }).join("") }); }
+    if (ls.length > 1 && !ls[ls.length - 1].t) { ls.pop(); }
+    if (ls.some(function (x) { return x.k !== "p"; })) { CLIP = { t: llano(ls.map(function (x) { return x.t; }).join("\n")), ls: ls }; }
+  };
+  Editor.prototype.pasteList = function (t) {
+    if (!CLIP || this.o.single || this.o.lists === false || llano(t) !== CLIP.t) { return false; }
+    var s = this.sel(), ls = CLIP.ls, st = withStyle(this.pending || styleAt(this.m, s.a), "href", null), n = ls.reduce(function (x, l) { return x + l.t.length + 1; }, 1), p, blk, tail, nb;
+    if (n > this.room(s.a, s.z)) { return false; }
+    delRange(this.m, s.a, s.z); p = loc(this.m, s.a); blk = this.m[p.b];
+    if (ls.length < 2 && blk.ch.length) { return false; }
+    nb = ls.map(function (l) { return { k: l.k, ch: chars(l.t, st) }; }); tail = blk.ch.slice(p.i); blk.ch = blk.ch.slice(0, p.i);
+    var at = blk.ch.length ? p.b + 1 : p.b; if (tail.length) { nb.push({ k: blk.k, ch: tail }); }
+    this.m.splice.apply(this.m, [at, blk.ch.length ? 0 : 1].concat(nb)); var g = glob(this.m, at + ls.length - 1, ls[ls.length - 1].t.length);
+    this.commit({ a: g, z: g }); return true;
   };
   Editor.prototype.insertPlain = function (t) {
     var s = this.sel(), st = this.pending ? this.pending : styleAt(this.m, s.a);

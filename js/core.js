@@ -20,7 +20,7 @@
   };
   CS.str = function (v, max) { return typeof v === "string" ? CS.noIso(v).slice(0, max || 5000) : ""; };
   CS.color = function (c, def) { return typeof c === "string" && /^#[0-9a-fA-F]{6}$/.test(c) ? c.toLowerCase() : def; };
-  CS.mb = function (bytes) { if (bytes < 1048576) { return Math.max(1, Math.round(bytes / 1024)) + " KB"; } return (bytes / 1048576).toFixed(bytes < 10485760 ? 1 : 0).replace(".", ",") + " MB"; };
+  CS.mb = function (bytes) { if (bytes < 1048576) { return Math.max(1, Math.round(bytes / 1024)) + " KB"; } return (bytes / 1048576).toFixed(bytes < 10485760 ? 1 : 0).replace(".", CS.uiLang && CS.uiLang() === "en" ? "." : ",") + " MB"; };
   CS.$ = function (id) { return document.getElementById(id); };
   CS.h = function (tag, attrs, children) {
     var e = document.createElement(tag);
@@ -318,6 +318,7 @@
     var ok = null;
     try { ok = await CS.videoCodecsOk(blob, type); } catch (e) { ok = null; }
     if (!ok) { CS.lastAssetError = ok === null ? "damaged" : "codec"; return null; }
+    if (CS.sinDatos) { var limpio = await CS.sinDatos(blob.type === type ? blob : new Blob([blob], { type: type }), type), sigue = null; try { sigue = await CS.videoCodecsOk(limpio, type); } catch (e) { sigue = null; } if (sigue) { blob = limpio; } }
     id = id || CS.uid("v");
     CS.media.set(id, { blob: blob.type === type ? blob : new Blob([blob], { type: type }), type: type });
     CS.lastAssetError = null;
@@ -388,14 +389,15 @@
   CS.addCaptions = async function (blob, id) {
     CS.lastAssetError = "format";
     if (blob.size > 2 * 1048576) { CS.lastAssetError = "size"; return null; }
-    var txt = await blob.text();
+    var u8 = new Uint8Array(await blob.arrayBuffer()), txt, u16 = u8[0] === 0xFF && u8[1] === 0xFE ? "utf-16le" : u8[0] === 0xFE && u8[1] === 0xFF ? "utf-16be" : "";
+    try { txt = new TextDecoder(u16 || "utf-8", { fatal: !u16 }).decode(u8); } catch (e) { txt = new TextDecoder("windows-1252").decode(u8); }
     if (!/^\uFEFF?WEBVTT/.test(txt)) { return null; }
     id = id || CS.uid("t");
     CS.media.set(id, { blob: new Blob([txt], { type: "text/vtt" }), type: "text/vtt" });
     CS.lastAssetError = null;
     return id;
   };
-  CS.extOfMedia = function (type) { return { "video/mp4": "mp4", "video/webm": "webm", "text/vtt": "vtt" }[type] || (CS.Medios && CS.Medios.extOf(type)) || "bin"; };
+  CS.extOfMedia = function (type) { return { "video/mp4": "mp4", "video/webm": "webm", "text/vtt": "vtt", "application/x-lzstories": "lzstories" }[type] || (CS.Medios && CS.Medios.extOf(type)) || "bin"; };
 
   var YT_HOSTS = ["youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com", "youtube-nocookie.com", "www.youtube-nocookie.com", "youtu.be"];
   var VM_HOSTS = ["vimeo.com", "www.vimeo.com", "player.vimeo.com"];
@@ -499,6 +501,8 @@
     project.slides.forEach(function (s) {
       (s.elements || []).concat(s.cells || []).forEach(function (e) { if (e && e.media) { used.add(e.media); } if (e && e.captions) { used.add(e.captions); } });
       if (CS.Conversa) { CS.Conversa.media(s).forEach(function (id) { used.add(id); }); }
+      if (CS.Historia) { CS.Historia.media(s).forEach(function (id) { used.add(id); }); }
+      if (CS.Narracion) { CS.Narracion.media(s).forEach(function (id) { used.add(id); }); }
     });
     CS.pointVideos(project).forEach(function (b) { if (b.media) { used.add(b.media); } if (b.captions) { used.add(b.captions); } });
     if (project.trm && CS.Idiomas) { CS.Idiomas.layerResources(project).media.forEach(function (id) { used.add(id); }); }
@@ -673,6 +677,7 @@
     else if (s.type === "cover") { dn = true; t = DN.cv; }
     else if (s.type === "decision") { t = s.prompt || (dn = true, DN.dec); }
     else if (s.type === "game") { t = s.title || ""; }
+    else if (s.type === "story") { t = (s.fi && s.fi.n) || ""; }
     else if (s.type === "talk") { t = (s.sc && s.sc[0] && s.sc[0].n) || ""; }
     else if (s.type === "layout") {
       var cells = (s.cells || []).filter(Boolean), f = null, dc = CS.decOf(s);
@@ -710,13 +715,15 @@
     if (slide.type === "result" || slide.type === "qintro" || slide.type === "ptintro" || slide.type === "itin" || slide.type === "index" || slide.type === "cover") { return ""; }
     if (slide.type === "decision") { return CS.decText(slide); }
     if (slide.type === "game") { return CS.Juegos ? CS.Juegos.text(slide) : ""; }
+    if (slide.type === "story") { return CS.Historia ? CS.Historia.text(slide) : ""; }
     if (slide.type === "talk") { return CS.Conversa ? CS.Conversa.text(slide) : ""; }
     if (slide.type === "layout") { return CS.layoutText(slide); }
     var parts = [];
     if (slide.alt) { parts.push(slide.alt); }
     var linkLines = [];
     (slide.links || []).forEach(function (l) { linkLines.push(CS.ct("Enlace: ") + l.text + " (" + l.url + ")"); });
-    (slide.elements || []).forEach(function (e) {
+    var els = slide.elements || [], C = CS.Capas; if (C && C.on(slide) && C.pasos(slide).length) { els = [].concat.apply([], C.piezas(slide).map(function (q) { return q.els; })); }
+    els.forEach(function (e) {
       if (e.kind === "image") { if (e.alt && !(e.dec === true && CS.A11y && CS.A11y.on(CS.Editor && CS.Editor.project))) { parts.push(e.alt); } }
       else if (e.kind === "video") { parts.push(CS.ct("Vídeo: ") + (e.title || "") + (e.source === "embed" && e.page ? " (" + e.page + ")" : "")); }
       else { var t = CS.plainText(e).trim(); if (t && parts.join("\n").indexOf(t) < 0) { parts.push(t); } }

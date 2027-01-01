@@ -60,10 +60,13 @@
       (Array.isArray(x.qs) ? x.qs : []).forEach(function (o, i) { if (o && typeof o === "object") { out.push({ owner: o, key: "img", label: "Imagen del nivel " + (i + 1), minW: 520, id: "gn" + i, drawn: "never" }); } });
     } else if (x.type === "game" && x.game === "desliza") {
       (Array.isArray(x.cards) ? x.cards : []).forEach(function (o, i) { if (o && typeof o === "object") { out.push({ owner: o, key: "img", label: "Imagen de la tarjeta " + (i + 1), minW: 520, id: "dz" + i, drawn: "never" }); } });
+    } else if (x.type === "story") {
+      out.push({ owner: x, key: "img", label: "Cartel de la historia", minW: 1, id: "st", drawn: "always", aux: true });
     } else if (x.type === "talk" && CS.Conversa) {
       CS.Conversa.imgs(x).forEach(function (o, i) { out.push({ owner: o.n, key: "img", label: i ? "Foto de la escena «" + CS.au(o.n.n || "") + "»" : "Foto de la conversación", minW: 800, id: "tk" + i, drawn: i ? "never" : "always" }); });
       CS.Conversa.imgs(x).forEach(function (o, i) { (o.n.el || []).forEach(function (e, j) { if (e.t === "o") { out.push({ owner: e, key: "img", label: "Objeto de la escena", minW: 300, id: "tk" + i + "o" + j, drawn: "never" }); } }); });
       (Array.isArray(x.pe) ? x.pe : []).forEach(function (pr, i) { if (pr && pr.im && typeof pr.im === "object") { Object.keys(pr.im).forEach(function (g) { out.push({ owner: pr.im, key: g, label: "Imagen de " + CS.au(pr.n || "una persona"), minW: 300, id: "tkp" + i + g, drawn: "never" }); }); } });
+      CS.Conversa.portadas(x).forEach(function (o) { out.push({ owner: { img: { asset: o.id, alt: "", decorative: true } }, key: "img", label: "Portada del vídeo", minW: 1, id: "tkv" + o.i, drawn: o.i ? "never" : "always", aux: true }); });
     } else if (x.type === "cover") {
       out.push({ owner: x, key: "img", label: "Imagen de la portada", minW: 1200, id: "cover", drawn: "always" });
     } else if (x.type === "layout") {
@@ -196,11 +199,16 @@
   function stripJpeg(b) {
     if (b[0] !== 0xFF || b[1] !== 0xD8) { return null; }
     var parts = [b.subarray(0, 2)], pos = 2, orient = 1, removed = false, guard = 0;
-    while (pos + 4 <= b.length && guard++ < 5000) {
+    while (pos + 2 <= b.length && guard++ < 5000) {
       if (b[pos] !== 0xFF) { return null; }
       var m = b[pos + 1];
       if (m === 0xFF) { pos++; continue; }
-      if (m === 0xDA || m === 0xD9) { parts.push(b.subarray(pos)); break; }
+      if (m === 0xD9) { parts.push(b.subarray(pos, pos + 2)); if (b.length > pos + 2) { removed = true; } break; }
+      if (m === 0xDA) {
+        var q = pos + 2 + u16be(b, pos + 2); while (q < b.length && !(b[q] === 0xFF && b[q + 1] && b[q + 1] !== 0xFF && (b[q + 1] < 0xD0 || b[q + 1] > 0xD7))) { q++; }
+        parts.push(b.subarray(pos, q)); pos = q; continue;
+      }
+      if (pos + 4 > b.length) { return null; }
       if ((m >= 0xD0 && m <= 0xD7) || m === 0x01) { parts.push(b.subarray(pos, pos + 2)); pos += 2; continue; }
       var len = u16be(b, pos + 2), end = pos + 2 + len;
       if (len < 2 || end > b.length) { return null; }

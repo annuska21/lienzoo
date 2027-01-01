@@ -118,10 +118,12 @@
       (s.cells || []).forEach(function (e) { if (e && e.kind === "video" && e.source === "file" && e.media) { e.media = null; any = true; } });
       (s.cells || []).forEach(function (e) { if (e && (e.kind === "audio" || e.kind === "file") && e.media) { e.media = null; e.ph = true; any = true; } });
     });
+    (c.slides || []).forEach(function (s) { if (CS.Conversa && CS.Conversa.is(s)) { s.sc.forEach(function (n) { if (n.vi && n.vi.media) { delete n.vi.media; any = true; } }); } });
+    (c.slides || []).forEach(function (s) { if (s.type === "story" && s.media) { delete s.media; any = true; } });
     CS.pointVideos(c).forEach(function (b) { if (b.source === "file" && b.media) { b.media = null; any = true; } });
     return any ? c : null;
   }
-  function hasFileVideo(p) { return hasAttach(p) || CS.pointVideos(p).some(function (b) { return b.source === "file" && b.media; }) || (p.slides || []).some(function (s) { return (s.elements || []).concat(s.cells || []).some(function (e) { return e && e.kind === "video" && e.source === "file" && e.media; }); }); }
+  function hasFileVideo(p) { return hasAttach(p) || (p.slides || []).some(function (s) { return s.type === "story" && !!s.media; }) || (p.slides || []).some(function (s) { return !!CS.Conversa && CS.Conversa.is(s) && s.sc.some(function (n) { return !!(n.vi && n.vi.media); }); }) || CS.pointVideos(p).some(function (b) { return b.source === "file" && b.media; }) || (p.slides || []).some(function (s) { return (s.elements || []).concat(s.cells || []).some(function (e) { return e && e.kind === "video" && e.source === "file" && e.media; }); }); }
   function hasAttach(p) { return (p.slides || []).some(function (s) { return (s.cells || []).some(function (e) { return e && (e.kind === "audio" || e.kind === "file") && e.media; }); }); }
   AS.saveNow = async function () {
     clearTimeout(timer); timer = 0;
@@ -161,7 +163,7 @@
     if (pending) { schedule(); }
     return ok;
   };
-  function schedule() { if (!AS.enabled() || !E() || !E().project) { return; } clearTimeout(timer); timer = setTimeout(AS.saveNow, DELAY); }
+  function schedule(ms) { if (!AS.enabled() || !E() || !E().project) { return; } clearTimeout(timer); timer = setTimeout(AS.saveNow, ms == null ? DELAY : ms); }
   var gen = 0;
   AS.gen = function () { return gen; };
   AS.changed = function () {
@@ -454,10 +456,13 @@
     });
     return ready;
   };
+  var SS_LEFT = "lienzoo-copia-dejada";
+  function leftBehind(r) { var v = null; try { v = sessionStorage.getItem(SS_LEFT); } catch (e) { v = null; } return !!r && !!v && v === String(r.savedAt); }
   AS.closed = function (clean) {
-    hold = false;
-    if (!clean || !db) { return; }
+    hold = false; asking = null;
     var p = E() && E().project;
+    if (!clean && db) { AS.get().then(function (r) { if (r && !r.downloaded && mine(r, p)) { try { sessionStorage.setItem(SS_LEFT, String(r.savedAt)); } catch (e) {  } } }).catch(function () {}); }
+    if (!clean || !db) { return; }
     AS.get().then(function (r) { if (r && !r.downloaded && mine(r, p)) { r.downloaded = true; return put(r).then(function () { send("copia"); }); } }).catch(function () {});
   };
   function slideIds(p) { return (p.slides || []).slice(0, 40).map(function (x) { return x && x.id; }).filter(Boolean); }
@@ -472,16 +477,20 @@
     if (!cur || !(cur.zip instanceof Blob) || cur.downloaded) { return Promise.resolve("free"); }
     var t = typeof cur.tab === "string" && RX_TAB.test(cur.tab) ? cur.tab : "";
     var same = !!p && sameCourse(cur, p), ok = !!okOver && okOver === cur.savedAt;
-    if (t === TAB) { return Promise.resolve(same || ok ? "free" : "ask"); }
+    if (t === TAB) { return Promise.resolve(ok || (same && !leftBehind(cur)) ? "free" : "ask"); }
     return (t ? alive(t) : Promise.resolve(false)).then(function (a) {
       if (a) { return { tab: t, title: typeof cur.title === "string" ? cur.title : "", same: same }; }
       if (ok) { return "free"; }
       return t ? "ask" : (same ? "free" : "ask");
     });
   }
+  var asking = null, askBound = false;
+  function reAsk() { setTimeout(function () { var m = $("dlg-msg"), pv = $("dlg-preview"); if (hold && asking && E() && E().project && !(m && m.open) && !(pv && pv.open)) { askReplace(asking); } }, 0); }
   function askReplace(r) {
-    hold = true;
-    var go = function () { hold = false; okOver = r.savedAt || 0; if (pending || AS.enabled()) { schedule(); paint(); } };
+    hold = true; asking = r;
+    if (!askBound) { askBound = true; ["dlg-msg", "dlg-preview"].forEach(function (id) { var d = $(id); if (d) { d.addEventListener("close", reAsk); } }); }
+    if ($("dlg-preview") && $("dlg-preview").open) { return; }
+    var go = function () { hold = false; asking = null; okOver = r.savedAt || 0; if (pending || AS.enabled()) { schedule(); paint(); } };
     CS.App.message("¿Reemplazar la copia del navegador?", [
       h("p", null, ["Tienes una copia sin guardar en tu equipo de ", h("b", { text: "«" + rtitle(r) + "»" }), " (" + longDate(r.savedAt) + "). ¿Reemplazarla?"]),
       h("p", { class: "hint", text: "El navegador guarda una sola copia. Si la reemplazas, se pierde, salvo que la descargues antes." })
@@ -574,10 +583,10 @@
   function guardCopy() {
     if (!db || recovering || !AS.enabled()) { return Promise.resolve(); }
     var p0 = E() && E().project;
-    hold = true;
+    hold = true; asking = null;
     return AS.get().then(function (r) {
       return claim(r, p0).then(function (c) {
-        if (!E() || E().project !== p0 || c === "free") { hold = false; return; }
+        if (!E() || E().project !== p0 || c === "free") { hold = false; if (pending && E() && E().project === p0) { schedule(0); } return; }
         if (c === "ask") { askReplace(r); return; }
         hold = false; block(c, true);
       });
@@ -588,5 +597,5 @@
     otherWarned = "";
     if (CS.Carpeta) { CS.Carpeta.editorOpened(); }
     setTimeout(function () { var ed = E(), k = ed && ed.project ? courseKey(ed.project) : ""; if (k) { send("curso", TAB, k); } }, 600);
-    blocked = null; okOver = 0; guardCopy();  lastSaved = 0; prevSize = 0; dirtySince = 0; videoWarned = false; hideBanner(); paint(); if (AS.enabled()) { if (E().dirty) { AS.changed(); } else { schedule(); paint(); } } };
+    blocked = null; okOver = 0; guardCopy();  lastSaved = 0; prevSize = 0; dirtySince = 0; videoWarned = false; hideBanner(); paint(); if (AS.enabled()) { if (E().dirty) { AS.changed(); } else { schedule(0); paint(); } } };
 })();

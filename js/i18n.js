@@ -108,7 +108,7 @@
       return ch ? parts.join("") : null;
     }
     function one(core) {
-      var c2 = core.replace(/\s+/g, " "), t = lookup(core), changed = false, r;
+      var c2 = core.replace(/[^\S\u00a0\u202f]+/g, " "), t = lookup(core)   , changed = false, r;
       if (t == null && c2 !== core) { t = lookup(c2); }
       if (t == null) { t = pat(c2); }
       if (t != null) { return t; }

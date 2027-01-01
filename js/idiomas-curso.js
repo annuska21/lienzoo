@@ -27,6 +27,7 @@
       if (s === p.tpl) { si = -1; }
       var k = s.id;
       P(s, k, "name", 300, si);
+      if (s.nar && typeof s.nar === "object" && (s.type === "layout" || s.type === "content")) { P(s.nar, k + ".nar", "t", 2000, si); }
       switch (s.type) {
         case "content":
           P(s, k, "alt", 20000, si); P(s, k, "desc", 1000, si);
@@ -68,7 +69,7 @@
           return;
         case "talk":
           tkEach(s, function (n) {
-            var kn = k + ".tk." + n.id; P(n, kn, "n", 80, si); P(n, kn, "y", 600, si); img(n, kn, "img", si);
+            var kn = k + ".tk." + n.id; P(n, kn, "n", 80, si); P(n, kn, "y", 600, si); img(n, kn, "img", si); if (n.vi && typeof n.vi === "object") { P(n.vi, kn + ".vi", "transcript", 20000, si); }
             (Array.isArray(n.it) ? n.it : []).forEach(function (x) { if (x && typeof x.id === "string" && I.ID_RX.test(x.id)) { var kx = k + ".tk." + x.id; P(x, kx, "t", 600, si); P(x, kx, "w", 60, si); } });
             var q = n.q; if (q && typeof q === "object" && typeof q.id === "string" && I.ID_RX.test(q.id)) { P(q, k + ".tk." + q.id, "t", 300, si); (Array.isArray(q.r) ? q.r : []).forEach(function (o) { if (o && typeof o.id === "string" && I.ID_RX.test(o.id)) { P(o, k + ".tk." + o.id, "t", 300, si); } }); }
           });
@@ -163,7 +164,7 @@
           if (c.kind === "hotspots") { arr(c.points, kk + ".points", function (pt, kp) { arr(pt.blocks, kp + ".blocks", function (b, kb) { if (b.t === "image") { A(b, kb, "asset", si); } else if (b.t === "video") { V(b, kb, si, "video"); } }); }); }
         });
       } else if (s.type === "talk") {
-        tkEach(s, function (n) { img(n, k + ".tk." + n.id, "img", si); });
+        tkEach(s, function (n) { img(n, k + ".tk." + n.id, "img", si); if (n.vi && typeof n.vi === "object") { V(n.vi, k + ".tk." + n.id + ".vi", si, "video"); } });
       } else if (s.type === "question") {
         ["img", "fbOkImg", "fbKoImg"].forEach(function (f) { img(s, k, f, si); });
         arr(s.options, k + ".options", function (o, kk) { img(o, kk, "img", si); });

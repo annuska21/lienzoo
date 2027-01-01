@@ -284,8 +284,8 @@
     list.forEach(function (x) {
       var cv = h("canvas", { class: "gal-cv", "aria-hidden": "true" }); cv.style.aspectRatio = ratio;
       var did = w.o.pre + "-d-" + x.id;
-      var b = h("button", { type: "button", class: "aw-cell gal-item" + (catId === "blanco" ? " aw-blank" : ""), "data-design": x.id, "data-cat": catId, "aria-label": x.es, "aria-describedby": x.d ? did : null, tabindex: "-1" }, [
-        h("span", { class: "aw-cv" }, [cv, x.id === "libre" ? h("span", { class: "aw-plus", "aria-hidden": "true", text: "+" }) : null]), h("strong", { class: "aw-name", "aria-hidden": "true", text: x.es }), syn && x.syn ? h("span", { class: "aw-syn", "aria-hidden": "true", text: x.syn }) : null, x.d ? h("span", { class: "aw-desc", id: did, text: x.d }) : null]);
+      var b = h("button", { type: "button", class: "aw-cell gal-item" + (catId === "blanco" ? " aw-blank" : ""), "data-design": x.id, "data-cat": catId, "aria-label": x.es + (x.id === "historia" ? ". Nuevo" : ""), "aria-describedby": x.d ? did : null, tabindex: "-1" }, [
+        h("span", { class: "aw-cv" }, [cv, x.id === "historia" ? h("span", { class: "aw-nuevo", "aria-hidden": "true", text: "Nuevo" }) : null, x.id === "libre" ? h("span", { class: "aw-plus", "aria-hidden": "true", text: "+" }) : null]), h("strong", { class: "aw-name", "aria-hidden": "true", text: x.es }), syn && x.syn ? h("span", { class: "aw-syn", "aria-hidden": "true", text: x.syn }) : null, x.d ? h("span", { class: "aw-desc", id: did, text: x.d }) : null]);
       b.addEventListener("click", function () { pickDesign(w, x); });
       b.addEventListener("keydown", function (e) { gridKey(w, e); });
       b.addEventListener("focus", function () { rove(w, b); });
@@ -389,6 +389,8 @@
     var dcats = w.o.el ? G().CATS.filter(function (c) { return PRE_CATS.indexOf(c.id) >= 0; }) : G().CATS;
     dcats.forEach(function (c) { c.list().forEach(function (x) { if (!seen[x.id] && matches(hayDesign(x, c), q)) { seen[x.id] = 1; des.push({ x: x, c: c }); } }); });
     if (w.o.el) { EL_CATS.forEach(function (c) { elItems(w, c).forEach(function (x) { if (matches(hayEl(x, c), q)) { els.push(x); } }); }); }
+    function first(a, x0) { return a.map(function (y, i) { var x = x0(y), t = norm([x.es, x.en].concat(TR([x.es])).join(" ")); return { y: y, k: matches(t, q) ? 0 : 1, i: i }; }).sort(function (m, o) { return m.k - o.k || m.i - o.i; }).map(function (m) { return m.y; }); }
+    des = first(des, function (d) { return d.x; }); els = first(els, function (x) { return x; });
     var n = des.length + els.length;
     w.panel.appendChild(h("p", { class: "aw-crumb" }, [h("span", { class: "aw-crumb-cur", text: "Resultados para" }), document.createTextNode(" "), h("span", { class: "aw-qt", text: raw.trim() })]));
     if (!n) {

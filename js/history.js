@@ -12,10 +12,10 @@
     if (u) { u.disabled = !undo.length; }
     if (r) { r.disabled = !redo.length; }
   }
-  var dirty = !!E.dirty;
+  var dirty = !!E.dirty, cleanJson = null;
   Object.defineProperty(E, "dirty", {
     get: function () { return dirty; },
-    set: function (v) { dirty = !!v; if (v) { Hs.schedule(); } if (CS.App && CS.App.paintSaveState) { CS.App.paintSaveState(); } },
+    set: function (v) { dirty = !!v; if (v) { Hs.schedule(); } else { cleanJson = E.project && lastJson != null ? snap() : null; } if (CS.App && CS.App.paintSaveState) { CS.App.paintSaveState(); } },
     configurable: true
   });
 
@@ -23,6 +23,7 @@
     clearTimeout(timer); timer = 0; held.clear();
     undo = []; redo = [];
     lastJson = E.project ? snap() : null; lastCur = E.cur || 0;
+    if (!dirty) { cleanJson = lastJson; }
     paint(true);
   };
   Hs.schedule = function () {
@@ -137,7 +138,9 @@
     E.go(E.cur);
     if (CS.App && CS.App.refreshViews) { CS.App.refreshViews(); }
     lastJson = snap();
+    dirty = lastJson !== cleanJson;
     paint();
+    if (!dirty && CS.App && CS.App.paintSaveState) { CS.App.paintSaveState(); }
     if (!CS.App || CS.App.view === "edit") { restoreFocus(f, prev, entry); }
   }
   Hs.replace = function (project, cur) {

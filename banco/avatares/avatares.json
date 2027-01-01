@@ -1,0 +1,78 @@
+{
+ "v": 1,
+ "av": [
+  {
+   "id": "clara",
+   "n": {
+    "es": "Clara",
+    "en": "Clara",
+    "pt": "Clara",
+    "fr": "Clara"
+   },
+   "rol": {
+    "es": "Mujer joven",
+    "en": "Young woman",
+    "pt": "Mulher jovem",
+    "fr": "Jeune femme"
+   },
+   "d": {
+    "es": "Mujer pelirroja con coleta baja",
+    "en": "Red-haired woman with a low ponytail",
+    "pt": "Mulher ruiva com rabo de cavalo baixo",
+    "fr": "Femme rousse avec une queue de cheval basse"
+   },
+   "sexo": "m",
+   "lic": {
+    "id": "ia-propia"
+   },
+   "expr": [
+    "normal"
+   ],
+   "vb": [
+    -149,
+    -12,
+    897,
+    2954
+   ],
+   "kb": 58,
+   "v": 3,
+   "ropas": [
+    {
+     "id": "oficina",
+     "n": {
+      "es": "Oficina",
+      "en": "Office",
+      "pt": "Escritório",
+      "fr": "Bureau"
+     },
+     "kb": 21.4,
+     "v": 1
+    },
+    {
+     "id": "deportiva",
+     "n": {
+      "es": "Deportiva",
+      "en": "Sportswear",
+      "pt": "Esportiva",
+      "fr": "Sportive"
+     },
+     "kb": 32.8,
+     "v": 1
+    },
+    {
+     "id": "informal",
+     "n": {
+      "es": "Informal",
+      "en": "Casual",
+      "pt": "Casual",
+      "fr": "Décontractée"
+     },
+     "kb": 31.6,
+     "v": 2
+    }
+   ],
+   "ropa0": "oficina",
+   "ropaDef": "informal"
+  }
+ ]
+}

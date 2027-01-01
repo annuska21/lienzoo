@@ -440,6 +440,7 @@
       return true;
     }
     if (slide.type === "game" && CS.Juegos) { CS.Juegos.draw(ctx, slide, { W: W, H: H, fs: fs, pad: pad, wrap: wrapLines, en: project.lang === "en", lang: project.lang }); return; }
+    if (slide.type === "story" && CS.Historia) { CS.Historia.draw(ctx, slide, { W: W, H: H }); return; }
     if (slide.type === "talk" && CS.Conversa) { CS.Conversa.draw(ctx, slide, { W: W, H: H, wrap: wrapLines }); return; }
     if (slide.type === "cover") {
       var dz = CS.Piezas ? CS.Piezas.coverD(slide) : "full", hasCi = !!(slide.img && slide.img.asset) && dz !== "theme" && dz !== "center";

@@ -352,7 +352,7 @@
     if (data && typeof data === "object") {
       if (data.assets && typeof data.assets === "object") { Object.keys(data.assets).forEach(function (k) { add(data.assets[k]); }); }
       if (data.media && typeof data.media === "object") { Object.keys(data.media).forEach(function (k) { add(data.media[k]); }); }
-      if (Array.isArray(data.ufonts)) { data.ufonts.forEach(function (f) { if (f && typeof f.id === "string" && typeof f.fmt === "string") { add("fonts/" + f.id + "." + f.fmt); } }); }
+      if (Array.isArray(data.ufonts)) { data.ufonts.forEach(function (f) { if (f && typeof f.id === "string" && typeof f.fmt === "string") { add("fonts/" + f.id + "." + f.fmt); if (f.v && typeof f.v === "object") { ["b", "i", "bi"].forEach(function (k) { var x = f.v[k]; if (x && typeof x.id === "string" && typeof x.fmt === "string") { add("fonts/" + x.id + "." + x.fmt); } }); } } }); }
     }
     var md = null;
     try { md = await hd.getDirectoryHandle(MED); } catch (e) { md = null; }

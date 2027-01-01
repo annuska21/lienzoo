@@ -42,7 +42,7 @@
   var SLIDE_KIND = { question: "Pregunta", decision: "Decisión", qintro: "Cuestionario final", ptintro: "Cuestionario inicial", itin: "Cuestionario inicial", index: "Índice", result: "Pantalla final", cover: "Portada" };
   function kindOf(c) {
     if (!c) { return "Diapositiva"; }
-    if (c.where === "cell") { return KIND[c.el.kind] || "Elemento"; }
+    if (c.where === "cell") { return c.el.av ? "Avatar" : KIND[c.el.kind] || "Elemento"; }
     if (c.where === "free") { return c.el.kind === "shape" ? (c.el.fill || c.el.stroke ? "Forma" : "Texto") : (KIND[c.el.kind] || "Elemento"); }
     if (c.where === "other") { return SLIDE_KIND[c.s.type] || "Diapositiva"; }
     return c.s.type === "content" ? "Lienzo libre" : "Diapositiva";
@@ -61,7 +61,7 @@
     o = o || {};
     var b = h("button", { type: "button", class: "ctx-btn" + (o.cls ? " " + o.cls : ""), "data-k": k, "aria-pressed": o.pressed == null ? null : (o.pressed ? "true" : "false"),
       "aria-label": o.label || null, "data-tip": o.tip || null, "aria-haspopup": o.popup ? "true" : null, "aria-expanded": o.popup ? "false" : null, "aria-controls": o.controls || null }, kids);
-    b.addEventListener("click", function (ev) { o.on(b, ev); });
+    b.addEventListener("click", function (ev) { if (o.controls === "props" && k !== "anim" && k !== "nar" && CS.Capas) { CS.Capas.suelta(); } o.on(b, ev); });
     return b;
   }
   var gid = 0;
@@ -312,7 +312,7 @@
     ins.hidden = c.s.type !== "content";
     addBox.hidden = c.s.type !== "layout";
     var out = [];
-    if (c.where === "slide") { slideItems(c, out); }
+    if (c.where === "slide") { slideItems(c, out); if (CS.Narracion) { CS.Narracion.barItems(c, out, btn, sep); } }
     else if (c.where === "other") { if (c.s.type === "question") { questionItems(c, out); } else { pieceItems(c, out); } }
     else {
       var k = c.el.kind;
@@ -321,6 +321,7 @@
         else if (c.el.geom !== "line") { fmtItems(c, out); out.push(sep()); out.push(btn("pos", ["Posición"], { tip: "Posición y tamaño exactos", controls: "props", on: function (b) { openAt(b, $("p-x")); } })); }
         else { out.push(btn("pos", ["Posición"], { tip: "Posición y tamaño exactos", controls: "props", on: function (b) { openAt(b, $("p-x")); } })); }
       }
+      else if (k === "image" && c.el.av && CS.Narracion) { CS.Narracion.avItems(c, out, btn, grp, sep); }
       else if (k === "image" || k === "imagetext") { imageItems(c, out); }
       else if (k === "card") {
         var back = LE().faces[c.el.id] === "back";
@@ -332,15 +333,16 @@
     else if (c.where === "cell" && CS.Anim) { if (out.length) { out.push(sep()); } out.push(CS.Anim.button(c.el, btn)); }
     else if (CS.Anim) {
       CS.Anim.close(false);
-      if (c.s.type === "content") { if (out.length) { out.push(sep()); } out.push(CS.Anim.trButton(btn)); }
+      if (c.s.type === "content" && CS.Capas && c.el !== null && (c.where === "slide" || c.where === "free" && c.el.kind !== "video")) { if (out.length) { out.push(sep()); } out.push(CS.Capas.button(c, btn, CS.Anim.icon(15))); }
     }
     if (CS.EdIdiomas) { CS.EdIdiomas.barItems(c, out, btn, sep); }
     out.forEach(function (n) { items.appendChild(n); });
     var kd = kindOf(c);
     kindEl.textContent = kd;
     bar.classList.toggle("ctx-el", c.where === "cell" || c.where === "free");
+    bar.classList.toggle("nrf-on", c.where === "cell" && !!c.el.av);
     optBtn.setAttribute("data-tip", "Abre a la derecha lo que no cabe en esta barra");
-    var pt = panelTitle(c), ph = $("props-h"); if (ph && ph.textContent !== pt) { ph.textContent = pt; }
+    var pt = (CS.Capas && CS.Capas.title(c)) || (CS.Narracion && CS.Narracion.title(c)) || panelTitle(c), ph = $("props-h"); if (ph && ph.textContent !== pt) { ph.textContent = pt; }
     roving(null);
     if (had && (!document.activeElement || document.activeElement === document.body || !bar.contains(document.activeElement))) { B.focusKey(had); if (!bar.contains(document.activeElement)) { var cs = ctrls(); if (cs[0]) { roving(cs[0]); cs[0].focus(); } } }
   };

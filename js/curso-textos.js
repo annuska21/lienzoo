@@ -9,6 +9,7 @@
     "Sección sin título": ["Untitled section", "Seção sem título", "Section sans titre"],
     "Conversación": ["Conversation", "Conversa", "Conversation"],
     "Respuesta": ["Answer", "Resposta", "Réponse"],
+    "Texto de la historia": ["Story text", "Texto da história", "Texte de l’histoire"],
     "Persona 1": ["Person 1", "Pessoa 1", "Personne 1"],
     "¿Qué haces?": ["What do you do?", "O que você faz?", "Que faites-vous" + NB + "?"],
     "Sección predeterminada": ["Default section", "Seção padrão", "Section par défaut"],

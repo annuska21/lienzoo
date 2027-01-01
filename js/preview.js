@@ -7,6 +7,7 @@
     return;
   }
   window.CurioseaScorm.mountPreview(document, window, data);
+  if (data.pvA11y) { var ab = document.getElementById("a11y"); if (ab && !document.body.classList.contains("a11y")) { ab.click(); } }
   var lg = data.lang, CS = window.parent.CS;
   function closePreview() { try { window.parent.CS.App.closePreview(); } catch (x) {  } }
   var exit = document.getElementById("exit");

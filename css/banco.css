@@ -205,3 +205,6 @@ dialog.bco-dlg.bco-fot{width:min(1040px,calc(100vw - 32px))}
 .bco-foot #bco-sin{min-height:44px}
 .bco-serie{margin:14px 0 6px;font-size:14px;font-weight:700}
 #bco-btabs [role=tab]{min-width:44px}
+
+.bco-cell.bco-av img{background:#DDE5D6}
+.bco-fdesc0{margin:6px 0 10px;font-size:15px;line-height:1.45}

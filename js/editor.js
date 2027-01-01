@@ -38,6 +38,7 @@
     if (s.type === "itin") { return "Cuestionario inicial: Tu itinerario"; }
     if (s.type === "index") { return "Índice de secciones"; }
     if (s.type === "game") { return s.game === "concurso" ? "Juego · concurso por niveles" : s.game === "desliza" ? "Juego · desliza" : "Juego · rosco de palabras"; }
+    if (s.type === "story") { return "Historia de Stories"; }
     if (s.type === "talk") { return "Conversación"; }
     if (CS.isDec(s)) { var dq = CS.decOf(s).prompt; return "Decisión" + (dq ? ": " + CS.au(dq.slice(0, 80)) : ""); }
     if (s.type === "layout") { return "Diapositiva con maqueta (" + CS.layout(s.layout).name.toLowerCase() + ")"; }
@@ -352,6 +353,7 @@
       }
       overlay.appendChild(d);
     });
+    if (CS.Capas && s.type === "content") { CS.Capas.numeros(overlay, s, scale); }
     if (!$("el-help")) {
       document.body.appendChild(h("p", { id: "el-help", class: "visually-hidden", text: "Flechas: mover. Mayús más flechas: cambiar el tamaño. Intro: editar el texto. Suprimir: eliminar. Escape: quitar la selección." }));
     }
@@ -360,6 +362,7 @@
   function renderSlide() {
     var s = slide();
     if (CS.Conversa) { CS.Conversa.stop(); }
+    if (CS.Capas) { CS.Capas.para(); CS.Capas.cierraPop(false); }
     finishEditing();
     var content = isCanvasSlide(s);
     stage.hidden = !content;
@@ -611,7 +614,7 @@
   function deleteEl(e) {
     var s = slide(), i = s.elements.indexOf(e);
     if (i < 0) { return; }
-    s.elements.splice(i, 1);
+    var fuera = function () { s.elements.splice(i, 1); }; if (CS.Capas) { CS.Capas.sinMover(s, fuera); } else { fuera(); }
     E.sel = null; touch(); redraw(); renderOverlay(); renderProps();
     announce("Elemento eliminado.");
     var next = overlay.querySelector(".el"); if (next) { next.focus(); } else { canvas.focus(); }
@@ -656,6 +659,7 @@
     else if (kind === "result") { s = CS.newResult(); }
     else if (kind === "index") { s = CS.newIndex(); }
     else if (kind === "game") { s = pre && CS.Juegos && CS.Juegos.is(pre) ? pre : CS.Juegos.make("rosco", E.project.lang); }
+    else if (kind === "story") { s = pre; }
     else if (kind === "talk") { s = pre && CS.Conversa.is(pre) ? pre : CS.Conversa.make(E.project.lang); }
     else { s = pre && pre.type === "question" ? pre : CS.newQuestion(kind, E.project.lang); }
     var at = kind === "result" ? E.project.slides.length : E.cur + 1;
@@ -676,7 +680,7 @@
     renderThumbs(); renderSlide();
     var nli = thumbsEl.children[at]; if (nli && nli.scrollIntoView) { try { nli.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) { nli.scrollIntoView(false); } }
     announce(typeLabel(s) + (s.br != null ? " añadida a la respuesta " + CS.Branches.letter(s.br) + (s.type === "question" ? " como pregunta de repaso (dentro de una respuesta no cuentan para la nota)" : "") + "." : " añadida en la posición " + (at + 1) + "."));
-    var first = s.type === "talk" ? qeditor.querySelector("textarea") : s.type === "content" ? $("add-text") : s.type === "layout" ? document.querySelector('#toolbar .ctx-lay[aria-pressed="true"]') : qeditor.querySelector("textarea, input, select");
+    var first = s.type === "story" ? $("st-probar") : s.type === "talk" ? qeditor.querySelector("textarea") : s.type === "content" ? $("add-text") : s.type === "layout" ? document.querySelector('#toolbar .ctx-lay[aria-pressed="true"]') : qeditor.querySelector("textarea, input, select");
     if (first) { if (s.type === "talk") { first.focus({ preventScroll: true }); } else { first.focus(); } }
   };
   function duplicateSlide() {
@@ -698,14 +702,20 @@
     if (CS.Branches && CS.Branches.del(idx)) { return; }
     var wasLead = CS.Pretest && CS.Pretest.isLead(E.project, idx);
     CS.App.confirm("¿Eliminar la diapositiva " + (CS.Branches ? CS.Branches.num(E.project, idx) : String(idx + 1)) + "?", (wasLead ? CS.Pretest.LEAD_DEL + " " : "") + "Puedes recuperarla con Deshacer (Ctrl+Z).", "Eliminar", function () {
-      CS.History.commit();
-      E.project.slides.splice(idx, 1);
-      E.cur = Math.min(idx, E.project.slides.length - 1); E.sel = null; E.dirty = true; CS.History.commit();
-      renderThumbs(); renderSlide();
-      announce("Diapositiva eliminada." + (wasLead ? " " + CS.Pretest.LEAD_DEL : ""));
-      thumbsEl.children[E.cur].querySelector(".thumb").focus();
+      quitaYa(idx); announce("Diapositiva eliminada." + (wasLead ? " " + CS.Pretest.LEAD_DEL : ""));
     });
   }
+  function quitaYa(idx) {
+    CS.History.commit();
+    E.project.slides.splice(idx, 1);
+    E.cur = Math.min(idx, E.project.slides.length - 1); E.sel = null; E.dirty = true; CS.History.commit();
+    renderThumbs(); renderSlide();
+    thumbsEl.children[E.cur].querySelector(".thumb").focus();
+  }
+  E.deleteNow = function (i, msg) {
+    if (E.project.slides.length <= 1 || (CS.Branches && CS.Branches.del(i))) { return; }
+    quitaYa(i); E.toast(msg);
+  };
 
   function field(label, input, id) {
     input.id = id;
@@ -795,7 +805,7 @@
   }
   E.decCheck = decCheck;
   function orderList(s) {
-    var its = s.type === "content" ? CS.A11y.readOrder(s) : []; if (its.length < 2) { return []; }
+    var its = s.type === "content" ? CS.A11y.pageOrder(s) : []; if (its.length < 2) { return []; }
     var name = function (it) {
       if (it.cells) { return "Tabla"; }
       var t = it.e.kind === "image" ? it.e.alt : it.e.kind === "video" ? it.e.title : CS.plainText(it.e); t = String(t || "").replace(/\s+/g, " ").trim().slice(0, 60);
@@ -867,10 +877,13 @@
     var s = slide();
     if (!s) { return; }
     if (s.type === "decision") { CS.Branches.renderProps(propsBody, s); return; }
+    if (CS.Capas && CS.Capas.props(propsBody, s)) { return; }
+    if (CS.Narracion && CS.Narracion.props(propsBody, s)) { return; }
     if (s.type === "layout") { LE().renderProps(propsBody); return; }
     if (s.type === "qintro" || s.type === "ptintro" || s.type === "itin") { propsBody.appendChild(CS.Quiz.propsFor(s)); return; }
     if (s.type === "index") { propsBody.appendChild(indexProps(s)); return; }
     if (s.type === "game") { CS.Juegos.props(propsBody, s, gameCtx()); return; }
+    if (s.type === "story") { CS.Historia.props(propsBody, s, gameCtx()); return; }
     if (s.type === "talk") { CS.Conversa.props(propsBody, s, gameCtx()); return; }
     if (s.type === "cover") { propsBody.appendChild(section("Portada", [E.nameField(s, "p-name"), h("p", { class: "hint", text: "Va siempre la primera. El diseño, los textos y la imagen se cambian en la diapositiva; la duración, en «Curso» › General." })])); return; }
     if (s.type !== "content") {
@@ -1183,7 +1196,8 @@
     qeditor.innerHTML = "";
     var card = h("div", { class: "qcard" });
     qeditor.appendChild(card);
-    qeditor.classList.toggle("tka-q", s.type === "talk");
+    qeditor.classList.toggle("tka-q", s.type === "talk" || s.type === "story");
+    if (s.type === "story") { CS.Historia.editor(card, s, gameCtx()); return; }
     if (s.type === "talk") { CS.Conversa.editor(card, s, gameCtx()); return; }
     if (s.type === "decision") { CS.Branches.renderEditor(card, s); return; }
     if (s.type === "game") { CS.Juegos.editor(card, s, gameCtx()); return; }
@@ -1335,6 +1349,7 @@
       shf.addEventListener("change", function () { if (shf.checked) { delete s.noShuf; } else { s.noShuf = true; } touch(); });
       card.appendChild(h("label", { class: "check q-shuffle", for: "q-shuffle" }, [shf, " Barajar las respuestas"]));
     }
+    if (!CS.Quiz.isQuizQ(E.project, s) && !CS.Pretest.isPreQ(E.project, s)) { card.appendChild(CS.Ex.triesField(s, { touch: touch })); }
     }
     function fb(label, key) {
       return CS.RichEdit.field({ label: label, id: "q-" + key, obj: s, key: key, max: 1000, rows: 2, ph: "Opcional", size: true, pt: 15, onChange: function () { touch(); } });
@@ -1397,6 +1412,7 @@
       grp("Imágenes de los elementos", [].slice.call(card.querySelectorAll(".x-pick")));
     }
     grp("Barajar", [card.querySelector(".q-shuffle")]);
+    if (!ex) { grp("Intentos", [cq("x-tries") && cq("x-tries").closest(".field")]); }
     var fbg = [].slice.call(card.querySelectorAll(":scope > .rgrid")).filter(function (g) { return g.querySelector("#q-fbOk"); })[0];
     if (fbg) {
       var fo1 = cq("q-fbOk") && cq("q-fbOk").closest(".rtfield"), fo2 = cq("q-fbKo") && cq("q-fbKo").closest(".rtfield");

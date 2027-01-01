@@ -161,6 +161,12 @@
     if (h) { CS.media.forEach(function (m, id) { if (!hit && m.type === type && m.h === h && m.blob.size === blob.size) { hit = id; } }); }
     return { h: h, id: hit };
   }
+  M.igual = async function (blob, type, menos) {
+    if (CS.sinDatos && /^(audio|video)\//.test(type)) { blob = await CS.sinDatos(new Blob([blob], { type: type }), type); }
+    var h = await digest(blob), hit = null, l = Array.from(CS.media.entries()).filter(function (x) { return x[0] !== menos && x[1].type === type && x[1].blob.size === blob.size; });
+    for (var i = 0; h && !hit && i < l.length; i++) { if (!l[i][1].h) { l[i][1].h = await digest(l[i][1].blob); } if (l[i][1].h === h) { hit = l[i][0]; } }
+    return { h: h, id: hit };
+  };
   M.addAudio = async function (blob, id, skipCourse, wav) {
     if (!blob || !blob.size) { return { err: "type" }; }
     if (blob.size > CS.LIMITS.AUDIO_MB * 1048576) { return { err: "size" }; }
@@ -168,6 +174,7 @@
     if (!type || (type === "audio/wav" && !wav)) { return { err: "type" }; }
     var dur = await M.probeAudio(new Blob([blob], { type: type }));
     if (!dur) { return { err: "damaged" }; }
+    if (CS.sinDatos) { var limpio = await CS.sinDatos(new Blob([blob], { type: type }), type), d2 = limpio.size === blob.size && type !== "audio/mp4" ? dur : await M.probeAudio(limpio); if (d2 && Math.abs(d2 - dur) < 0.2 + dur * 0.02) { blob = limpio; dur = d2; } }
     if (!skipCourse && M.attachBytes() + blob.size > CS.LIMITS.ATTACH_COURSE_MB * 1048576) { return { err: "course" }; }
     var sm = await same(blob, type);
     if (sm.id && !id) { return { id: sm.id, dur: dur }; }
@@ -199,7 +206,7 @@
     (p.slides || []).forEach(function (s) { (s.cells || []).forEach(function (c) {
       if (c && (c.kind === "audio" || c.kind === "file") && c.media && !seen[c.media]) { seen[c.media] = 1; var m = CS.media.get(c.media); if (m) { n += m.blob.size; } }
     });
-      (CS.Conversa ? CS.Conversa.media(s) : []).forEach(function (id) { if (!seen[id]) { seen[id] = 1; var m2 = CS.media.get(id); if (m2) { n += m2.blob.size; } } });
+      (CS.Conversa ? CS.Conversa.audios(s) : []).concat(CS.Narracion ? CS.Narracion.media(s) : []).forEach(function (id) { if (!seen[id]) { seen[id] = 1; var m2 = CS.media.get(id); if (m2) { n += m2.blob.size; } } });
     });
     return n;
   };

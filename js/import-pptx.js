@@ -3,8 +3,9 @@
   var CS = window.CS;
 
   CS.PPTX_LOSSES = [
-    "Animaciones, transiciones, audio, notas del orador y enlaces a otras diapositivas (los enlaces a páginas web sí se conservan). Los vídeos sí se conservan (incrustados .mp4/.webm y en línea, como YouTube o Vimeo); los de formatos antiguos (.wmv, .avi) quedan como imagen.",
-    "Gráficos, SmartArt, ecuaciones y objetos incrustados (Excel, OLE).",
+    "Animaciones: con «Editar los textos» se conservan las de entrada. Las demás y las transiciones entre diapositivas, no.",
+    "Audio, notas del orador y enlaces a otras diapositivas (los enlaces a páginas web sí se conservan). Los vídeos sí se conservan (incrustados .mp4/.webm y en línea, como YouTube o Vimeo); los de formatos antiguos (.wmv, .avi) quedan como imagen.",
+    "Gráficos que no son de columnas ni de barras, SmartArt, ecuaciones y objetos incrustados (Excel, OLE).",
     "Efectos (sombras, reflejos, bordes difuminados) y degradados complejos.",
     "Imágenes en formato EMF/WMF/TIFF y formas personalizadas (se aproximan a rectángulos).",
     "Las tipografías que no estén instaladas en tu ordenador se sustituyen por otras parecidas."
@@ -93,13 +94,26 @@
   Ctx.prototype.hex = function (n) { var c = this.color(n); return c ? c.color.slice(1) : null; };
 
   var XML_MAX = 20 * 1048576, IMG_MAX = 40 * 1048576;
-  function Pkg(zip) { this.posters = Object.create(null); this.videoBytes = 0; this.zip = zip; this.rd = CS.zipReader(zip, CS.LIMITS.MAX_ZIP_MB * 1048576); this.xml = Object.create(null); this.rel = Object.create(null); this.media = Object.create(null); }
+  var ESP = 'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  function salva(txt, hasta) {
+    if (txt.length > 5 * 1048576) { return null; } var tarde = function () { return Date.now() > hasta; };
+    var raiz = /<p:sld\b([^>]{0,8000})>/.exec(txt.slice(0, 20000)), otros = raiz ? (raiz[1].match(/xmlns:(?!p=|a=|r=)[A-Za-z0-9]{1,20}="[^"<>]{1,200}"/g) || []).slice(0, 40).join(" ") : "", bien = [], leer = function (x) { var d = new DOMParser().parseFromString("<p:x " + ESP + " " + otros + ">" + x + "</p:x>", "application/xml"); return !d.getElementsByTagName("parsererror").length; };
+    var re = /<p:(sp|pic|graphicFrame|cxnSp)(?=[\s>])/g, m, ab = [], fin = {}; while ((m = re.exec(txt))) { ab.push([m[1], m.index]); if (ab.length > 20000) { return null; } }
+    var sig = {}; for (var k = ab.length - 1; k >= 0; k--) { ab[k][2] = sig[ab[k][0]] == null ? txt.length : sig[ab[k][0]]; sig[ab[k][0]] = ab[k][1]; }
+    for (k = 0; k < ab.length && bien.length < 2000; k++) {
+      if (tarde()) { return null; } var t = ab[k][0], a = ab[k][1], c = "</p:" + t + ">"; if (fin[t] == null || (fin[t] >= 0 && fin[t] < a)) { fin[t] = txt.indexOf(c, a); } if (fin[t] < 0 || fin[t] > ab[k][2]) { continue; }
+      var x = txt.slice(a, fin[t] + c.length); if (leer(x)) { bien.push(x); }
+    }
+    if (!bien.length) { return null; } var b0 = txt.search(/<p:bg[\s>]/), b1 = b0 < 0 ? -1 : txt.indexOf("</p:bg>", b0), bg = b1 > 0 && b1 - b0 < 200000 ? txt.slice(b0, b1 + 7) : ""; if (bg && !leer(bg)) { bg = ""; }
+    var doc = new DOMParser().parseFromString("<p:sld " + ESP + " " + otros + "><p:cSld>" + bg + "<p:spTree>" + bien.join("") + "</p:spTree></p:cSld></p:sld>", "application/xml"); return doc.getElementsByTagName("parsererror").length ? null : doc.documentElement;
+  }
+  function Pkg(zip) { this.rescate = 5000; this.roto = Object.create(null); this.posters = Object.create(null); this.videoBytes = 0; this.zip = zip; this.rd = CS.zipReader(zip, CS.LIMITS.MAX_ZIP_MB * 1048576); this.xml = Object.create(null); this.rel = Object.create(null); this.media = Object.create(null); }
   Pkg.prototype.read = async function (p) {
     if (this.xml[p] !== undefined) { return this.xml[p]; }
     var txt = await this.rd.text(p, XML_MAX);
     if (txt == null) { this.xml[p] = null; return null; }
     var doc = new DOMParser().parseFromString(txt, "application/xml");
-    if (doc.getElementsByTagName("parsererror").length) { this.xml[p] = null; return null; }
+    if (doc.getElementsByTagName("parsererror").length) { if (/^ppt\/slides\//.test(p)) { var t0 = Date.now(), sal = this.rescate > 0 ? salva(txt, t0 + Math.min(2000, this.rescate)) : null; this.rescate -= Date.now() - t0; if (sal) { this.roto[p] = true; this.xml[p] = sal; return sal; } } this.xml[p] = null; return null; }
     this.xml[p] = doc.documentElement;
     return this.xml[p];
   };
@@ -474,11 +488,13 @@
       return true;
     }
 
+    var regs = null;
+    function apunta(id, a, out) { if (regs && id && a < out.length) { regs[id] = (regs[id] || []).concat(out.slice(a)); } }
     async function walkTree(tree, part, master, layoutPh, masterPh, T, out, skipPh) {
-      var cx_ = master.ctx;
+      var cx_ = master.ctx, r0 = 0, rid0 = null;
       var rels = await pkg.rels(part.path);
       for (var n = tree.firstElementChild; n; n = n.nextElementSibling) {
-        var name = n.localName;
+        var name = n.localName; apunta(rid0, r0, out); rid0 = null;
         if (name === "AlternateContent") {
           var alt = kid(n, "Fallback") || kid(n, "Choice");
           if (alt) { await walkTree(alt, part, master, layoutPh, masterPh, T, out, skipPh); }
@@ -486,7 +502,7 @@
         }
         var cNvPr = path(n, (name === "sp" ? "nvSpPr" : name === "pic" ? "nvPicPr" : name === "grpSp" ? "nvGrpSpPr" : name === "cxnSp" ? "nvCxnSpPr" : "nvGraphicFramePr") + "/cNvPr");
         if (attr(cNvPr, "hidden") === "1" || attr(cNvPr, "hidden") === "true") { continue; }
-        var descr = (attr(cNvPr, "descr") || "").slice(0, 300);
+        var descr = (attr(cNvPr, "descr") || "").slice(0, 300); rid0 = attr(cNvPr, "id"); r0 = out.length;
         if (name === "grpSp") {
           var gx = xfrmOf(kid(n, "grpSpPr"));
           var T2 = T;
@@ -650,6 +666,7 @@
           continue;
         }
       }
+      apunta(rid0, r0, out);
     }
 
     async function backgroundOf(docs, master) {
@@ -679,14 +696,15 @@
     }
 
     var ident = function (b) { return b; };
-    var crudo = [];
-    var warnings = [];
+    var sinLeer = [], rotas = [], crudo = [];
+    var warnings = [], anim = mode !== "design" && CS.PptxAnim ? CS.PptxAnim.resumen() : null;
     await CS.loadFonts([]);
     for (var si = 0; si < slidePaths.length; si++) {
       onProgress(si / slidePaths.length, "Leyendo diapositiva " + (si + 1) + " de " + slidePaths.length + "…");
       var sp = slidePaths[si];
       var sdoc = await pkg.read(sp);
-      if (!sdoc) { continue; }
+      if (!sdoc) { sinLeer.push(si + 1); var hueco = CS.newContentSlide("#ffffff"); if (mode === "design") { hueco.imp = false; } project.slides.push(hueco); continue; }
+      if (pkg.roto[sp]) { rotas.push(si + 1); }
       var srels = await pkg.rels(sp);
       var lr = Object.keys(srels).map(function (id) { return srels[id]; }).filter(function (r) { return r.type === "slideLayout"; })[0];
       var ldoc = lr ? await pkg.read(lr.target) : null;
@@ -707,7 +725,8 @@
       if (ldoc) { await walkTree(path(ldoc, "cSld/spTree"), { path: lr.target }, master, null, masterPh, ident, decor, true); }
       var own = [];
       chartsDrawn = 0; chartsSkipped = 0; chartTexts = [];
-      await walkTree(path(sdoc, "cSld/spTree"), { path: sp }, master, layoutPh, masterPh, ident, own, false);
+      regs = mode !== "design" && CS.PptxAnim ? Object.create(null) : null;
+      await walkTree(path(sdoc, "cSld/spTree"), { path: sp }, master, layoutPh, masterPh, ident, own, false); var regs1 = regs; regs = null;
 
       await CS.loadFonts(Object.keys(fontsUsed)); ensanchar();
       var slide = CS.newContentSlide(bg.color);
@@ -737,6 +756,7 @@
         if (CS.A11y && slide.bg.asset) { CS.A11y.applyDetected(slide, "t"); }
       }
       project.slides.push(slide);
+      if (regs1) { CS.PptxAnim.aplica(slide, CS.PptxAnim.leer(sdoc), regs1, project.slides.length, anim); }
     }
 
     function gradRect(g) { return { id: CS.uid("e"), kind: "shape", geom: "rect", x: 0, y: 0, w: W, h: H, fill: g, stroke: null, opacity: 1, text: "", style: CS.textStyle() }; }
@@ -755,6 +775,9 @@
     var usedM = CS.usedMedia(project);
     Array.from(CS.media.keys()).forEach(function (id) { if (!usedM.has(id)) { CS.media.delete(id); } });
 
+    if (sinLeer.length === slidePaths.length) { throw friendly("El archivo .pptx está dañado o no es válido."); }
+    if (rotas.length) { warnings.push("Diapositivas dañadas en el PowerPoint: " + rotas.join(", ") + ". Ha entrado lo que se ha podido leer, todo a la vista: compáralas con el original."); }
+    if (sinLeer.length) { warnings.push("Diapositivas que no se han podido leer: " + sinLeer.join(", ") + ". Su sitio queda vacío."); }
     onProgress(1, "Listo: " + project.slides.length + (project.slides.length === 1 ? " diapositiva." : " diapositivas."));
     if (warnCounts.chart) { warnings.push(warnCounts.chart + (warnCounts.chart === 1 ? " gráfico o SmartArt no se ha podido mostrar (solo se dibujan los gráficos de columnas y de barras): no se ve en la diapositiva. Añádelo como imagen si lo necesitas." : " gráficos o SmartArt no se han podido mostrar (solo se dibujan los gráficos de columnas y de barras): no se ven en la diapositiva. Añádelos como imagen si los necesitas.")); }
     if (warnCounts.ole) { warnings.push(warnCounts.ole + (warnCounts.ole === 1 ? " objeto incrustado no se ha podido importar." : " objetos incrustados no se han podido importar.")); }
@@ -769,6 +792,6 @@
     if (warnCounts.badlink) { warnings.push(warnCounts.badlink + (warnCounts.badlink === 1 ? " vídeo en línea de un servicio distinto de YouTube o Vimeo se ha dejado como imagen." : " vídeos en línea de un servicio distinto de YouTube o Vimeo se han dejado como imagen.")); }
     if (warnCounts.badtextlink) { warnings.push(warnCounts.badtextlink + (warnCounts.badtextlink === 1 ? " enlace de texto con una dirección no segura (no http/https) se ha quitado." : " enlaces de texto con una dirección no segura (no http/https) se han quitado.")); }
     if (warnCounts.geom) { warnings.push("Algunas formas especiales se han aproximado a rectángulos."); }
-    return { project: project, warnings: warnings, fonts: Object.keys(fontsUsed), plantilla: plantilla };
+    return { project: project, warnings: warnings, fonts: Object.keys(fontsUsed), plantilla: plantilla, anim: anim };
   };
 })();
